@@ -1,5 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Profile, Portrait } from "./Profile";
+import { Profile } from "./Profile";
+import Circuit from "./Circuit";
 import { featured, source } from "@/lib/projects";
 
 export default function HomeSection({
@@ -12,19 +13,7 @@ export default function HomeSection({
   } = useLanguage();
   return (
     <>
-      <section className="journal-hero">
-        <div>
-          <p className="eyebrow">{p.role}</p>
-          <h1>
-            Simon <em>Cheung</em>
-          </h1>
-          <p className="lede">{p.intro}</p>
-          <button className="text-link" onClick={() => navigate("contact")}>
-            {p.write} ↗
-          </button>
-        </div>
-        <Portrait priority />
-      </section>
+      <Circuit openTrack={() => navigate("skills")} />
       <section className="chapter selected">
         <div className="section-head">
           <h2>{p.selected}</h2>
@@ -47,7 +36,7 @@ export default function HomeSection({
           </a>
         ))}
       </section>
-      <Profile />
+      <Profile showPhoto />
     </>
   );
 }

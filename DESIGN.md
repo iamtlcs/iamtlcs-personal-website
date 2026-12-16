@@ -1,10 +1,10 @@
-# Field notes
+# Race programme
 
-Simon’s introduction and the sunset photograph share the first spread. Follow them with three source links, the biography and compact verified credentials. Keep the photograph flip as a keyboard-operable aside. On small screens show the introduction before a wide crop.
+Lead with a typographic racing poster and an eight-sector DevOps circuit. Match each selection to the highlighted track segment and a readable skill list. Keep the full 3D experience behind the Skills Track link. Present source links immediately below the poster and a portrait alongside the biography.
 
 ## Colour and type
 
-Warm paper #faf7ef, ink #262923 and terracotta #ab4025. In dark mode use #22211c, #f8f1df and #ff9e76. Newsreader regular and italic set the name and section headings. Use DM Sans for prose, native Traditional Chinese fallbacks and monospace for the technical labels. Use the branch tokens in src/app/portfolio.css.
+Use #f5f4ef, #18191d and racing red #bf2d1a. In dark mode use #191a1e, #fcfbf8 and #ff7060. Use italic Barlow Condensed for the name, wordmark and race numbers. Set prose in DM Sans. Keep the circuit still until the visitor chooses a sector. Narrow screens show two rows of four controls.
 
 ## Shared sections
 
