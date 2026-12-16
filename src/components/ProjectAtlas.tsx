@@ -125,17 +125,14 @@ export default function ProjectAtlas() {
         ))}
       </div>
       <div aria-live="polite">
-        <figure
-          key={active.id}
-          className="sheet"
-        >
+        <figure key={active.id} className="sheet">
           <div className="eyebrow">
             Fig. 0{index + 1}
             <span>{p[active.topic]}</span>
           </div>
           <Diagram project={active.id} />
           <figcaption>{p[active.note]}</figcaption>
-          </figure>
+        </figure>
         <div className="sheet-links">
           <span>{p.scheme}</span>
           <a
