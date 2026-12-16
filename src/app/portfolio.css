@@ -69,7 +69,6 @@ select {
 }
 .preferences,
 .wordmark {
-  justify-self: start;
   gap: 0.7rem;
 }
 .mast button,
@@ -592,7 +591,6 @@ details[open] .expand {
   }
 }
 .wordmark {
-  justify-self: start;
   text-transform: uppercase;
 }
 .stripes {
@@ -755,4 +753,21 @@ details[open] .expand {
   .selected small {
     display: none;
   }
+}
+
+
+/* Drei projects these controls into the HTML layer above the track. */
+.sector-marker-3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 88px;
+  height: 58px;
+  border: 3px solid;
+  border-radius: 8px;
+  color: #fff;
+  background: #121724;
+  font: 600 22px/1 var(--mono);
+  overflow-wrap: normal;
 }
