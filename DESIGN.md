@@ -14,4 +14,4 @@ Use motion for changes of state and honour reduced motion. Check 320px, 390px, t
 
 ## Motion
 
-Pudding rides a race car on the rule beneath the introduction. Let the entrance settle, then play the second sequence on tap or keyboard activation. Draw the request path on project selection and keep secondary interactions short. Under reduced motion keep the character still, show the heart on activation and preserve the portrait toggle.
+Kurimanju from Chiikawa rides a race car on the rule beneath the introduction. Let the entrance settle, then play the second sequence on tap or keyboard activation. Draw the request path on project selection and keep secondary interactions short. Under reduced motion keep the character still, show the heart on activation and preserve the portrait toggle.

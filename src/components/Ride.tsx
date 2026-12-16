@@ -1,4 +1,4 @@
-import { Pudding } from "./PuddingFace";
+import { Kurimanju } from "./Kurimanju";
 
 function Wheel({ x, r }: { x: number; r: number }) {
   return (
@@ -30,8 +30,8 @@ export default function Ride() {
       <g className="chassis">
         <path d="M5 35h17l5 19H14Z" fill="#ed3825" />
         <path d="M3 33h22v5H3z" fill="#f8f5e9" />
-        <g transform="translate(41 3)">
-          <Pudding />
+        <g transform="translate(41 5)">
+          <Kurimanju seated />
         </g>
         <path
           d="M22 53 33 28h14l7 16h20l10-9h6l-2 11 43 13 5 8H34Z"

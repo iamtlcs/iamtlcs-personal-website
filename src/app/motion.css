@@ -35,23 +35,26 @@
 .ride > svg:first-child {
   overflow: visible;
 }
-.pudding-heart {
+.kurimanju-heart {
   position: absolute;
   width: 18%;
   right: 13%;
   top: 3%;
   opacity: 0;
 }
-.pudding,
+.kurimanju,
 .paw,
-.pudding-eyes {
+.kurimanju-eyes {
   transform-box: fill-box;
   transform-origin: center bottom;
 }
-.pudding-eyes {
+.kurimanju .paw {
+  transform-origin: center top;
+}
+.kurimanju-eyes {
   transform-origin: center;
 }
-.mascot:is(:hover, :focus-visible) .pudding-heart {
+.mascot:is(:hover, :focus-visible) .kurimanju-heart {
   opacity: 1;
 }
 .portrait[aria-pressed="true"] .photo-frame {
@@ -100,27 +103,27 @@
   .portrait[aria-pressed="true"] .caption svg {
     transform: rotate(180deg);
   }
-  .pudding-eyes {
+  .kurimanju-eyes {
     animation: blink 310ms 1.85s;
   }
   .paw {
     animation: wave 320ms ease-in-out 1.6s 3;
   }
-  .mascot:is(:hover, :focus-visible) .pudding {
+  .mascot:is(:hover, :focus-visible) .kurimanju {
     transform: rotate(-7deg) scale(1.04);
   }
-  .pudding {
+  .kurimanju {
     transition: transform 220ms var(--arrival);
   }
-  .pudding-heart {
+  .kurimanju-heart {
     transition:
       opacity 150ms,
       transform 320ms var(--arrival);
   }
-  .mascot:is(:hover, :focus-visible) .pudding-heart {
+  .mascot:is(:hover, :focus-visible) .kurimanju-heart {
     transform: translate(15%, -38%) rotate(12deg);
   }
-  .encore .pudding-heart {
+  .encore .kurimanju-heart {
     animation: affection 850ms ease-out 1.05s both;
   }
   .mast button,
@@ -220,7 +223,7 @@
 }
 @keyframes wave {
   50% {
-    transform: translateY(-3px) rotate(-30deg);
+    transform: rotate(32deg);
   }
 }
 @keyframes affection {
@@ -305,7 +308,7 @@
   .portrait:hover img {
     scale: 1;
   }
-  .encore .pudding-heart {
+  .encore .kurimanju-heart {
     opacity: 1;
   }
 }

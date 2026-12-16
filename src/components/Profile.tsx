@@ -29,7 +29,7 @@ export function Portrait({ priority = false }: { priority?: boolean }) {
           <Image
             src="/MyPhoto2.png"
             className="reverse"
-            alt={flipped ? p.pudding : ""}
+            alt={flipped ? p.kurimanju : ""}
             fill
             sizes="(max-width: 720px) 92vw, 460px"
           />
