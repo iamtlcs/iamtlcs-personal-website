@@ -24,7 +24,10 @@ export default function SystemStatusFooter({
         <a href="mailto:simoncheung2002@gmail.com">Email ↗</a>
       </div>
       <div className="build-meta">
-        {deployment.platform !== deployment.delivery ? deployment.platform + " · " : ""}{deployment.delivery}{" "}
+        {deployment.platform !== deployment.delivery
+          ? deployment.platform + " · "
+          : ""}
+        {deployment.delivery}{" "}
         {sha && !["unknown", "local"].includes(sha) && (
           <a
             href={`https://${gitProvider}.com/${gitRepoOwner}/${gitRepoSlug}/commit/${sha}`}

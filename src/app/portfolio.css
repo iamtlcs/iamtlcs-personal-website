@@ -69,6 +69,7 @@ select {
 }
 .preferences,
 .wordmark {
+  justify-self: start;
   gap: 0.7rem;
 }
 .mast button,
@@ -89,6 +90,7 @@ select {
   background: var(--paper);
 }
 .wordmark {
+  justify-self: start;
   font: italic 800 2rem/1 var(--racing);
   letter-spacing: -0.05em;
 }
@@ -590,6 +592,7 @@ details[open] .expand {
   }
 }
 .wordmark {
+  justify-self: start;
   text-transform: uppercase;
 }
 .stripes {
@@ -727,7 +730,7 @@ details[open] .expand {
     font-size: 0.7rem;
     letter-spacing: 0;
   }
-  .circuit .eyebrow span {
+  .circuit .eyebrow span:last-child {
     flex-shrink: 0;
   }
   .turns {
