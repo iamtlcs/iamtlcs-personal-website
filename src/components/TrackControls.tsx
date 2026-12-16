@@ -123,7 +123,7 @@ export function TrackControls({
             <>
               <Headset size={18} aria-hidden />
               <span>
-                <strong key={active.id}>{lapLabel}</strong> ·{" "}
+                <strong>{lapLabel}</strong> ·{" "}
                 {d.automatic ? l.watching : l.driving}
               </span>
             </>
