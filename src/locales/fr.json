@@ -20,27 +20,19 @@
   "home": {
     "greeting": "Bonjour, je suis",
     "name": "Simon Cheung",
-    "title": "Un {fullStack} & {devOps} passionné qui construit des plateformes robustes, scalables et web dynamiques.",
-    "fullStack": "Développeur Full Stack",
-    "devOps": "Ingénieur DevOps",
     "aboutMe": "À propos",
-    "aboutParagraph1": "Salut les gars! C'est Simon, et je suis ingénieur backend-focused, DevOps, et systèmes avec un fort passion par la création des plateformes robustes, scalables et fiables. Mon parcours dans la technologie a commencé pendant mon temps à {cuhk}, où j'ai obtenu un Bachelor of Science en Statistiques (Août 2020 - Juillet 2024) et développé un profond intérêt pour les systèmes distribués, l'automatisation, et l'architecture cloud.",
-    "cuhk": "l'Université chinoise de Hong Kong (The CUHK en anglais)",
-    "aboutParagraph2": "Malgré mes études en statistique, je spécialise dans l'architecture des services backend, la conception d'API et la gestion de l'infrastructure cloud. Ma compétence couvre {techStack}, ainsi que les plateformes cloud comme {cloudPlatforms}. J'aime résoudre des problèmes complexes, automatiser les workflows, et garantir la sécurité et la maintenabilité des systèmes.",
-    "techStack": "Node.js, Python, Go, systèmes Linux et Windows",
-    "cloudPlatforms": "AWS, Google Cloud, et Azure",
-    "aboutParagraph3": "En dehors du programmation, je toujours explore de nouvelles technologies dans DevOps, cloud, et l'ingénierie backend pour garder mes compétences à jour. Vous pouvez trouver plus sur mon parcours professionnel et me contacter sur {linkedIn} et {github}.",
-    "linkedIn": "LinkedIn",
-    "github": "GitHub",
-    "techCertifications": "Certifications technologiques"
+    "aboutParagraph1": "J’ai étudié les statistiques à {cuhk}. J’en ai gardé un réflexe face à une alerte. Je commence par chercher ce qui a changé dans les données.",
+    "cuhk": "l’Université chinoise de Hong Kong",
+    "aboutParagraph2": "J’utilise Kubernetes et Terraform pour gérer des infrastructures dans le cloud et sur site. J’explore aussi comment l’IA peut aider à retrouver les journaux et les métriques utiles après une alerte.",
+    "techCertifications": "Certifications"
   },
   "skills": {
     "title": "Circuit des compétences",
     "subtitle": "Inspiré par la boucle infinie DevOps",
-    "instructions": "Cliquez sur les secteurs • Faites glisser pour tourner • Faites défiler pour zoomer • Auto-tourne",
+    "instructions": "Maintenez ↑ pour accélérer, ↓ pour freiner et ← → pour tourner. Les boutons et les touches WASD fonctionnent aussi.",
     "graphicsLoading": "Préparation du circuit de compétences…",
-    "graphicsUnavailable": "Activez l’accélération graphique pour la 3D",
-    "graphicsFallbackDescription": "Pour afficher le circuit 3D dans Chrome, ouvrez Paramètres → Système, activez « Utiliser l’accélération graphique si disponible », puis cliquez sur Relancer et rechargez cette page. Toutes les compétences restent accessibles dans les catégories ci-dessous.",
+    "graphicsUnavailable": "Circuit 2D",
+    "graphicsFallbackDescription": "La 3D est indisponible. Vous pouvez piloter sur le plan et explorer les huit secteurs.",
     "sectors": {
       "programming": {
         "name": "Langages de programmation",
@@ -74,6 +66,27 @@
         "name": "Sécurité & Compliance",
         "description": "Cybersécurité, conformité, et détection de menaces"
       }
+    },
+    "drive": {
+      "auto": "Auto",
+      "manual": "Piloter",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "reset": "Recommencer",
+      "throttle": "Accélérer",
+      "brake": "Freiner",
+      "left": "À gauche",
+      "right": "À droite",
+      "lap": "Tour",
+      "sector": "Secteur",
+      "map": "Plan",
+      "speed": "Vitesse",
+      "orbit": "Glissez pour pivoter · Molette pour zoomer",
+      "view": "Vue du circuit",
+      "controls": "Commandes de pilotage",
+      "mode": "Mode de conduite",
+      "details": "Explorer le secteur",
+      "close": "Fermer le détail des compétences"
     }
   },
   "contact": {
@@ -125,14 +138,11 @@
     }
   },
   "portfolio": {
-    "role": "Backend et DevOps · Hong Kong",
+    "role": "DevOps et fiabilité des sites · Hong Kong",
     "write": "M’écrire",
     "flip": "Mon autre facette",
     "back": "Retour au coucher du soleil",
     "selected": "Projets choisis",
-    "blue": "Déploiement bleu-vert sur ECS",
-    "shell": "Écrire mon propre shell",
-    "short": "Un raccourcisseur d’URL sans serveur",
     "ecs": "Déploiement bleu-vert",
     "url": "Liens courts",
     "cshell": "Shell Unix",
@@ -144,17 +154,12 @@
     "note0": "Terraform configure deux environnements ECS. CodeDeploy fait passer le trafic du bleu au vert via le répartiteur de charge.",
     "note1": "API Gateway transmet le code à Lambda, qui retrouve l’URL dans DynamoDB et renvoie une redirection.",
     "note2": "Pour comprendre ce qui se passe entre la saisie et l’exécution d’une commande, j’ai écrit un petit shell en C.",
-    "all": "Tous les projets",
     "more": "Autres projets",
     "switchTheme": "Changer le thème",
     "language": "Langue",
     "photo": "Simon au coucher du soleil",
     "pudding": "Dessin de flan",
     "hello": "Une question sur mon travail ou un projet en tête ? Écrivez-moi.",
-    "openTrack": "Voir le circuit 3D",
-    "projectIndex": "Index des projets",
-    "intro": "Ingénieur backend et DevOps",
-    "where": "Hong Kong",
-    "sectors": "8 secteurs"
+    "intro": "J’automatise les déploiements et j’aide les équipes à comprendre pourquoi un service est tombé en panne."
   }
 }

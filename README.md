@@ -46,10 +46,12 @@ imports. The command palette loads on click or Cmd/Ctrl+K. Font Awesome is loade
 only when Skills opens. The hidden rear portrait loads after the first flip.
 The 3D canvas
 stops offscreen or behind its details dialog and uses cheaper mobile settings.
-When WebGL 2 is unavailable or a context is lost, Skills shows a localized
-message explaining how to enable graphics acceleration in Chrome while keeping
-the category cards and detail dialogs available. A local
-error boundary contains renderer initialization failures.
+On Skills, the map and 3D circuit share a lap counter, position and steering.
+Use the arrows, WASD or hold the on-screen controls. Steering adjusts the car’s
+lane while it follows the bends. Selecting a numbered sector pauses the car
+until the dialog closes. Reduced motion starts the car parked. Without WebGL 2
+or after context loss the map remains fully playable. Three.js only loads when
+the 3D circuit is shown.
 
 The footer receives public Vercel Git metadata at build time, so page loads do
 not invoke a metadata function. It does not fabricate latency, uptime, deployment

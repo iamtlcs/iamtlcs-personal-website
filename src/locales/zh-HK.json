@@ -20,27 +20,19 @@
   "home": {
     "greeting": "你好，我是",
     "name": "Simon Cheung",
-    "title": "一位 {fullStack} 和 {devOps} 工程師，致力於構建強大、可擴展且可靠的平台。",
-    "fullStack": "Full Stack",
-    "devOps": "DevOps",
     "aboutMe": "關於我",
-    "aboutParagraph1": "大家好！我是 Simon，一位專注於後端、系統工程 和 DevOps的工程師，對構建強大、可擴展且可靠的平台充滿熱情。我的IT學習始於我在 {cuhk} 的時光，並獲得統計學理學士學位（2020年8月 - 2024年7月），畢業後對分佈式系統、自動化和雲端架構產生濃厚興趣。",
+    "aboutParagraph1": "我在{cuhk}修讀統計學。這段經歷至今仍影響我解讀監控數據的方式。每次收到警報，我都會先問，剛才有甚麼變化？",
     "cuhk": "香港中文大學",
-    "aboutParagraph2": "我專注於架構後端服務、設計 API 和管理雲端基礎設施。我的專業知識涵蓋 {techStack}，以及 {cloudPlatforms} 等雲端平台。我喜歡解決複雜問題、自動化工作流程，並確保系統安全、可擴展、可靠且易於維護。",
-    "techStack": "Node.js、Python、Go、Linux 和 Windows 系統",
-    "cloudPlatforms": "AWS、Google Cloud 和 Azure",
-    "aboutParagraph3": "編程之外，我一直探索 DevOps、雲端工程和後端工程的新技術，跟緊行業最新趨勢。您可以在 {linkedIn} 和 {github} 上了解更多我的專業歷程並與我聯絡。",
-    "linkedIn": "LinkedIn",
-    "github": "GitHub",
-    "techCertifications": "技術認證"
+    "aboutParagraph2": "我用 Kubernetes 和 Terraform 管理雲端及本地基礎設施。最近我在探索如何利用 AI，在收到警報後更快找到相關的日誌和指標。",
+    "techCertifications": "專業認證"
   },
   "skills": {
     "title": "技能賽道",
     "subtitle": "靈感來自 DevOps 無限循環",
-    "instructions": "點擊區域 • 拖動旋轉 • 滾動縮放 • 自動旋轉",
+    "instructions": "按住 ↑ 加速、↓ 煞車、← → 轉向，也可以用畫面上的按鈕或 WASD 鍵。",
     "graphicsLoading": "正在準備技能賽道…",
-    "graphicsUnavailable": "啟用圖像加速以查看 3D 賽道",
-    "graphicsFallbackDescription": "如要在 Chrome 查看 3D 賽道，請開啟「設定」→「系統」，啟用「可用時使用圖像加速」，然後按「重新啟動」並重新載入此頁面。你仍可在下方瀏覽所有技能。",
+    "graphicsUnavailable": "平面賽道",
+    "graphicsFallbackDescription": "目前無法顯示 3D 賽道。你仍可在平面賽道上駕駛，探索全部八個賽段。",
     "sectors": {
       "programming": {
         "name": "編程語言",
@@ -74,6 +66,27 @@
         "name": "網絡安全與合規",
         "description": "網絡安全、合規性和威脅檢測"
       }
+    },
+    "drive": {
+      "auto": "自動駕駛",
+      "manual": "自行駕駛",
+      "pause": "暫停",
+      "resume": "繼續",
+      "reset": "重設",
+      "throttle": "加速",
+      "brake": "煞車",
+      "left": "向左轉",
+      "right": "向右轉",
+      "lap": "圈數",
+      "sector": "賽段",
+      "map": "平面圖",
+      "speed": "速度",
+      "orbit": "拖曳旋轉 · 滾動縮放",
+      "view": "賽道視角",
+      "controls": "駕駛操作",
+      "mode": "駕駛模式",
+      "details": "查看賽段",
+      "close": "關閉技能詳情"
     }
   },
   "contact": {
@@ -125,14 +138,11 @@
     }
   },
   "portfolio": {
-    "role": "後端開發與 DevOps · 香港",
+    "role": "DevOps 與網站可靠性工程 · 香港",
     "write": "寫電郵給我",
     "flip": "我的另一面",
     "back": "回到日落時分",
     "selected": "精選項目",
-    "blue": "在 ECS 上實現藍綠部署",
-    "shell": "用 C 寫自己的 Shell",
-    "short": "無伺服器短網址服務",
     "ecs": "藍綠部署",
     "url": "短網址服務",
     "cshell": "Unix Shell",
@@ -144,17 +154,12 @@
     "note0": "我用 Terraform 建立兩個 ECS 環境，再透過 CodeDeploy 和負載均衡器，把流量從藍色環境切換到綠色環境。",
     "note1": "API Gateway 將短碼傳送至 Lambda。Lambda 從 DynamoDB 查出原來的網址，再把用戶重新導向該網址。",
     "note2": "我想了解 Shell 從讀取指令到執行程式之間做了甚麼，於是用 C 寫了一個簡單的 Shell。",
-    "all": "所有項目",
     "more": "其他項目",
     "switchTheme": "切換主題",
     "language": "語言",
     "photo": "日落下的 Simon",
     "pudding": "布甸插畫",
     "hello": "想了解我的作品，或有項目想一起做？歡迎聯絡我。",
-    "openTrack": "探索 3D 賽道",
-    "projectIndex": "項目索引",
-    "intro": "後端及 DevOps 工程師",
-    "where": "香港",
-    "sectors": "8 個賽段"
+    "intro": "我負責將部署流程自動化。服務出現問題時，我會和團隊一起找出原因。"
   }
 }

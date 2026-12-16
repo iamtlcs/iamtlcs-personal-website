@@ -39,6 +39,8 @@ export function getSectors(t: Translations): Sector[] {
         { name: "JavaScript", icon: "/skills/programming/JavaScript.png" },
         { name: "TypeScript", icon: "/skills/programming/TypeScript.png" },
         { name: "Go", icon: "/skills/programming/GoLang.png" },
+        { name: "Bash", icon: "fas:terminal" },
+        { name: "PowerShell", icon: "fas:terminal" },
       ],
       description: t.skills.sectors.programming.description,
     },
@@ -137,6 +139,8 @@ export function getSectors(t: Translations): Sector[] {
           icon: "/skills/devops/ArgoCD.png",
           faIcon: "fas fa-ship",
         },
+        { name: "Helm", icon: "fas:ship" },
+        { name: "Terragrunt", icon: "fas:layer-group" },
       ],
       description: t.skills.sectors.devops.description,
     },
@@ -168,7 +172,7 @@ export function getSectors(t: Translations): Sector[] {
           faIcon: "fas fa-database",
         },
         {
-          name: "OTel",
+          name: "OpenTelemetry",
           icon: "/skills/monitoring/OTel.png",
           faIcon: "fas fa-project-diagram",
         },
@@ -199,6 +203,7 @@ export function getSectors(t: Translations): Sector[] {
       icon: Brain,
       color: "#a855f7",
       skills: [
+        { name: "MCP", icon: "fas:network-wired" },
         { name: "LLM APIs", icon: "fas:robot", faIcon: "fas fa-robot" },
         {
           name: "Hugging Face",

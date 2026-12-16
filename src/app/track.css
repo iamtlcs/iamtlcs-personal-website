@@ -1,0 +1,325 @@
+.race-header,
+.view-switch,
+.drive-controls,
+.current-stop,
+.drive-mode,
+.pedals,
+.sector-link strong,
+.skill-content li {
+  display: flex;
+  align-items: center;
+}
+.race-header {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin: clamp(32px, 3.5vw, 58px) 0 1.9rem;
+}
+.race-header h1 {
+  margin-top: 1rem;
+  line-height: 1;
+}
+.race-header .eyebrow {
+  color: var(--spot);
+}
+.view-switch,
+.drive-mode,
+.pedals {
+  gap: 0.45rem;
+}
+.skills-page :is(.view-switch, .drive-mode, .pedals) button,
+.dismiss {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 580;
+  font-size: 0.92rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+.skills-page :is(.view-switch, .drive-mode, .pedals) button:hover,
+.dismiss:hover {
+  border-color: var(--spot);
+}
+.skills-page button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.skills-page :is(.view-switch, .drive-mode) button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.pedals button {
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.skills-page .pedals button[data-input="throttle"],
+.skills-page .pedals button[aria-pressed="true"] {
+  background: var(--spot);
+  color: var(--paper);
+  border-color: var(--spot);
+}
+.skills-page .pedals button[data-input="throttle"][aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.track-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 33vw, 452px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.track-stage.scene-view {
+  background: #0a0a1a;
+  color: #f6f6ff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbit-tip {
+  position: absolute;
+  bottom: 12px;
+  left: 1rem;
+  font: 12px var(--mono);
+  color: #dae1f6;
+  pointer-events: none;
+}
+.map-view {
+  background: var(--track-bg);
+  color: var(--road);
+  border-block: 1px solid var(--edge);
+}
+.track-map {
+  position: relative;
+  width: min(100%, 229cqh);
+  aspect-ratio: 1000/418;
+}
+.map-view {
+  container-type: size;
+}
+.track-map > svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.map-stop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(34px, 3.3vw, 44px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: 600 clamp(13px, 1.2vw, 16px) var(--mono);
+  border: 1px solid var(--edge);
+  background: var(--track-bg);
+  color: var(--tag);
+}
+.map-stop:hover,
+.map-stop[aria-current] {
+  background: var(--tag);
+  color: var(--track-bg);
+  border-color: var(--tag);
+}
+.map-stop:focus-visible {
+  outline-color: var(--tag) !important;
+}
+.current-stop,
+.drive-controls {
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.current-stop {
+  padding: 1rem 0 0.75rem;
+  min-height: 93px;
+}
+.sector-link {
+  text-align: left;
+}
+.sector-link strong {
+  font-size: clamp(1.2rem, 2.15vw, 1.85rem);
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+  gap: 0.5rem;
+  margin-top: 4px;
+}
+.sector-link svg {
+  flex: none;
+  color: var(--spot);
+}
+.sector-link:hover {
+  color: var(--spot);
+}
+.lap-label {
+  font: 500 1rem/1.4 var(--mono);
+  white-space: nowrap;
+}
+.speed-line {
+  height: 3px;
+  background: var(--line);
+}
+.speed-line > div {
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--spot);
+}
+.drive-controls {
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.driver-panel > p,
+.fallback {
+  font-size: 0.94rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  line-height: 1.55;
+}
+.race-number {
+  font: italic 400 2.1rem/1 var(--display);
+  color: var(--spot);
+}
+.sector-list button {
+  overflow-wrap: normal;
+}
+.sector-list strong {
+  font-weight: 600;
+}
+.skill-dialog {
+  color: var(--ink);
+  background: var(--paper);
+  width: min(92vw, 640px);
+  max-height: 85dvh;
+  margin: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+}
+.skill-dialog::backdrop {
+  background: rgb(12 18 28 / 0.62);
+}
+.skill-content {
+  padding: clamp(24px, 4vw, 48px);
+}
+.skill-content h2 {
+  margin: 1.5rem 0 0.8rem;
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+}
+.skill-content > p {
+  color: var(--muted);
+}
+.dismiss {
+  float: right;
+  padding: 0;
+  margin: -8px -8px 8px 1rem;
+}
+.skill-content ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+  margin-top: 1.5rem;
+}
+.skill-content li {
+  gap: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+.skill-content li img {
+  background: #fff;
+  padding: 2px;
+}
+@media (max-width: 860px) {
+  .track-stage {
+    height: clamp(272px, 42vw, 365px);
+  }
+  .drive-controls {
+    gap: 0.7rem;
+  }
+  .skills-page :is(.drive-mode, .pedals) button {
+    padding-inline: 10px;
+  }
+  .pedals,
+  .drive-mode {
+    gap: 6px;
+  }
+}
+@media (max-width: 720px) {
+  .race-header {
+    margin: 1.75rem 0 1.2rem;
+    gap: 1rem;
+  }
+  .race-header h1 {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    margin-top: 0.6rem;
+  }
+  .race-header .eyebrow {
+    letter-spacing: 0.03em;
+  }
+  .map-view {
+    height: clamp(215px, 50vw, 325px);
+  }
+  .drive-mode,
+  .pedals {
+    width: 100%;
+  }
+  .skills-page :is(.drive-mode, .pedals) button {
+    flex: 1;
+    padding-inline: 5px;
+    gap: 0.3rem;
+  }
+  .skills-page .pedals button[data-input="throttle"],
+  .skills-page .pedals button[data-input="brake"] {
+    flex: 2 0 auto;
+  }
+  .skills-page .drive-mode button[aria-pressed] {
+    flex: 2 0 auto;
+  }
+  .current-stop {
+    min-height: 100px;
+  }
+  .lap-label {
+    font-size: 0.85rem;
+  }
+  .sector-list button {
+    font-size: 1rem;
+  }
+  .track-map .map-car path,
+  .track-map .map-car rect {
+    stroke-width: 2.4;
+  }
+  .map-stop {
+    width: 34px;
+  }
+  .map-stop::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
+  .skill-content ul {
+    grid-template-columns: 1fr;
+  }
+  .driver-panel > p,
+  .fallback {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 380px) {
+  .skills-page .pedals button {
+    font-size: 0.8rem;
+  }
+  .pedals span {
+    letter-spacing: -0.025em;
+  }
+  .skills-page .pedals button svg {
+    width: 16px;
+  }
+}

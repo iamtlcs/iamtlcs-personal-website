@@ -14,13 +14,14 @@ export function proxy(request: NextRequest) {
   if (isCLI && request.nextUrl.pathname === '/') {
     const resume = {
       name: "Simon Cheung Tak Leung",
-      role: "Backend & DevOps Engineer | Full-Stack Developer",
-      tagline: "Building scalable systems and elegant solutions",
+      role: "DevOps & Site Reliability Engineer",
+      tagline: "Infrastructure automation, observability and incident response",
       location: "Hong Kong",
       skills: {
         backend: ["Node.js", "Python", "Go", "Express.js"],
         devops: ["Docker", "Kubernetes", "Terraform", "Ansible", "GitHub Actions"],
-        cloud: ["AWS (SAA-C03)", "Azure (AZ-104)", "GCP", "Alibaba Cloud"],
+        cloud: ["AWS", "Google Cloud", "Azure"],
+        observability: ["Prometheus", "Grafana", "OpenTelemetry"],
         frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
         data: ["Machine Learning", "Deep Learning", "PyTorch", "TensorFlow"],
       },
