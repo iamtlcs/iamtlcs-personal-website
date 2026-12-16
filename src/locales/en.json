@@ -21,6 +21,12 @@
     "greeting": "Hi, I'm",
     "name": "Simon, Cheung Tak Leung",
     "aboutMe": "About Me",
+    "quote": {
+      "lang": "fr",
+      "text": "« On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux. »",
+      "attribution": "—— Antoine de Saint-Exupéry, {title}",
+      "title": "Le Petit Prince"
+    },
     "aboutParagraph1": "What's up, guys! I'm Simon, a DevOps and systems engineer with a focus on backend development. I love building reliable platforms that scale. My journey into tech began at {cuhk}, where I earned a Bachelor of Science in Statistics and developed a keen interest in distributed systems, automation, and cloud architecture.",
     "cuhk": "The Chinese University of Hong Kong",
     "aboutParagraph2": "I specialize in building backend services, designing APIs, and managing cloud infrastructure. I work with Node.js and Python on Linux and Windows, and with cloud platforms like AWS and Azure. I enjoy solving complex problems, automating workflows, and keeping systems secure and easy to maintain.",

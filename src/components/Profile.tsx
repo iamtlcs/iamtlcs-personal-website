@@ -57,9 +57,7 @@ export function Profile() {
   return (
     <>
       <section className="profile chapter">
-        <div>
-          <h2>{h.aboutMe}</h2>
-        </div>
+        <h2>{h.aboutMe}</h2>
         <div className="prose">
           <p>
             {interpolate(h.aboutParagraph1, {
@@ -86,6 +84,14 @@ export function Profile() {
             })}
           </p>
         </div>
+        <figure className="profile-quote" lang={h.quote.lang}>
+          <blockquote>{h.quote.text}</blockquote>
+          <figcaption>
+            {interpolate(h.quote.attribution, {
+              title: <cite key="title">{h.quote.title}</cite>,
+            })}
+          </figcaption>
+        </figure>
       </section>
       <section className="chapter credentials">
         <h2>{h.techCertifications}</h2>

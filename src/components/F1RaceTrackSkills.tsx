@@ -93,6 +93,7 @@ function SkillIcon({ skill, size = 40, className = "" }: SkillIconProps) {
       <div style={containerStyle}>
         <Image
           src={skill.icon}
+          data-skill={skill.name}
           alt=""
           width={size}
           height={size}
