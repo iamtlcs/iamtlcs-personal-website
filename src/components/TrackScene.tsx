@@ -146,8 +146,9 @@ function createFlatTrackGeometry(
     const i3 = i * 2 + 2;
     const i4 = i * 2 + 3;
 
-    indices.push(i1, i2, i3);
-    indices.push(i2, i4, i3);
+    // Wind the road upward so the deck occludes the lower lane from above.
+    indices.push(i1, i3, i2);
+    indices.push(i2, i3, i4);
   }
 
   geometry.setIndex(indices);
@@ -245,6 +246,7 @@ function createAsphaltTexture(): THREE.Texture {
 function createTrackMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     map: createAsphaltTexture(),
+    side: THREE.DoubleSide,
     roughness: 0.95,
     metalness: 0.1,
   });
