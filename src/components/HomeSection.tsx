@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import PuddingRun from "./Pudding";
+import MascotRun from "./MascotRun";
 import { Profile, Portrait } from "./Profile";
 
 export default function HomeSection({
@@ -24,7 +24,7 @@ export default function HomeSection({
           </button>
         </div>
         <Portrait priority />
-        <PuddingRun />
+        <MascotRun />
       </section>
       <Profile />
     </>
