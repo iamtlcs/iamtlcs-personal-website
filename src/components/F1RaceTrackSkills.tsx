@@ -27,7 +27,7 @@ interface RacingCarProps {
 interface SectorMarkerProps {
   sector: Sector;
   onClick: () => void;
-  isActive: boolean;
+  number: number;
 }
 
 
@@ -940,7 +940,7 @@ function RacingCar({ isPaused, trailingOffset = 0, color = "#ff3333" }: RacingCa
 // SECTOR MARKER COMPONENT
 // ============================================================================
 
-function SectorMarker({ sector, onClick, isActive }: SectorMarkerProps) {
+function SectorMarker({ sector, onClick, number }: SectorMarkerProps) {
   const markerRef = useRef<THREE.Group>(null);
   const curve = useMemo(() => new InfinityCurve(TRACK_CONFIG.SCALE), []);
   const Icon = sector.icon;
@@ -951,39 +951,25 @@ function SectorMarker({ sector, onClick, isActive }: SectorMarkerProps) {
   position.add(offset);
 
   useFrame((state) => {
-    if (markerRef.current && !isActive) {
+    if (markerRef.current) {
       markerRef.current.position.y = position.y + Math.sin(state.clock.elapsedTime * 2 + sector.position * 10) * 0.15;
     }
   });
 
   return (
     <group ref={markerRef} position={position}>
-      <Html center distanceFactor={10}>
+      <Html center distanceFactor={13} zIndexRange={[20, 1]}>
         <motion.button
+          aria-label={sector.name}
+          title={sector.name}
           className="sector-marker-3d"
-          style={{
-            '--sector-color': sector.color
-          } as React.CSSProperties}
+          style={{ borderColor: sector.color }}
           onClick={onClick}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
-          <div className="marker-glow-3d" />
-          <div className="marker-shine" />
-          <div 
-            className="marker-icon-3d"
-            style={{ color: isActive ? '#ffffff' : sector.color }}
-          >
-            <div className="marker-icon-wrapper">
-              <Icon className="marker-icon-svg" />
-            </div>
-          </div>
-          <div 
-            className="marker-label-3d" 
-            style={{ color: isActive ? '#ffffff' : '#cbd5e1' }}
-          >
-            {sector.name.split(' ')[0]}
-          </div>
+          <Icon className="size-6" />
+          <span>0{number}</span>
         </motion.button>
       </Html>
     </group>
@@ -1031,12 +1017,12 @@ function Scene3D({ isPaused, selectedSector, onSectorClick, sectors, lowPower }:
       <RacingCar isPaused={isPaused} trailingOffset={0.9} color="#00aaff" />
 
       {/* Sector Markers - Hide when modal is open */}
-      {eventsConnected && !selectedSector && sectors.map((sector) => (
+      {eventsConnected && !selectedSector && sectors.map((sector, index) => (
         <SectorMarker
           key={sector.id}
           sector={sector}
           onClick={() => onSectorClick(sector)}
-          isActive={false}
+          number={index + 1}
         />
       ))}
 
@@ -1666,132 +1652,6 @@ export default function F1RaceTrackSkills() {
               ))}
           </div>
 
-          {/* Styles */}
-          <style jsx>{`
-              .sector-marker-3d {
-                  position: relative;
-                  width: 75px;
-                  height: 75px;
-                  background: rgba(15, 23, 42, 0.95);
-                  border: 3px solid var(--sector-color);
-                  border-radius: 18px;
-                  display: flex;
-                  flex-direction: column;
-                  align-items: center;
-                  justify-content: center;
-                  gap: 6px;
-                  cursor: pointer;
-                  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                  backdrop-filter: blur(12px);
-                  overflow: hidden;
-              }
-
-              .sector-marker-3d:hover {
-                  background: var(--sector-color);
-                  transform: scale(1.1) translateY(-5px);
-                  box-shadow: 0 10px 40px var(--sector-color);
-              }
-
-              .marker-glow-3d {
-                  position: absolute;
-                  inset: -10px;
-                  background: radial-gradient(
-                      circle,
-                      var(--sector-color) 0%,
-                      transparent 70%
-                  );
-                  opacity: 0.5;
-                  filter: blur(15px);
-                  pointer-events: none;
-                  animation: pulse-glow 2s ease-in-out infinite;
-              }
-
-              .marker-shine {
-                  position: absolute;
-                  top: -50%;
-                  left: -50%;
-                  width: 200%;
-                  height: 200%;
-                  background: linear-gradient(
-                      45deg,
-                      transparent 30%,
-                      rgba(255, 255, 255, 0.1) 50%,
-                      transparent 70%
-                  );
-                  animation: shine 3s infinite;
-                  pointer-events: none;
-              }
-
-              @keyframes shine {
-                  0% {
-                      transform: translateX(-100%) translateY(-100%)
-                          rotate(45deg);
-                  }
-                  100% {
-                      transform: translateX(100%) translateY(100%) rotate(45deg);
-                  }
-              }
-
-              @keyframes pulse-glow {
-                  0%,
-                  100% {
-                      opacity: 0.5;
-                      transform: scale(1);
-                  }
-                  50% {
-                      opacity: 0.8;
-                      transform: scale(1.1);
-                  }
-              }
-
-              .marker-icon-3d {
-                  width: 48px;
-                  height: 48px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-                  transition: all 0.3s;
-                  filter: drop-shadow(0 0 8px currentColor);
-              }
-
-              .marker-icon-wrapper {
-                  width: 28px;
-                  height: 28px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  flex-shrink: 0;
-              }
-
-              .marker-icon-3d svg,
-              .marker-icon-svg,
-              .marker-icon-wrapper svg {
-                  width: 28px !important;
-                  height: 28px !important;
-                  min-width: 28px !important;
-                  min-height: 28px !important;
-                  max-width: 28px !important;
-                  max-height: 28px !important;
-                  flex-shrink: 0;
-                  stroke-width: 2.5;
-                  display: block;
-                  box-sizing: border-box;
-              }
-
-              .marker-icon-wrapper svg {
-                  viewbox: attr(viewBox);
-              }
-
-              .marker-label-3d {
-                  font-size: 10px;
-                  font-weight: 700;
-                  text-align: center;
-                  line-height: 1.1;
-                  transition: color 0.3s;
-                  text-shadow: 0 0 10px currentColor;
-              }
-          `}</style>
       </section>
   );
 }
