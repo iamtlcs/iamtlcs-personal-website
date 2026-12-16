@@ -29,7 +29,7 @@ export default function CommandPaletteLauncher({ navigate }: { navigate: (page: 
     <button
       aria-label="Open command palette"
       onClick={() => { setLoaded(true); setOpen(true); }}
-      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 px-4 py-2 bg-slate-900/90 dark:bg-slate-800/90 text-white rounded-lg shadow-lg backdrop-blur-xl border border-slate-700 hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors min-h-11 min-w-11 flex items-center justify-center gap-2"
+      className="console-launch"
     >
       <Terminal className="w-4 h-4" />
       <span className="hidden sm:inline text-sm font-mono">DevOps Console</span>

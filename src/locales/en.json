@@ -35,7 +35,7 @@
     "techCertifications": "Tech Certifications"
   },
   "skills": {
-    "title": "Skills Race Track",
+    "title": "Skills Track",
     "subtitle": "Inspired by the DevOps Infinity Loop",
     "instructions": "Click sectors • Drag to rotate • Scroll to zoom • Auto-rotates 🏁",
     "graphicsLoading": "Preparing the skills track…",
@@ -123,6 +123,36 @@
         "description": "Built a Convolutional Neural Network (CNN) to classify which painting belongs to which artist."
       }
     }
+  },
+  "portfolio": {
+    "role": "Backend & DevOps · Hong Kong",
+    "write": "Write to me",
+    "flip": "The other side of me",
+    "back": "Back to the sunset",
+    "selected": "Selected projects",
+    "blue": "Blue-green deployments on ECS",
+    "shell": "Writing my own shell",
+    "short": "A serverless URL shortener",
+    "ecs": "Blue-green deploys",
+    "url": "URL shortener",
+    "cshell": "Unix shell",
+    "scheme": "Simplified architecture",
+    "code": "View source",
+    "flow0": "Traffic switch",
+    "flow1": "Link lookup",
+    "flow2": "Command execution",
+    "note0": "Terraform sets up two ECS environments. CodeDeploy shifts traffic from blue to green through the load balancer.",
+    "note1": "API Gateway sends the short code to Lambda. Lambda looks up the original URL in DynamoDB and returns a redirect.",
+    "note2": "I wanted to know what a shell does between reading a command and running it. I built a small one in C to follow that path.",
+    "all": "All projects",
+    "more": "Other projects",
+    "switchTheme": "Switch theme",
+    "language": "Language",
+    "photo": "Simon at sunset",
+    "pudding": "Pudding illustration",
+    "hello": "Have a question about my work, or a project in mind? I’d like to hear from you.",
+    "openTrack": "Explore the 3D track",
+    "projectIndex": "Project index",
+    "intro": "I build backend services and automate deployments on AWS. I also wrote a shell in C to find out what happens when I press Enter."
   }
 }
-

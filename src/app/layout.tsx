@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./portfolio.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+const sans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", variable: "--sans", weight:"100 1000" });
+const serif = localFont({ src: [
+ { path: "./fonts/newsreader-latin-400-normal.woff2", weight:"400", style:"normal" },
+ { path: "./fonts/newsreader-latin-400-italic.woff2", weight:"400", style:"italic" }
+], variable: "--serif" });
+const racing = localFont({ src: "./fonts/barlow-condensed-latin-800-italic.woff2", variable: "--racing", weight:"800", style:"italic", preload:false });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://iamtlcs.vercel.app'),
@@ -178,7 +181,7 @@ export default function RootLayout({
         <meta name="developer-profile" content="https://github.com/iamtlcs" />
       </head>
       <body 
-        className={`${inter.variable} font-inter antialiased`}
+        className={`${sans.variable} ${serif.variable} ${racing.variable} antialiased`}
         suppressHydrationWarning={true}
       >
         {children}

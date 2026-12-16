@@ -1489,37 +1489,13 @@ export default function F1RaceTrackSkills() {
   }, [selectedSector]);
 
   return (
-      <section className="content-section min-h-[70dvh] py-10 sm:py-16 px-4 sm:px-6 relative">
-          <motion.div
-              className="text-center mb-8 relative z-10"
-              initial={{ opacity: 0, y: -30 }}
-              animate={{ opacity: 1, y: 0 }}
-          >
-              <h2 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold mb-4 bg-gradient-to-r from-red-700 via-amber-700 to-blue-700 dark:from-red-400 dark:via-yellow-400 dark:to-blue-400 bg-clip-text text-transparent drop-shadow-lg flex items-center justify-center gap-3">
-                  <Gauge className="w-8 h-8 sm:w-12 sm:h-12 shrink-0 text-yellow-400" />
-                  {t.skills.title}
-              </h2>
-              <p className="text-base sm:text-xl theme-muted mb-2 font-semibold">
-                  {t.skills.subtitle}
-              </p>
-              {showTrack && <p className="text-sm theme-muted font-mono">
-                  {t.skills.instructions}
-              </p>}
-          </motion.div>
-
-          <motion.div
-              ref={trackRef}
-              className="relative w-full h-[360px] sm:h-[480px] lg:h-[650px] rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-600"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              style={{
-                  background:
-                      "linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%)",
-                  boxShadow:
-                      "0 0 60px rgba(59, 130, 246, 0.3), inset 0 0 60px rgba(0, 0, 0, 0.5)",
-              }}
-          >
+      <section className="skills-page">
+          <header className="race-header">
+              <div className="eyebrow">{t.skills.subtitle}</div>
+              <h1>{t.skills.title}</h1>
+              {showTrack && <p>{t.skills.instructions}</p>}
+          </header>
+          <motion.div ref={trackRef} className="relative w-full h-[360px] sm:h-[480px] lg:h-[590px] overflow-hidden bg-slate-900">
               {showTrack ? <ErrorBoundary fallback={<SkillsTrackFallback />} onError={handleRendererFailure}>
               <Canvas
                   fallback={<SkillsTrackFallback />}
@@ -1835,99 +1811,15 @@ export default function F1RaceTrackSkills() {
               )}
           </AnimatePresence>, document.body)}
 
-          {/* Sector Grid */}
-          <motion.div
-              className="mt-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-          >
+          <div className="sector-list">
               {sectors.map((sector, idx) => (
-                  <motion.button
-                      key={sector.id}
-                      className="relative overflow-hidden p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-all duration-300 group"
-                      style={{
-                          boxShadow: `0 0 20px ${sector.color}20`,
-                      }}
-                      onClick={() => handleSectorClick(sector)}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.5 + idx * 0.05 }}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                  >
-                      {/* Gradient overlay */}
-                      <div
-                          className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
-                          style={{
-                              background: `linear-gradient(135deg, ${sector.color} 0%, transparent 100%)`,
-                          }}
-                      />
-
-                      {/* Content */}
-                      <div className="relative z-10">
-                          {/* Header */}
-                          <div className="flex items-center gap-3 mb-3">
-                              <div
-                                  className="w-2 h-8 rounded-full flex-shrink-0 shadow-lg"
-                                  style={{
-                                      backgroundColor: sector.color,
-                                      boxShadow: `0 0 10px ${sector.color}`,
-                                  }}
-                              />
-                              <div className="flex-1 text-left">
-                                  <h4 className="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-white transition-colors">
-                                      {sector.name}
-                                  </h4>
-                                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                                      {sector.skills.length}{" "}
-                                      {t.common.technologies}
-                                  </p>
-                              </div>
-                          </div>
-
-                          {/* Skill Icons Preview */}
-                          <div className="flex items-center gap-2 flex-wrap">
-                              {sector.skills
-                                  .slice(0, 5)
-                                  .map((skill, skillIdx) => (
-                                      <motion.div
-                                          key={skill.name}
-                                          className="w-8 h-8 rounded-lg bg-slate-700/50 p-1.5 relative flex items-center justify-center"
-                                          initial={{ opacity: 0, scale: 0 }}
-                                          animate={{ opacity: 1, scale: 1 }}
-                                          transition={{
-                                              delay:
-                                                  0.6 +
-                                                  idx * 0.05 +
-                                                  skillIdx * 0.03,
-                                          }}
-                                          whileHover={{
-                                              scale: 1.2,
-                                              zIndex: 10,
-                                          }}
-                                      >
-                                          <SkillIcon skill={skill} size={32} />
-                                      </motion.div>
-                                  ))}
-                              {sector.skills.length > 5 && (
-                                  <div className="w-8 h-8 rounded-lg bg-slate-700/50 flex items-center justify-center text-xs text-slate-400 font-bold">
-                                      +{sector.skills.length - 5}
-                                  </div>
-                              )}
-                          </div>
-                      </div>
-
-                      {/* Border glow on hover */}
-                      <motion.div
-                          className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none"
-                          style={{
-                              boxShadow: `inset 0 0 20px ${sector.color}30`,
-                          }}
-                      />
-                  </motion.button>
+                  <button key={sector.id} onClick={() => handleSectorClick(sector)}>
+                      <span className="race-number">0{idx+1}</span>
+                      <span><strong>{sector.name}</strong><small>{sector.skills.length} {t.common.technologies}</small></span>
+                      <sector.icon className="ms-auto shrink-0 size-5" />
+                  </button>
               ))}
-          </motion.div>
+          </div>
 
           {/* Styles */}
           <style jsx>{`

@@ -35,7 +35,7 @@
     "techCertifications": "Certifications technologiques"
   },
   "skills": {
-    "title": "Compétences Race Track",
+    "title": "Circuit des compétences",
     "subtitle": "Inspiré par la boucle infinie DevOps",
     "instructions": "Cliquez sur les secteurs • Faites glisser pour tourner • Faites défiler pour zoomer • Auto-tourne",
     "graphicsLoading": "Préparation du circuit de compétences…",
@@ -117,11 +117,42 @@
       "algoTradingResearch": {
         "title": "Recherche autonome sur le Trading Algorithmique",
         "description": "Conducté une recherche autonome sur les stratégies de trading algorithmique, en se concentrant sur les indicateurs techniques, l'arbitrage statistique, et les modèles statistiques. À venir bientôt!"
-      },  
+      },
       "artClassification": {
         "title": "Classification d'art avec CNN",
         "description": "Construit un réseau de CNN pour classifier quelle peinture appartient à quel artiste."
       }
     }
+  },
+  "portfolio": {
+    "role": "Backend et DevOps · Hong Kong",
+    "write": "M’écrire",
+    "flip": "Mon autre facette",
+    "back": "Retour au coucher du soleil",
+    "selected": "Projets choisis",
+    "blue": "Déploiement bleu-vert sur ECS",
+    "shell": "Écrire mon propre shell",
+    "short": "Un raccourcisseur d’URL sans serveur",
+    "ecs": "Déploiement bleu-vert",
+    "url": "Liens courts",
+    "cshell": "Shell Unix",
+    "scheme": "Schéma simplifié",
+    "code": "Code source",
+    "flow0": "Bascule du trafic",
+    "flow1": "Résolution du lien",
+    "flow2": "Exécution d’une commande",
+    "note0": "Terraform configure deux environnements ECS. CodeDeploy fait passer le trafic du bleu au vert via le répartiteur de charge.",
+    "note1": "API Gateway transmet le code à Lambda, qui retrouve l’URL dans DynamoDB et renvoie une redirection.",
+    "note2": "Pour comprendre ce qui se passe entre la saisie et l’exécution d’une commande, j’ai écrit un petit shell en C.",
+    "all": "Tous les projets",
+    "more": "Autres projets",
+    "switchTheme": "Changer le thème",
+    "language": "Langue",
+    "photo": "Simon au coucher du soleil",
+    "pudding": "Dessin de flan",
+    "hello": "Une question sur mon travail ou un projet en tête ? Écrivez-moi.",
+    "openTrack": "Voir le circuit 3D",
+    "projectIndex": "Index des projets",
+    "intro": "Je développe des services backend et j’automatise les déploiements sur AWS. Pour comprendre ce qui se passe quand j’appuie sur Entrée, j’ai écrit un shell en C."
   }
 }

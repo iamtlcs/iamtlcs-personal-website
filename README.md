@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and self-host Inter.
+The site self-hosts DM Sans, Newsreader and Barlow Condensed with next/font/local. Font licenses are in src/app/fonts.
 
 ## Learn More
 
@@ -44,7 +44,7 @@ hydration. Providers do not hide the page while preferences load.
 Skills (including Three.js), Projects, and Contact are split into conditional
 imports. The command palette loads on click or Cmd/Ctrl+K. Font Awesome is loaded
 only when Skills opens. The hidden rear portrait loads after the first flip.
-Decorative particles stop for reduced motion and hidden tabs. The 3D canvas also
+The 3D canvas
 stops offscreen or behind its details dialog and uses cheaper mobile settings.
 When WebGL 2 is unavailable or a context is lost, Skills shows a localized
 message explaining how to enable graphics acceleration in Chrome while keeping
