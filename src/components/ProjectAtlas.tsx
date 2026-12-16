@@ -21,6 +21,8 @@ function NodeBox({
       color={highlight ? "#98ffcc" : "#f3f7ff"}
     >
       <g
+        className="node-symbol"
+        style={{ animationDelay: x * 0.75 + "ms" }}
         stroke="currentColor"
         strokeWidth="1.65"
         strokeLinejoin="round"
@@ -58,6 +60,16 @@ function Diagram({ project }: { project: (typeof featured)[number]["id"] }) {
   const url = project === "urlShortener";
   return (
     <svg viewBox="0 0 450 188" aria-hidden="true" fill="currentColor">
+      <path
+        className="packet"
+        d={project === "ecsBlueGreen" ? "M44 81H248V127H314" : "M99 79H348"}
+        fill="none"
+        stroke="#98ffcc"
+        strokeWidth="6"
+        strokeLinecap="round"
+        pathLength="1"
+        strokeDasharray=".037 1"
+      />
       {project === "ecsBlueGreen" ? (
         <>
           <text x="42" y="67">

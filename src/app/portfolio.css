@@ -101,12 +101,6 @@ select {
 .mast nav button {
   position: relative;
 }
-.mast nav button[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 2px;
-  border-bottom: 2px solid var(--spot);
-}
 .mast :is(button, select):hover,
 .mast [aria-current],
 .line-item:hover,

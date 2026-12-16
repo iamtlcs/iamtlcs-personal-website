@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { motion } from "framer-motion";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -37,6 +38,14 @@ export default function Header({
             onClick={() => navigate(key)}
           >
             {label}
+            {key === currentPage && (
+              <motion.span
+                aria-hidden
+                className="nav-line"
+                layoutId="active-page"
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              />
+            )}
           </button>
         ))}
       </nav>

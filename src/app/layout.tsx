@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./portfolio.css";
 import "./track.css";
+import "./motion.css";
+import "./ride.css";
 
 const sans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", variable: "--sans", weight:"100 1000" });
 const serif = localFont({ src: [

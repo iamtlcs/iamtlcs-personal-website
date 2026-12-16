@@ -1,0 +1,310 @@
+/* Keep the interactive target in place, even when its rider leaves the frame. */
+.journal-hero {
+  position: relative;
+  --arrival: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.runway {
+  position: absolute;
+  inset: auto 0 0;
+  height: 128px;
+  overflow: clip;
+  pointer-events: none;
+}
+.mascot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: clamp(90px, 8.6vw, 116px);
+  pointer-events: auto;
+}
+.portfolio .mascot:focus-visible {
+  outline-offset: -3px;
+}
+.ride,
+.ride > svg:first-child {
+  display: block;
+  width: 100%;
+}
+.ride {
+  position: relative;
+  transform-origin: 50% 85%;
+  pointer-events: none;
+}
+.ride > svg:first-child {
+  overflow: visible;
+}
+.pudding-heart {
+  position: absolute;
+  width: 18%;
+  right: 13%;
+  top: 3%;
+  opacity: 0;
+}
+.pudding,
+.paw,
+.pudding-eyes {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.pudding-eyes {
+  transform-origin: center;
+}
+.mascot:is(:hover, :focus-visible) .pudding-heart {
+  opacity: 1;
+}
+.portrait[aria-pressed="true"] .photo-frame {
+  transform: rotateY(180deg);
+}
+.mast nav button {
+  isolation: isolate;
+}
+.nav-line {
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background-color: var(--spot);
+}
+.packet {
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  .portfolio .journal-hero {
+    padding-bottom: 83px;
+  }
+  .runway {
+    height: 84px;
+  }
+  .mascot {
+    width: 85px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journal-hero h1 > * {
+    display: inline-block;
+    animation: set-type 740ms var(--arrival) backwards;
+  }
+  .journal-hero h1 em {
+    animation-delay: 95ms;
+  }
+  .journal-hero .portrait {
+    animation: develop 850ms var(--arrival) 90ms backwards;
+  }
+  .photo-frame {
+    transition: transform 570ms cubic-bezier(0.35, 0.05, 0.2, 1);
+  }
+  .portrait .caption svg {
+    transition: transform 540ms var(--arrival);
+  }
+  .portrait[aria-pressed="true"] .caption svg {
+    transform: rotate(180deg);
+  }
+  .pudding-eyes {
+    animation: blink 310ms 1.85s;
+  }
+  .paw {
+    animation: wave 320ms ease-in-out 1.6s 3;
+  }
+  .mascot:is(:hover, :focus-visible) .pudding {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  .pudding {
+    transition: transform 220ms var(--arrival);
+  }
+  .pudding-heart {
+    transition:
+      opacity 150ms,
+      transform 320ms var(--arrival);
+  }
+  .mascot:is(:hover, :focus-visible) .pudding-heart {
+    transform: translate(15%, -38%) rotate(12deg);
+  }
+  .encore .pudding-heart {
+    animation: affection 850ms ease-out 1.05s both;
+  }
+  .mast button,
+  .text-link,
+  .line-item,
+  .sector-list button {
+    transition: color 160ms;
+  }
+  .preferences svg {
+    animation: orbit-in 380ms ease-out;
+  }
+  .project-page > h1,
+  .contact-page h1,
+  .race-header h1 {
+    animation: set-type 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sheet .node-symbol {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: seat-node 430ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .sheet .packet {
+    animation: request-path 1.45s ease-in-out 260ms 2;
+  }
+  .sheet:is(:hover, :focus-within) .packet {
+    animation-name: replay-path;
+  }
+  .credentials img,
+  .email svg,
+  .line-item > span:last-child,
+  .sector-list button > svg,
+  .sector-icon {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .credentials a:is(:focus-visible, :hover) img {
+    transform: rotate(-9deg) scale(1.13);
+  }
+  .email:is(:hover, :focus-visible) svg {
+    transform: translate(12%, -12%) rotate(5deg);
+  }
+  .credentials a:is(:hover, :focus-visible) > span:last-child,
+  .sector-list button:is(:hover, :focus-visible) > svg {
+    transform: translate(3px, -3px);
+  }
+  .sector-list button:is(:hover, :focus-visible) .sector-icon {
+    transform: scale(1.16) rotate(-8deg);
+  }
+  .sector-link strong {
+    animation: shift-gear 245ms ease-out;
+  }
+  .skill-dialog[open] {
+    animation: open-telemetry 270ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-dialog[open]::backdrop {
+    animation: shade 200ms ease-out;
+  }
+  .lap-radio:not(:empty) svg {
+    animation: radio 280ms ease-in-out 3;
+  }
+  .pedals button[aria-pressed="true"] svg {
+    transform: scale(0.84);
+  }
+  .pedals svg {
+    transition: transform 100ms;
+  }
+}
+@keyframes set-type {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.42em) skewY(3deg);
+  }
+  to {
+    clip-path: inset(-20%);
+    transform: none;
+  }
+}
+@keyframes develop {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(14px);
+  }
+  to {
+    clip-path: inset(-6%);
+    transform: none;
+  }
+}
+@keyframes blink {
+  0%,
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+  30%,
+  85% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes wave {
+  50% {
+    transform: translateY(-3px) rotate(-30deg);
+  }
+}
+@keyframes affection {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  25%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(45%, -120%) rotate(14deg);
+  }
+}
+@keyframes orbit-in {
+  from {
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+@keyframes seat-node {
+  from {
+    transform: translateY(-9px);
+    opacity: 0.1;
+  }
+}
+@keyframes request-path {
+  0% {
+    stroke-dashoffset: 0.05;
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes replay-path {
+  0% {
+    stroke-dashoffset: 0.05;
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes shift-gear {
+  from {
+    transform: translateY(5px);
+    opacity: 0.35;
+  }
+}
+@keyframes open-telemetry {
+  from {
+    transform: translateY(14px) scale(0.975);
+    opacity: 0.1;
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes radio {
+  33% {
+    transform: rotate(-12deg);
+  }
+  66% {
+    transform: rotate(14deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait:hover img {
+    scale: 1;
+  }
+  .encore .pudding-heart {
+    opacity: 1;
+  }
+}

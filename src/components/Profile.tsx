@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { RefreshCw } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { interpolate } from "@/lib/i18n";
@@ -18,29 +17,23 @@ export function Portrait({ priority = false }: { priority?: boolean }) {
       onClick={() => flip(!flipped)}
     >
       <span className="photo">
-        <motion.span
-          className="photo-frame"
-          initial={false}
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.45 }}
-        >
+        <span className="photo-frame">
           <Image
             src="/MyPhoto1.png"
-            alt={p.photo}
+            alt={flipped ? "" : p.photo}
             fill
             preload={priority}
             sizes="(max-width: 720px) 92vw, 460px"
           />
-          {flipped && (
-            <Image
-              src="/MyPhoto2.png"
-              className="reverse"
-              alt={p.pudding}
-              fill
-              sizes="(max-width: 720px) 92vw, 460px"
-            />
-          )}
-        </motion.span>
+
+          <Image
+            src="/MyPhoto2.png"
+            className="reverse"
+            alt={flipped ? p.pudding : ""}
+            fill
+            sizes="(max-width: 720px) 92vw, 460px"
+          />
+        </span>
       </span>
       <span className="caption">
         {flipped ? p.back : p.flip}
