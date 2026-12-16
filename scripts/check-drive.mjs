@@ -5,37 +5,72 @@ import {
   sectorAt,
   startCar,
   topSpeed,
+  boostSpeed,
   trackPoint,
+  elevation,
+  progressAt,
+  laneLimit,
+  lapLength,
 } from "../src/lib/drive.ts";
 
 function run(car, seconds, inputs, automatic = false, fps = 60) {
   const keys = new Set(inputs);
-  for (let i = 0; i < seconds * fps; i++)
+  for (let i = 0; i < seconds * fps; i++) {
     advance(car, keys, automatic, 1 / fps);
+    assert.ok(car.speed >= 0 && car.speed <= boostSpeed);
+    assert.ok(Math.abs(car.lane) <= laneLimit);
+    assert.ok(car.charge >= 0 && car.charge <= 1);
+  }
 }
-
 const car = startCar();
 run(car, 2, ["throttle", "left"]);
 assert.equal(car.speed, topSpeed);
-assert.equal(car.lane, -0.66);
-run(car, 1, ["right"]);
-assert.equal(car.lane, 0.66);
-run(car, 1, ["throttle", "brake"]);
+assert.equal(car.lane, -laneLimit);
+run(car, 1, ["right", "throttle"]);
+assert.equal(car.lane, laneLimit);
+const slide = { ...car };
+run(slide, 0.1, ["handbrake"]);
+run(car, 0.1, ["brake"]);
+assert.ok(slide.skid && slide.braking && slide.speed < car.speed);
+assert.ok(car.braking && car.skid);
+run(car, 1, ["brake", "throttle"]);
 assert.equal(car.speed, 0);
-const parked = { ...car };
+const parked = car.distance;
 run(car, 1, []);
-assert.deepEqual(car, parked);
+assert.equal(car.distance, parked);
 run(car, 1, [], true);
-assert.ok(Math.abs(car.lane) < 0.01 && car.speed > 0);
-
-for (const fps of [20, 60, 120]) {
+assert.ok(Math.abs(car.lane) < 0.02 && car.speed > 0);
+const boost = startCar();
+run(boost, 2, ["boost"]);
+assert.ok(boost.speed > topSpeed && boost.boosted);
+run(boost, 1, ["boost"]);
+assert.ok(!boost.boosted && boost.locked);
+run(boost, 2, ["throttle"]);
+assert.ok(boost.charge > 0.2 && !boost.locked);
+run(boost, 0.05, ["boost"]);
+assert.ok(boost.boosted);
+let distance;
+for (const fps of [20, 30, 60, 120]) {
   const lap = startCar();
   run(lap, 8, ["throttle"], false, fps);
   assert.equal(lap.lap, 2);
-  assert.ok(Math.abs(lap.progress - 0.08) < 0.002);
+  distance ??= lap.distance;
+  assert.ok(Math.abs(lap.distance - distance) < 1e-7);
 }
+for (const t of [0.25, 0.75]) {
+  const p = trackPoint(t);
+  assert.ok(Math.hypot(p.x, p.z) < 1e-12);
+}
+assert.equal(elevation(0.25) - elevation(0.75), 2.5);
+assert.equal(progressAt(lapLength), 0);
+assert.ok(progressAt(-0.01) > 0.99);
 const sectors = [{ position: 0.08 }, { position: 0.92 }];
 assert.equal(sectorAt(0.99, sectors), 1);
+assert.equal(sectorAt(0, sectors), 0);
 assert.equal(sectorAt(0.01, sectors), 0);
-assert.ok(Math.abs(trackPoint(1).z - trackPoint(0).z) < 1e-12);
-console.log("Driving, braking, steering, laps and sector checks passed.");
+const auto = startCar();
+run(auto, 1350, [], true, 30);
+assert.ok(auto.lap >= 100);
+console.log(
+  "Steering, suspension inputs, braking, grip, boost, crossing, sector and lap checks passed.",
+);

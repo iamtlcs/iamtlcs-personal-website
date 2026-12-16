@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import { ErrorBoundary } from "react-error-boundary";
 import { X, ArrowUpRight, Terminal } from "lucide-react";
 import { getSectors, type Sector, type SkillWithIcon } from "@/lib/sectors";
-import { useDrive } from "@/hooks/useDrive";
+import { useDrive, type Drive } from "@/hooks/useDrive";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
@@ -176,7 +176,9 @@ function getDefaultFAIcon(skillName: string): string {
 function SkillDetails({
   sector,
   close,
+  enter,
 }: {
+  enter: () => void;
   sector: Sector;
   close: () => void;
 }) {
@@ -224,8 +226,48 @@ function SkillDetails({
             </li>
           ))}
         </ul>
+        <button className="pit-button" onClick={enter}>
+          {t.skills.drive.pit} <ArrowUpRight size={17} />
+        </button>
       </div>
     </dialog>
+  );
+}
+
+function GaragePanel({ drive: d, sector }: { drive: Drive; sector: Sector }) {
+  const {
+    t: {
+      skills: { drive: l, pitNotes },
+    },
+  } = useLanguage();
+  const selected = sector.skills[d.tool];
+  return (
+    <div className="pit-panel">
+      <div className="pit-heading">
+        <strong>{sector.name}</strong>
+        <button autoFocus onClick={d.leave} className="pit-button">
+          {l.leave} <X size={16} />
+        </button>
+      </div>
+      <p>{l.inspect}</p>
+      <div className="parts-list">
+        {sector.skills.map((s, i) => (
+          <button
+            key={s.name}
+            aria-pressed={i === d.tool}
+            onClick={() => d.setTool(i)}
+          >
+            <small>{String(i + 1).padStart(2, "0")}</small>
+            <SkillIcon skill={s} size={25} />
+            {s.name}
+          </button>
+        ))}
+      </div>
+      <p role="status">
+        <strong>{selected.name}</strong> ·{" "}
+        {pitNotes[selected.name as keyof typeof pitNotes]}
+      </p>
+    </div>
   );
 }
 
@@ -245,7 +287,16 @@ export default function F1RaceTrackSkills() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [sceneActive, setSceneActive] = useState(true);
   const active = sceneActive && !selectedSector;
-  const drive = useDrive(sectors, active, reducedMotion);
+  const drive = useDrive(sectors, active, reducedMotion, !useMap);
+  const inPit = drive.pit !== null;
+  const showMap = useMap && (!inPit || !available);
+  function visit(index: number) {
+    setSelectedSector(null);
+    drive.enter(index);
+    requestAnimationFrame(() =>
+      trackRef.current?.scrollIntoView({ block: "nearest" }),
+    );
+  }
 
   useEffect(() => {
     // Font Awesome is only used by skill fallbacks; never block the homepage on it.
@@ -281,33 +332,41 @@ export default function F1RaceTrackSkills() {
           <div className="eyebrow">{t.skills.subtitle}</div>
           <h1>{t.skills.title}</h1>
         </div>
-        <div className="view-switch" role="group" aria-label={labels.view}>
-          <button aria-pressed={useMap} onClick={() => setMap(true)}>
-            {labels.map}
-          </button>
-          <button
-            aria-pressed={!useMap}
-            disabled={!available}
-            onClick={() => setMap(false)}
-          >
-            3D
-          </button>
-        </div>
+        {!inPit && (
+          <div className="view-switch" role="group" aria-label={labels.view}>
+            <button aria-pressed={useMap} onClick={() => setMap(true)}>
+              {labels.map}
+            </button>
+            <button
+              aria-pressed={!useMap}
+              disabled={!available}
+              onClick={() => setMap(false)}
+            >
+              3D
+            </button>
+          </div>
+        )}
       </header>
-      <div className="track-layout" ref={trackRef}>
-        <div className={"track-stage " + (useMap ? "map-view" : "scene-view")}>
-          {useMap ? (
-            <TrackMap
-              drive={drive}
-              sectors={sectors}
-              onSelect={setSelectedSector}
-            />
+      <div className="track-layout" data-pit={inPit} ref={trackRef}>
+        <div
+          ref={drive.stage}
+          tabIndex={-1}
+          aria-label={labels.view}
+          className={"track-stage " + (showMap ? "map-view" : "scene-view")}
+        >
+          {showMap ? (
+            inPit ? null : (
+              <TrackMap
+                drive={drive}
+                sectors={sectors}
+                onSelect={setSelectedSector}
+              />
+            )
           ) : (
             <ErrorBoundary fallback={<Loading />} onError={onFailure}>
               <TrackScene
                 key={drive.resetCount}
                 drive={drive}
-                paint={trackStyle.paint}
                 active={active}
                 onFailure={onFailure}
                 lowPower={compact || reducedMotion}
@@ -317,13 +376,19 @@ export default function F1RaceTrackSkills() {
               />
             </ErrorBoundary>
           )}
-          {!useMap && <span className="orbit-tip">{labels.orbit}</span>}
+          {!showMap && !inPit && drive.camera === "orbit" && (
+            <span className="orbit-tip">{labels.orbit}</span>
+          )}
         </div>
-        <TrackControls
-          drive={drive}
-          active={sectors[drive.sector]}
-          onExplore={() => setSelectedSector(sectors[drive.sector])}
-        />
+        {drive.pit !== null ? (
+          <GaragePanel drive={drive} sector={sectors[drive.pit]} />
+        ) : (
+          <TrackControls
+            drive={drive}
+            active={sectors[drive.sector]}
+            onExplore={() => setSelectedSector(sectors[drive.sector])}
+          />
+        )}
       </div>
       {(supported === false || failed) && (
         <p className="fallback" role="status">
@@ -333,26 +398,31 @@ export default function F1RaceTrackSkills() {
       {selectedSector && (
         <SkillDetails
           sector={selectedSector}
+          enter={() =>
+            visit(sectors.findIndex((s) => s.id === selectedSector.id))
+          }
           close={() => setSelectedSector(null)}
         />
       )}
-      <div className="sector-list">
-        {sectors.map((sector, i) => (
-          <button key={sector.id} onClick={() => setSelectedSector(sector)}>
-            <span className="sector-index">
-              <span className="race-number">0{i + 1}</span>
-              <sector.icon className="sector-icon" aria-hidden />
-            </span>
-            <span>
-              <strong>{sector.name}</strong>
-              <small>
-                {sector.skills.length} {t.common.technologies}
-              </small>
-            </span>
-            <ArrowUpRight className="ms-auto shrink-0 size-5" aria-hidden />
-          </button>
-        ))}
-      </div>
+      {!inPit && (
+        <div className="sector-list">
+          {sectors.map((sector, i) => (
+            <button key={sector.id} onClick={() => setSelectedSector(sector)}>
+              <span className="sector-index">
+                <span className="race-number">0{i + 1}</span>
+                <sector.icon className="sector-icon" aria-hidden />
+              </span>
+              <span>
+                <strong>{sector.name}</strong>
+                <small>
+                  {sector.skills.length} {t.common.technologies}
+                </small>
+              </span>
+              <ArrowUpRight className="ms-auto shrink-0 size-5" aria-hidden />
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

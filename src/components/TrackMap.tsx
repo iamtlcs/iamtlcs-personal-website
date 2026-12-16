@@ -18,7 +18,7 @@ function pose(car: Car) {
     " " +
     (y + Math.cos(angle) * offset) +
     ") rotate(" +
-    (angle * 180) / Math.PI +
+    ((angle + car.steer * 0.12) * 180) / Math.PI +
     ")"
   );
 }
@@ -56,6 +56,8 @@ export function TrackMap({
   onSelect: (s: Sector) => void;
 }) {
   const carRef = useRef<SVGGElement>(null);
+  const brakeRef = useRef<SVGRectElement>(null),
+    jetRef = useRef<SVGPathElement>(null);
   const { moving, car, resetCount } = drive;
   // The two crossings are at ¼ and ¾ of a lap. Change layers at the
   // outer bends, so the deck itself hides only the part of the car beneath it.
@@ -64,6 +66,11 @@ export function TrackMap({
     let id = 0;
     const draw = () => {
       carRef.current?.setAttribute("transform", pose(car.current));
+      brakeRef.current?.setAttribute(
+        "fill",
+        car.current.braking ? "#ff2d18" : "#561721",
+      );
+      jetRef.current?.setAttribute("opacity", car.current.boosted ? "1" : "0");
       if (moving) id = requestAnimationFrame(draw);
     };
     draw();
@@ -81,6 +88,12 @@ export function TrackMap({
           d="M826 205h72M834 213h64"
         />
         <g ref={carRef} className="map-car">
+          <path
+            ref={jetRef}
+            d="M-23 -4L-40 0 -23 4Z"
+            fill="#25ccff"
+            opacity="0"
+          />
           <g fill="#101419" stroke="#fafaf7" strokeWidth="1.4">
             {[-16, 13].map((x) => (
               <g key={x}>
@@ -97,6 +110,14 @@ export function TrackMap({
           >
             <path d="M-19-6 -8-10 5-10 10-5 23-3 23 3 10 5 5 10 -8 10 -19 6Z" />
             <path d="M-24-14h6v28h-6zM21-12h5v24h-5z" />
+            <rect
+              ref={brakeRef}
+              x="-24"
+              y="-5"
+              width="5"
+              height="10"
+              stroke="none"
+            />
             <ellipse rx="6" ry="5" fill="#15191b" />
           </g>
         </g>

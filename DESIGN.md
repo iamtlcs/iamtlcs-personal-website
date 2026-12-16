@@ -15,3 +15,7 @@ Use motion for changes of state and honour reduced motion. Check 320px, 390px, t
 ## Motion
 
 Kurimanju from Chiikawa rides a race car on the rule beneath the introduction. Let the entrance settle, then play the second sequence on tap or keyboard activation. Draw the request path on project selection and keep secondary interactions short. Under reduced motion keep the character still, show the heart on activation and preserve the portrait toggle.
+
+## Skills Track
+
+Use the circuit as a way to explore all eight sectors. Keep the list and the map usable independently of WebGL. The original helmeted driver belongs to the circuit. Keep the homepage character in its own scene. Orbit, chase, cockpit and trackside views share one simulation. Steering is assisted and the bridge must occlude the lower lane. Pause racing in the garage, keep the current lap and offer the same explanations from physical models and accessible buttons. Start with sound off. Skip camera sweeps, automatic driving and decorative animation under reduced motion.
