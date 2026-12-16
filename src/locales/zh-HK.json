@@ -21,9 +21,10 @@
     "greeting": "你好，我是",
     "name": "Simon Cheung",
     "aboutMe": "關於我",
-    "aboutParagraph1": "我在{cuhk}修讀統計學。這段經歷至今仍影響我解讀監控數據的方式。每次收到警報，我都會先問，剛才有甚麼變化？",
+    "aboutParagraph1": "大家好！我是 Simon，一名專注於後端開發的 DevOps 及系統工程師。我喜歡建立穩定可靠、能隨需求擴展的平台。我在{cuhk}修讀統計學，取得理學士學位。也是在那段時間，我開始對分佈式系統、自動化和雲端架構產生濃厚興趣。",
     "cuhk": "香港中文大學",
-    "aboutParagraph2": "我用 Kubernetes 和 Terraform 管理雲端及本地基礎設施。最近我在探索如何利用 AI，在收到警報後更快找到相關的日誌和指標。",
+    "aboutParagraph2": "我主要負責開發後端服務、設計 API 和管理雲端基礎設施。平日我會在 Linux 和 Windows 上使用 Node.js 和 Python，也會用到 AWS 和 Azure 等雲端平台。我喜歡解決複雜的問題，將重複的工作自動化，讓系統既安全又易於維護。",
+    "aboutParagraph3": "寫程式以外，我也喜歡探索 DevOps、雲端和後端開發的新技術。歡迎到 {github} 看看我的作品，或透過 {linkedIn} 與我聯絡。",
     "techCertifications": "專業認證"
   },
   "skills": {

@@ -71,6 +71,20 @@ export function Profile() {
             })}
           </p>
           <p>{h.aboutParagraph2}</p>
+          <p>
+            {interpolate(h.aboutParagraph3, {
+              linkedIn: (
+                <a key="linkedin" href="https://www.linkedin.com/in/iamtlcs">
+                  LinkedIn
+                </a>
+              ),
+              github: (
+                <a key="github" href="https://github.com/iamtlcs">
+                  GitHub
+                </a>
+              ),
+            })}
+          </p>
         </div>
       </section>
       <section className="chapter credentials">

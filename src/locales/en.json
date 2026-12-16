@@ -21,9 +21,10 @@
     "greeting": "Hi, I'm",
     "name": "Simon, Cheung Tak Leung",
     "aboutMe": "About Me",
-    "aboutParagraph1": "I studied statistics at {cuhk}. That training still shapes how I read a dashboard. When an alert comes in, my first question is what changed.",
+    "aboutParagraph1": "What's up, guys! I'm Simon, a DevOps and systems engineer with a focus on backend development. I love building reliable platforms that scale. My journey into tech began at {cuhk}, where I earned a Bachelor of Science in Statistics and developed a keen interest in distributed systems, automation, and cloud architecture.",
     "cuhk": "The Chinese University of Hong Kong",
-    "aboutParagraph2": "I work with Kubernetes and Terraform across cloud and on-premises systems. Lately I’ve been exploring how AI can help connect an alert to the right logs and metrics.",
+    "aboutParagraph2": "I specialize in building backend services, designing APIs, and managing cloud infrastructure. I work with Node.js and Python on Linux and Windows, and with cloud platforms like AWS and Azure. I enjoy solving complex problems, automating workflows, and keeping systems secure and easy to maintain.",
+    "aboutParagraph3": "Outside of coding, I'm always exploring new tools for DevOps, cloud infrastructure, and backend engineering. You can follow my work on {github} or connect with me on {linkedIn}.",
     "techCertifications": "Certifications"
   },
   "skills": {
