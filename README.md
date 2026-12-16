@@ -131,3 +131,19 @@ migrate or the affected-version range is corrected. See the
 Scan reports supplied for investigation remain local and are excluded from Git.
 The Trivy workflow scans the lockfile and skips generated build/dependency
 folders and the local report directory.
+
+## Design workflow
+
+Read PRODUCT.md and the current branch’s DESIGN.md before changing the UI.
+Run `python3 scripts/install-design-skills.py` once per checkout to install
+[Impeccable](https://github.com/pbakaus/impeccable) and
+[Taste Skill](https://github.com/Leonxlnx/taste-skill) into .agents/skills.
+The installer verifies pinned archives, keeps existing directories and never
+runs during a site build. Start a new Codex turn to discover installed skills.
+Impeccable’s launcher downloads its versioned engine on first use.
+
+Use $design-taste-frontend to explore alternative layouts, then $impeccable
+for critique, accessibility and responsive review. Preserve the chosen layout,
+real portfolio content and localization when applying suggestions. Use the
+existing Framer Motion dependency for purposeful transitions. Magic UI,
+GSAP and ExodeUI are deferred until a feature warrants another dependency.
