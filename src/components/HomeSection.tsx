@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import PuddingRun from "./Pudding";
 import { Profile, Portrait } from "./Profile";
 
 export default function HomeSection({
@@ -15,7 +16,7 @@ export default function HomeSection({
         <div>
           <p className="eyebrow">{p.role}</p>
           <h1>
-            Simon <em>Cheung</em>
+            <span>Simon</span> <em>Cheung</em>
           </h1>
           <p className="lede">{p.intro}</p>
           <button className="text-link" onClick={() => navigate("contact")}>
@@ -23,6 +24,7 @@ export default function HomeSection({
           </button>
         </div>
         <Portrait priority />
+        <PuddingRun />
       </section>
       <Profile />
     </>

@@ -1,0 +1,141 @@
+.runway .mascot {
+  width: clamp(120px, 10.8vw, 152px);
+}
+.chassis {
+  transform-origin: 27px 65px;
+}
+.streaks {
+  opacity: 0;
+}
+.hub {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@media (max-width: 720px) {
+  .runway .mascot {
+    width: 111px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ride {
+    animation: grid-start 1.12s cubic-bezier(0.22, 0.71, 0.2, 1) 0.32s backwards;
+  }
+  .ride.encore {
+    animation: sprint 1.6s ease-in-out;
+  }
+  .chassis {
+    animation: brakes 1.5s ease-out;
+  }
+  .encore .chassis {
+    animation: wheelie 1.6s ease-in-out;
+  }
+  .streaks {
+    animation: accelerate 1.5s ease-in-out;
+  }
+  .hub {
+    animation: spin-wheel 1.55s ease-out;
+  }
+  .journal-hero h1 > * {
+    animation-name: racing-type;
+  }
+  .journal-hero .portrait {
+    animation-name: shutter;
+  }
+  .race-header .eyebrow::before {
+    animation: chequers 0.85s ease-out;
+  }
+}
+@keyframes grid-start {
+  from {
+    transform: translateX(max(-60vw, -700px));
+  }
+  58% {
+    transform: translateX(22%);
+  }
+  82% {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sprint {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(-12%);
+  }
+  42% {
+    transform: translateX(min(74vw, 740px));
+    opacity: 1;
+  }
+  42.1%,
+  46% {
+    opacity: 0;
+  }
+  46.1% {
+    transform: translateX(max(-74vw, -740px));
+    opacity: 1;
+  }
+  82% {
+    transform: translateX(11%);
+  }
+}
+@keyframes wheelie {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  58% {
+    transform: rotate(-8deg);
+  }
+  74% {
+    transform: rotate(1deg) scaleY(0.93);
+  }
+}
+@keyframes brakes {
+  55% {
+    transform: scaleY(0.9);
+  }
+  76% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes accelerate {
+  30%,
+  64% {
+    opacity: 0.85;
+  }
+  0%,
+  85%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spin-wheel {
+  to {
+    transform: rotate(1320deg);
+  }
+}
+@keyframes chequers {
+  from {
+    background-position: -80px 0;
+  }
+}
+@keyframes racing-type {
+  from {
+    opacity: 0;
+    transform: translateX(-0.4em) skewX(-16deg);
+  }
+}
+@keyframes shutter {
+  from {
+    clip-path: polygon(0 0, 13% 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+  }
+}

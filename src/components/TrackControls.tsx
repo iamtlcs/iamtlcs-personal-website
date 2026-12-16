@@ -45,7 +45,7 @@ export function TrackControls({
           <span className="eyebrow">
             {l.sector} 0{d.sector + 1} / 08
           </span>
-          <strong>
+          <strong key={active.id}>
             {active.name} <ArrowUpRight size={18} aria-hidden />
           </strong>
         </button>
@@ -123,7 +123,7 @@ export function TrackControls({
             <>
               <Headset size={18} aria-hidden />
               <span>
-                <strong>{lapLabel}</strong> ·{" "}
+                <strong key={active.id}>{lapLabel}</strong> ·{" "}
                 {d.automatic ? l.watching : l.driving}
               </span>
             </>
