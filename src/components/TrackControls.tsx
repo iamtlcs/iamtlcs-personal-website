@@ -7,6 +7,7 @@ import {
   Play,
   RotateCcw,
   ArrowUpRight,
+  Headset,
 } from "lucide-react";
 import type { Drive } from "@/hooks/useDrive";
 import type { Sector } from "@/lib/sectors";
@@ -31,6 +32,8 @@ export function TrackControls({
     t: { skills: s },
   } = useLanguage();
   const l = s.drive;
+  const lapLabel = l.lap + " " + String(d.lap).padStart(2, "0");
+  const radioLap = d.lap === 5;
   return (
     <div className="driver-panel">
       <div className="current-stop">
@@ -46,9 +49,7 @@ export function TrackControls({
             {active.name} <ArrowUpRight size={18} aria-hidden />
           </strong>
         </button>
-        <span className="lap-label">
-          {l.lap} {String(d.lap).padStart(2, "0")}
-        </span>
+        <span className="lap-label">{lapLabel}</span>
       </div>
       <div className="speed-line" aria-hidden>
         <div ref={d.meter} />
@@ -113,7 +114,22 @@ export function TrackControls({
           ))}
         </div>
       </div>
-      <p>{s.instructions}</p>
+      <p className="drive-tip">
+        <span className={radioLap ? "invisible" : undefined}>
+          {s.instructions}
+        </span>
+        <span className="lap-radio" role="status">
+          {radioLap && (
+            <>
+              <Headset size={18} aria-hidden />
+              <span>
+                <strong>{lapLabel}</strong> ·{" "}
+                {d.automatic ? l.watching : l.driving}
+              </span>
+            </>
+          )}
+        </span>
+      </p>
     </div>
   );
 }
