@@ -330,7 +330,10 @@ export default function F1RaceTrackSkills() {
       <div className="sector-list">
         {sectors.map((sector, i) => (
           <button key={sector.id} onClick={() => setSelectedSector(sector)}>
-            <span className="race-number">0{i + 1}</span>
+            <span className="sector-index">
+              <span className="race-number">0{i + 1}</span>
+              <sector.icon className="sector-icon" aria-hidden />
+            </span>
             <span>
               <strong>{sector.name}</strong>
               <small>
