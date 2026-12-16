@@ -10,7 +10,7 @@ import React, {
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { ErrorBoundary } from "react-error-boundary";
-import { X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight, Terminal } from "lucide-react";
 import { getSectors, type Sector, type SkillWithIcon } from "@/lib/sectors";
 import { useDrive } from "@/hooks/useDrive";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -50,6 +50,14 @@ function SkillIcon({ skill, size = 40, className = "" }: SkillIconProps) {
     margin: "4px",
     padding: "2px",
   };
+
+  if (skill.icon === "fas:terminal") {
+    return (
+      <div style={containerStyle}>
+        <Terminal size={size * 0.8} strokeWidth={2.5} aria-hidden />
+      </div>
+    );
+  }
 
   // If image failed to load, use Font Awesome icon as fallback
   if (imageError) {
