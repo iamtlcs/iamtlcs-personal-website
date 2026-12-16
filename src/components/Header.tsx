@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun, Sunset } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -26,7 +26,7 @@ export default function Header({
         onClick={() => navigate("home")}
         aria-label="Simon Cheung"
       >
-        <Sunset aria-hidden />
+        <span className="stripes" aria-hidden />
         iamtlcs
       </button>
       <nav aria-label={t.home.name}>
