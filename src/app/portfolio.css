@@ -621,8 +621,8 @@ details[open] .expand {
   --tag: var(--spot);
 }
 .journal-hero h1,
-.race-header h1,
-.race-number {
+.skills-page .race-header h1,
+.skills-page .race-number {
   font:
     italic 800 clamp(3.1rem, 8vw, 7rem)/0.91 var(--racing),
     sans-serif;
@@ -632,10 +632,10 @@ details[open] .expand {
 .journal-hero h1 em {
   color: var(--spot);
 }
-.race-number {
+.skills-page .race-number {
   font-size: 2.75rem;
 }
-.race-header h1 {
+.skills-page .race-header h1 {
   font-size: clamp(3rem, 6vw, 5.4rem);
 }
 .race-header .eyebrow::before {
@@ -656,19 +656,19 @@ details[open] .expand {
 .race-header {
   margin-bottom: 1.6rem;
 }
-.map-stop {
+.skills-page .map-stop {
   font: italic 800 1.45rem var(--racing);
   border-radius: 0;
   transform: translate(-50%, -50%) skew(-6deg);
 }
-.driver-panel {
+.skills-page .driver-panel {
   border-top: 3px solid var(--spot);
 }
 @media (max-width: 720px) {
   .journal-hero h1 {
     font-size: 15vw;
   }
-  .race-header h1 {
+  .skills-page .race-header h1 {
     font-size: 13vw;
   }
 }

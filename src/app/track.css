@@ -323,3 +323,23 @@
     width: 16px;
   }
 }
+
+.sector-marker-3d[aria-current="step"] {
+  background: var(--spot);
+  color: var(--paper);
+  border-color: var(--paper) !important;
+}
+@media (max-width: 720px) {
+  .map-stop:nth-of-type(1),
+  .map-stop:nth-of-type(2),
+  .map-stop:nth-of-type(5),
+  .map-stop:nth-of-type(6) {
+    margin-top: 10px;
+  }
+  .map-stop:nth-of-type(3),
+  .map-stop:nth-of-type(4),
+  .map-stop:nth-of-type(7),
+  .map-stop:nth-of-type(8) {
+    margin-top: -10px;
+  }
+}

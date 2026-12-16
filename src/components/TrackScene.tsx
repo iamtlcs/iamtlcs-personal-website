@@ -12,6 +12,7 @@ interface SectorMarkerProps {
   sector: Sector;
   onClick: () => void;
   number: number;
+  current: boolean;
 }
 
 // ============================================================================
@@ -774,7 +775,7 @@ function RacingCar({ drive, color }: { drive: Drive; color: string }) {
 // SECTOR MARKER COMPONENT
 // ============================================================================
 
-function SectorMarker({ sector, onClick, number }: SectorMarkerProps) {
+function SectorMarker({ sector, onClick, number, current }: SectorMarkerProps) {
   const Icon = sector.icon;
   const position = useMemo(() => {
     const pos = new InfinityCurve(TRACK_CONFIG.SCALE).getPoint(sector.position);
@@ -785,6 +786,7 @@ function SectorMarker({ sector, onClick, number }: SectorMarkerProps) {
     <group position={position}>
       <Html center distanceFactor={13} zIndexRange={[20, 1]}>
         <button
+          aria-current={current ? "step" : undefined}
           aria-label={sector.name}
           title={sector.name}
           className="sector-marker-3d"
@@ -849,6 +851,7 @@ function Scene3D({
             sector={sector}
             onClick={() => onSectorClick(sector)}
             number={index + 1}
+            current={index === drive.sector}
           />
         ))}
 
@@ -882,11 +885,6 @@ function WebGLContextObserver({
   return null;
 }
 
-function NoCanvas({ onFailure }: { onFailure: () => void }) {
-  useEffect(onFailure, [onFailure]);
-  return null;
-}
-
 export default function TrackScene({
   active,
   onFailure,
@@ -900,7 +898,6 @@ export default function TrackScene({
   const { drive, lowPower } = scene;
   return (
     <Canvas
-      fallback={<NoCanvas onFailure={onFailure} />}
       camera={{
         position: compact ? [1, 19, 13] : [3, 11, 12],
         fov: CAMERA_CONFIG.FOV,
