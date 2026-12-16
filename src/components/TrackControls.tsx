@@ -8,6 +8,14 @@ import {
   RotateCcw,
   ArrowUpRight,
   Headset,
+  Camera,
+  Volume2,
+  VolumeX,
+  Megaphone,
+  Wrench,
+  Zap,
+  CirclePause,
+  Hand,
 } from "lucide-react";
 import type { Drive } from "@/hooks/useDrive";
 import type { Sector } from "@/lib/sectors";
@@ -16,6 +24,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const pedals = [
   ["left", ArrowLeft],
   ["right", ArrowRight],
+  ["handbrake", CirclePause],
+  ["boost", Zap],
   ["brake", ArrowDown],
   ["throttle", ArrowUp],
 ] as const;
@@ -33,7 +43,16 @@ export function TrackControls({
   } = useLanguage();
   const l = s.drive;
   const lapLabel = l.lap + " " + String(d.lap).padStart(2, "0");
-  const radioLap = d.lap === 5;
+  const radioLap = (
+    {
+      5: l.watching,
+      10: l.lap10,
+      20: l.lap20,
+      42: l.lap42,
+      100: l.lap100,
+    } as Record<number, string>
+  )[d.lap];
+  const camera = d.camera === "orbit" ? l.overview : l[d.camera];
   return (
     <div className="driver-panel">
       <div className="current-stop">
@@ -53,6 +72,53 @@ export function TrackControls({
       </div>
       <div className="speed-line" aria-hidden>
         <div ref={d.meter} />
+      </div>
+      <div className="instruments">
+        <div className="telemetry">
+          <span>
+            <b ref={d.gauge}>000</b> km/h
+          </span>
+          <span className="charge" title={l.boost}>
+            <Zap size={13} />
+            <i>
+              <span ref={d.battery} />
+            </i>
+          </span>
+        </div>
+        {d.view3D && (
+          <button
+            aria-label={l.camera + " · " + camera}
+            title={l.camera + " (C)"}
+            onClick={d.cycle}
+          >
+            <Camera size={17} />
+            {camera}
+          </button>
+        )}
+        <button onClick={d.honk} aria-label={l.horn} title={l.horn + " (H)"}>
+          <Megaphone size={17} />
+        </button>
+        {d.view3D && (
+          <button onClick={d.wave} aria-label={l.wave} title={l.wave}>
+            <Hand size={17} />
+          </button>
+        )}
+        <button
+          onClick={d.toggleSound}
+          aria-pressed={d.sound}
+          aria-label={l.sound}
+          title={l.sound}
+        >
+          {d.sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
+        </button>
+        <button
+          className="pit-button"
+          title={l.pit + " (P)"}
+          onClick={() => d.enter(d.sector)}
+        >
+          <Wrench size={17} />
+          {l.pit}
+        </button>
       </div>
       <div className="drive-controls">
         <div className="drive-mode" role="group" aria-label={l.mode}>
@@ -84,6 +150,7 @@ export function TrackControls({
               onContextMenu={(e) => e.preventDefault()}
               onPointerDown={(e) => {
                 if (e.button !== 0) return;
+                e.preventDefault();
                 e.currentTarget.setPointerCapture(e.pointerId);
                 d.press("pointer" + e.pointerId, input);
               }}
@@ -116,15 +183,15 @@ export function TrackControls({
       </div>
       <p className="drive-tip">
         <span className={radioLap ? "invisible" : undefined}>
-          {s.instructions}
+          <span className="drive-keys">{l.keys}</span>
+          <span className="drive-touch">{l.touch}</span>
         </span>
         <span className="lap-radio" role="status">
           {radioLap && (
             <>
               <Headset size={18} aria-hidden />
               <span>
-                <strong>{lapLabel}</strong> ·{" "}
-                {d.automatic ? l.watching : l.driving}
+                <strong>{lapLabel}</strong> · {radioLap}
               </span>
             </>
           )}

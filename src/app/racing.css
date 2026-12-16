@@ -1,0 +1,229 @@
+.track-layout {
+  scroll-margin-block: 5rem 1rem;
+}
+.track-stage.scene-view {
+  height: clamp(390px, 38vw, 550px);
+  background: var(--track-bg);
+  color: var(--ink);
+}
+.skills-page .orbit-tip {
+  font: 12px var(--mono);
+  color: var(--ink);
+  background: var(--paper);
+  padding: 4px 8px;
+  left: 10px;
+  bottom: 10px;
+}
+.skills-page .instruments,
+.telemetry,
+.charge,
+.skills-page .instruments button,
+.skills-page .pit-button,
+.parts-list button,
+.pit-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.instruments {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  padding-top: 0.8rem;
+}
+.telemetry {
+  margin-right: auto;
+  font: 13px var(--mono);
+  gap: 1rem;
+}
+.telemetry b {
+  font-size: 1.2rem;
+}
+.charge {
+  color: var(--spot);
+}
+.charge i,
+.charge i span {
+  width: 52px;
+  height: 5px;
+  display: block;
+  background: var(--line);
+}
+.charge i span {
+  transform-origin: left;
+  background: currentColor;
+}
+.skills-page .instruments button,
+.skills-page .pit-button,
+.parts-list button {
+  border: 1px solid var(--edge);
+  font: 500 0.88rem var(--sans);
+  padding: 0 0.8rem;
+  min-height: 42px;
+  justify-content: center;
+}
+.skills-page .pit-button,
+.skills-page .instruments button.pit-button,
+.instruments button:hover,
+.instruments button[aria-pressed="true"],
+.parts-list button[aria-pressed="true"],
+.parts-list button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.skill-content .pit-button {
+  margin-top: 1.3rem;
+}
+.skills-page .pedals button {
+  min-width: 0;
+  padding-inline: 0.7rem;
+}
+.skills-page .pedals button[data-input="boost"] {
+  color: var(--spot);
+}
+.skills-page .pedals button[data-input="boost"][aria-pressed="true"] {
+  color: var(--paper);
+}
+.drive-touch {
+  display: none;
+}
+.pit-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pit-heading strong {
+  font: 500 1.5rem var(--display);
+}
+.pit-panel {
+  padding-top: 1rem;
+  min-width: 0;
+}
+.pit-panel p {
+  margin-block: 0.7rem;
+  color: var(--muted);
+}
+.pit-panel p strong {
+  color: var(--ink);
+}
+.parts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.parts-list button {
+  padding-inline: 0.65rem;
+  gap: 0.18rem;
+}
+.parts-list small {
+  font: 11px var(--mono);
+}
+.track-layout[data-pit="true"] .map-view {
+  display: none;
+}
+.track-layout[data-pit="true"]:has(.map-view) {
+  display: block;
+}
+.track-layout[data-pit="true"] .scene-view {
+  height: clamp(360px, 37vw, 520px);
+}
+.track-stage .sector-marker-3d,
+.tool-pin {
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 12px var(--mono);
+  width: 49px;
+  height: 30px;
+  box-shadow: 0 2px 0 #0002;
+}
+.track-stage .sector-marker-3d[aria-current],
+.tool-pin[aria-pressed="true"],
+.tool-pin:hover,
+.track-stage .sector-marker-3d:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tool-pin {
+  width: 32px;
+}
+@media (min-width: 980px) {
+  .skills-page .driver-panel:has(.instruments) {
+    column-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .skills-page .driver-panel .drive-controls {
+    gap: 0.65rem;
+  }
+  .skills-page .driver-panel .pedals button span {
+    display: none;
+  }
+  .skills-page .driver-panel .instruments {
+    row-gap: 0.45rem;
+  }
+  .skills-page .current-stop {
+    min-width: 0;
+  }
+  .skills-page .current-stop strong {
+    font-size: clamp(1.3rem, 2.1vw, 2rem);
+  }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .drive-keys {
+    display: none;
+  }
+  .drive-touch {
+    display: inline;
+  }
+}
+@media (max-width: 767px) {
+  .skills-page .track-stage.scene-view {
+    height: clamp(265px, 75vw, 385px);
+  }
+  .skills-page .track-layout[data-pit="true"] .scene-view {
+    height: clamp(270px, 83vw, 390px);
+  }
+  .skills-page .track-stage .sector-marker-3d {
+    width: 30px;
+    height: 29px;
+  }
+  .skills-page .pedals span,
+  .skills-page .orbit-tip {
+    display: none;
+  }
+  .skills-page .pedals,
+  .skills-page .drive-mode {
+    width: 100%;
+  }
+  .skills-page .pedals button {
+    flex: 1 !important;
+    padding: 0;
+  }
+  .telemetry {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .skills-page .instruments {
+    gap: 0.28rem;
+  }
+  .skills-page .instruments button {
+    padding-inline: 0.35rem;
+    flex: auto;
+    font-size: 0.78rem;
+    min-width: 34px;
+  }
+  .skills-page .instruments button.pit-button svg {
+    display: none;
+  }
+  .parts-list button {
+    font-size: 0.8rem;
+  }
+}
+.skills-page .track-stage:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 980px) and (max-width: 1150px) {
+  .skills-page .driver-panel .pedals button {
+    padding-inline: 0.5rem;
+  }
+}
