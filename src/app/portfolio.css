@@ -172,6 +172,21 @@ select {
   font-weight: 600;
   line-height: 1.5;
 }
+.journal-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: clamp(44px, 5.3vw, 88px) 0;
+}
+.journal-hero h1 {
+  font-size: clamp(3rem, 7.6vw, 6.5rem);
+  letter-spacing: -0.065em;
+  margin: clamp(20px, 2vw, 38px) 0 12px;
+}
+.journal-hero .text-link {
+  margin-top: clamp(15px, 2vw, 30px);
+}
 .portrait,
 .photo,
 .photo-frame {
@@ -244,9 +259,6 @@ select {
   grid-template-columns: 31% 1fr;
   gap: 7%;
 }
-.profile .portrait {
-  margin-top: 28px;
-}
 .prose,
 .project-detail p {
   line-height: 1.72;
@@ -264,8 +276,7 @@ select {
   border: 0;
   padding-top: 0;
 }
-.project-page > h1,
-.race-header {
+.project-page > h1 {
   margin: clamp(36px, 4vw, 68px) 0;
 }
 .atlas {
@@ -349,36 +360,6 @@ details[open] .expand {
   max-height: 260px;
   object-fit: contain;
 }
-.race-header h1,
-.race-number {
-  font:
-    italic 800 clamp(3.4rem, 7vw, 7rem)/1 var(--racing),
-    "PingFang HK",
-    sans-serif;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-}
-.race-header h1 {
-  margin: 1rem 0 1.4rem;
-}
-.race-header .eyebrow,
-.race-number {
-  color: light-dark(#ba301c, #ff836d);
-}
-.race-header:before {
-  content: "";
-  display: block;
-  width: 92px;
-  height: 24px;
-  background: conic-gradient(
-    var(--ink) 25%,
-    transparent 0 50%,
-    var(--ink) 0 75%,
-    transparent 0
-  );
-  background-size: 24px 24px;
-  float: right;
-}
 .sector-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -390,9 +371,6 @@ details[open] .expand {
   padding: 1.3rem 0;
   border-top: 1px solid var(--line);
   font-size: 1.16rem;
-}
-.race-number {
-  font-size: 2.65rem;
 }
 .contact-page {
   padding: clamp(70px, 9vw, 160px) 0;
@@ -463,9 +441,6 @@ details[open] .expand {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  .profile .portrait {
-    max-width: 400px;
-  }
   .credentials .line-item:first-child {
     border-top: 1px solid var(--line);
     padding-top: 13px;
@@ -485,6 +460,7 @@ details[open] .expand {
     font-size: clamp(0.76rem, 3.37vw, 0.92rem);
     gap: 0.45rem;
   }
+  .journal-hero,
   .project-detail,
   .atlas,
   .sector-list {
@@ -567,14 +543,6 @@ details[open] .expand {
   .sector-list {
     gap: 0;
   }
-  .race-header:before {
-    width: 48px;
-    height: 16px;
-    background-size: 16px 16px;
-  }
-  .race-header .eyebrow {
-    max-width: 72%;
-  }
   .colophon {
     display: grid;
     gap: 0.75rem;
@@ -606,156 +574,6 @@ details[open] .expand {
 .mast {
   border-bottom-width: 3px;
 }
-.programme {
-  padding: clamp(40px, 5.3vw, 80px) 0;
-}
-.poster {
-  display: grid;
-  grid-template-columns: 41% 59%;
-  align-items: center;
-  margin-bottom: clamp(35px, 4.8vw, 78px);
-}
-.poster h1 {
-  font:
-    italic 800 min(12vw, 160px)/0.85 var(--racing),
-    sans-serif;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  margin: 1.5rem 0 2.3rem;
-}
-.poster h1 span {
-  color: var(--spot);
-  display: block;
-}
-.poster .eyebrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  color: var(--ink);
-}
-.poster .lede {
-  font-weight: 600;
-  font-size: clamp(1rem, 1.55vw, 1.45rem);
-}
-.circuit svg {
-  display: block;
-  width: 100%;
-  margin-block: 1rem;
-  overflow: visible;
-}
-.checker {
-  width: 60px;
-  height: 20px;
-  background: conic-gradient(
-    var(--ink) 25%,
-    transparent 0 50%,
-    var(--ink) 0 75%,
-    transparent 0
-  );
-  background-size: 20px 20px;
-}
-.turns {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-.turns button {
-  font: italic 800 clamp(1.4rem, 2.4vw, 2.1rem)/1 var(--racing);
-  padding: 1rem 0;
-  border-right: 1px solid var(--line);
-}
-.turns button:last-child {
-  border: none;
-}
-.turns button:hover {
-  color: var(--spot);
-}
-.turns button[aria-pressed="true"] {
-  background: var(--spot);
-  color: var(--paper);
-}
-.sector-summary {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-  margin-top: 2rem;
-}
-.sector-summary .race-number {
-  font-size: clamp(3.2rem, 6.8vw, 6.3rem);
-  color: var(--spot);
-}
-.sector-summary h2 {
-  font:
-    700 clamp(1.3rem, 2.4vw, 2.1rem)/1.25 var(--sans),
-    sans-serif;
-  letter-spacing: -0.035em;
-}
-.sector-summary p {
-  font-size: clamp(0.95rem, 1.4vw, 1.17rem);
-  margin-top: 0.4rem;
-  color: var(--muted);
-}
-.sector-summary button {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-@media (max-width: 720px) {
-  .poster {
-    display: block;
-    margin-bottom: 1.6rem;
-  }
-  .poster h1 {
-    font-size: 15.4vw;
-    margin: 1.12rem 0 1.3rem;
-    white-space: nowrap;
-  }
-  .poster h1 span {
-    display: inline;
-  }
-  .circuit {
-    margin-top: 2rem;
-  }
-  .circuit .eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0;
-  }
-  .circuit .eyebrow span:last-child {
-    flex-shrink: 0;
-  }
-  .turns {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .turns button {
-    padding-block: 0.8rem;
-  }
-  .turns button:nth-child(4) {
-    border: none;
-  }
-  .sector-summary {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1rem;
-    margin-top: 1.25rem;
-  }
-  .sector-summary button {
-    grid-column: 1/-1;
-    margin-left: 0;
-  }
-  .selected small {
-    display: none;
-  }
-}
-
-
 /* Drei projects these controls into the HTML layer above the track. */
 .sector-marker-3d {
   display: flex;
@@ -770,4 +588,87 @@ details[open] .expand {
   background: #121724;
   font: 600 22px/1 var(--mono);
   overflow-wrap: normal;
+}
+
+@media (max-width: 720px) {
+  .journal-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.25rem 0 1.9rem;
+  }
+  .journal-hero h1 {
+    font-size: 12.9vw;
+    margin-bottom: 0.55rem;
+  }
+  .journal-hero .text-link {
+    margin-top: 0.6rem;
+  }
+}
+
+.profile .prose {
+  max-width: 66ch;
+}
+.profile.chapter {
+  margin-bottom: clamp(36px, 4.25vw, 68px);
+}
+
+.skills-page {
+  --track-bg: var(--paper);
+  --edge: var(--muted);
+  --road: var(--ink);
+  --marking: var(--paper);
+  --paint: #ea3521;
+  --tag: var(--spot);
+}
+.journal-hero h1,
+.race-header h1,
+.race-number {
+  font:
+    italic 800 clamp(3.1rem, 8vw, 7rem)/0.91 var(--racing),
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.journal-hero h1 em {
+  color: var(--spot);
+}
+.race-number {
+  font-size: 2.75rem;
+}
+.race-header h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+.race-header .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 48px;
+  height: 16px;
+  margin-right: 1rem;
+  vertical-align: middle;
+  background: conic-gradient(
+    var(--ink) 25%,
+    transparent 0 50%,
+    var(--ink) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+.race-header {
+  margin-bottom: 1.6rem;
+}
+.map-stop {
+  font: italic 800 1.45rem var(--racing);
+  border-radius: 0;
+  transform: translate(-50%, -50%) skew(-6deg);
+}
+.driver-panel {
+  border-top: 3px solid var(--spot);
+}
+@media (max-width: 720px) {
+  .journal-hero h1 {
+    font-size: 15vw;
+  }
+  .race-header h1 {
+    font-size: 13vw;
+  }
 }

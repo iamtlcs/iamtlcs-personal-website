@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Simon Cheung Tak Leung - Portfolio',
     short_name: 'Simon Cheung',
-    description: 'Portfolio of Simon Cheung Tak Leung - Full Stack & DevOps Engineer',
+    description: 'Portfolio of Simon Cheung Tak Leung - DevOps & Site Reliability Engineer',
     start_url: '/',
     display: 'standalone',
     background_color: '#1e293b',

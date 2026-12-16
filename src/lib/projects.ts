@@ -1,7 +1,6 @@
 export const featured = [
   {
     id: "ecsBlueGreen",
-    name: "blue",
     short: "ecs",
     repo: "ecs-bluegreen",
     stack: "AWS ECS / Terraform",
@@ -10,7 +9,6 @@ export const featured = [
   },
   {
     id: "urlShortener",
-    name: "short",
     short: "url",
     repo: "url-shortener",
     stack: "Lambda / DynamoDB",
@@ -19,7 +17,6 @@ export const featured = [
   },
   {
     id: "shell",
-    name: "shell",
     short: "cshell",
     repo: "make-my-own-shell",
     stack: "C / Unix",

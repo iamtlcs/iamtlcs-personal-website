@@ -1,0 +1,119 @@
+import {
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Pause,
+  Play,
+  RotateCcw,
+  ArrowUpRight,
+} from "lucide-react";
+import type { Drive } from "@/hooks/useDrive";
+import type { Sector } from "@/lib/sectors";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+const pedals = [
+  ["left", ArrowLeft],
+  ["right", ArrowRight],
+  ["brake", ArrowDown],
+  ["throttle", ArrowUp],
+] as const;
+export function TrackControls({
+  drive: d,
+  active,
+  onExplore,
+}: {
+  drive: Drive;
+  active: Sector;
+  onExplore: () => void;
+}) {
+  const {
+    t: { skills: s },
+  } = useLanguage();
+  const l = s.drive;
+  return (
+    <div className="driver-panel">
+      <div className="current-stop">
+        <button
+          className="sector-link"
+          onClick={onExplore}
+          aria-label={l.details + " · " + active.name}
+        >
+          <span className="eyebrow">
+            {l.sector} 0{d.sector + 1} / 08
+          </span>
+          <strong>
+            {active.name} <ArrowUpRight size={18} aria-hidden />
+          </strong>
+        </button>
+        <span className="lap-label">
+          {l.lap} {String(d.lap).padStart(2, "0")}
+        </span>
+      </div>
+      <div className="speed-line" aria-hidden>
+        <div ref={d.meter} />
+      </div>
+      <div className="drive-controls">
+        <div className="drive-mode" role="group" aria-label={l.mode}>
+          <button aria-pressed={d.automatic} onClick={() => d.mode(true)}>
+            {l.auto}
+          </button>
+          <button aria-pressed={!d.automatic} onClick={() => d.mode(false)}>
+            {l.manual}
+          </button>
+          <button
+            aria-label={d.paused ? l.resume : l.pause}
+            title={d.paused ? l.resume : l.pause}
+            onClick={d.pause}
+          >
+            {d.paused ? <Play size={17} /> : <Pause size={17} />}
+          </button>
+          <button aria-label={l.reset} title={l.reset} onClick={d.reset}>
+            <RotateCcw size={17} />
+          </button>
+        </div>
+        <div className="pedals" role="group" aria-label={l.controls}>
+          {pedals.map(([input, Icon]) => (
+            <button
+              key={input}
+              aria-label={l[input]}
+              title={l[input]}
+              aria-pressed={d.pressed.has(input)}
+              data-input={input}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                if (e.button !== 0) return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                d.press("pointer" + e.pointerId, input);
+              }}
+              onPointerUp={(e) => d.release("pointer" + e.pointerId)}
+              onLostPointerCapture={(e) => d.release("pointer" + e.pointerId)}
+              onPointerCancel={(e) => d.release("pointer" + e.pointerId)}
+              onKeyDown={(e) => {
+                if (e.key === " " || e.key === "Enter") {
+                  e.preventDefault();
+                  if (!e.repeat) d.press("button" + input, input);
+                }
+              }}
+              onKeyUp={() => d.release("button" + input)}
+              onBlur={() => d.release("button" + input)}
+              onClick={(e) => {
+                if (e.detail === 0) {
+                  const id = "tap" + input;
+                  d.press(id, input);
+                  window.setTimeout(() => d.release(id), 200);
+                }
+              }}
+            >
+              <Icon size={19} aria-hidden />
+              {(input === "throttle" || input === "brake") && (
+                <span>{l[input]}</span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p>{s.instructions}</p>
+    </div>
+  );
+}

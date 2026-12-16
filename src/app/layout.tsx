@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./portfolio.css";
+import "./track.css";
 
 const sans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", variable: "--sans", weight:"100 1000" });
 const serif = localFont({ src: [
@@ -15,14 +16,14 @@ const racing = localFont({ src: "./fonts/barlow-condensed-latin-800-italic.woff2
 export const metadata: Metadata = {
   metadataBase: new URL('https://iamtlcs.vercel.app'),
   title: {
-    default: "Simon Cheung Tak Leung - Full Stack & DevOps Engineer",
+    default: "Simon Cheung Tak Leung - DevOps & Site Reliability Engineer",
     template: "%s | Simon Cheung Tak Leung"
   },
-  description: "Portfolio of Simon Cheung Tak Leung - A passionate Full Stack & DevOps Engineer specializing in React, Node.js, AWS, and cloud-native solutions. Building scalable and dynamic web experiences.",
+  description: "Simon Cheung is a DevOps engineer in Hong Kong working on infrastructure automation, observability and site reliability.",
   keywords: [
     "Simon Cheung", 
     "Simon Cheung Tak Leung", 
-    "Full Stack Developer", 
+    "Site Reliability Engineering",
     "DevOps Engineer", 
     "React Developer",
     "Node.js Developer",
@@ -74,14 +75,14 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://iamtlcs.vercel.app',
     siteName: 'Simon Cheung Tak Leung - Portfolio',
-    title: 'Simon Cheung Tak Leung - Full Stack & DevOps Engineer',
-    description: 'Portfolio of Simon Cheung Tak Leung - A passionate Full Stack & DevOps Engineer specializing in React, Node.js, AWS, and cloud-native solutions.',
+    title: 'Simon Cheung Tak Leung - DevOps & Site Reliability Engineer',
+    description: 'Simon Cheung is a DevOps engineer in Hong Kong working on infrastructure automation, observability and site reliability.',
     images: [
       {
         url: '/MyPhoto1.png',
         width: 1200,
         height: 630,
-        alt: 'Simon Cheung Tak Leung - Full Stack & DevOps Engineer',
+        alt: 'Simon Cheung Tak Leung - DevOps & Site Reliability Engineer',
         type: 'image/png',
       }
     ],
@@ -109,8 +110,8 @@ export default function RootLayout({
     "@type": "Person",
     "name": "Simon Cheung Tak Leung",
     "alternateName": "Simon Cheung",
-    "jobTitle": ["Full Stack Developer", "DevOps Engineer"],
-    "description": "Passionate Full Stack & DevOps Engineer specializing in React, Node.js, AWS, and cloud-native solutions",
+    "jobTitle": ["DevOps Engineer"],
+    "description": "DevOps engineer focused on infrastructure automation, observability and site reliability.",
     "url": "https://iamtlcs.vercel.app",
     "image": "https://iamtlcs.vercel.app/MyPhoto1.png",
     "sameAs": [
@@ -120,10 +121,6 @@ export default function RootLayout({
     "mainEntityOfPage": {
       "@type": "ProfilePage",
       "@id": "https://iamtlcs.vercel.app"
-    },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Freelance Developer"
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
@@ -145,10 +142,6 @@ export default function RootLayout({
     ],
     "workLocation": {
       "@type": "Place",
-      "name": "Hong Kong"
-    },
-    "nationality": {
-      "@type": "Country",
       "name": "Hong Kong"
     },
     "contactPoint": {

@@ -50,7 +50,7 @@ export function Portrait({ priority = false }: { priority?: boolean }) {
   );
 }
 
-export function Profile({ showPhoto = false }: { showPhoto?: boolean }) {
+export function Profile() {
   const {
     t: { home: h, common: c },
   } = useLanguage();
@@ -59,7 +59,6 @@ export function Profile({ showPhoto = false }: { showPhoto?: boolean }) {
       <section className="profile chapter">
         <div>
           <h2>{h.aboutMe}</h2>
-          {showPhoto && <Portrait />}
         </div>
         <div className="prose">
           <p>
@@ -71,26 +70,7 @@ export function Profile({ showPhoto = false }: { showPhoto?: boolean }) {
               ),
             })}
           </p>
-          <p>
-            {interpolate(h.aboutParagraph2, {
-              techStack: h.techStack,
-              cloudPlatforms: h.cloudPlatforms,
-            })}
-          </p>
-          <p>
-            {interpolate(h.aboutParagraph3, {
-              linkedIn: (
-                <a key="li" href="https://linkedin.com/in/iamtlcs">
-                  LinkedIn
-                </a>
-              ),
-              github: (
-                <a key="gh" href="https://github.com/iamtlcs">
-                  GitHub
-                </a>
-              ),
-            })}
-          </p>
+          <p>{h.aboutParagraph2}</p>
         </div>
       </section>
       <section className="chapter credentials">
