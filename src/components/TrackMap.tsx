@@ -57,6 +57,9 @@ export function TrackMap({
 }) {
   const carRef = useRef<SVGGElement>(null);
   const { moving, car, resetCount } = drive;
+  // The two crossings are at ¼ and ¾ of a lap. Change layers at the
+  // outer bends, so the deck itself hides only the part of the car beneath it.
+  const lowerLoop = sectors[drive.sector].position >= 0.5;
   useEffect(() => {
     let id = 0;
     const draw = () => {
@@ -70,7 +73,7 @@ export function TrackMap({
     <div className="track-map">
       <svg viewBox="0 0 1000 418" aria-hidden="true">
         <Surface route={road} />
-        <Surface route={bridge} />
+        {!lowerLoop && <Surface route={bridge} />}
         <path
           stroke="var(--marking)"
           strokeWidth="8"
@@ -97,6 +100,7 @@ export function TrackMap({
             <ellipse rx="6" ry="5" fill="#15191b" />
           </g>
         </g>
+        {lowerLoop && <Surface route={bridge} />}
       </svg>
       {sectors.map((sector, i) => {
         const p = project(sector.position);
