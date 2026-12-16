@@ -779,12 +779,13 @@ function SectorMarker({ sector, onClick, number, current }: SectorMarkerProps) {
   const Icon = sector.icon;
   const position = useMemo(() => {
     const pos = new InfinityCurve(TRACK_CONFIG.SCALE).getPoint(sector.position);
-    pos.y += 2;
+    // Keep the road clear and separate the sectors on either side of the bridge.
+    pos.z += Math.sign(pos.z) * 2.35;
     return pos;
   }, [sector.position]);
   return (
     <group position={position}>
-      <Html center distanceFactor={13} zIndexRange={[20, 1]}>
+      <Html center zIndexRange={[20, 1]}>
         <button
           aria-current={current ? "step" : undefined}
           aria-label={sector.name}
@@ -857,6 +858,7 @@ function Scene3D({
 
       {/* Camera Controls */}
       <OrbitControls
+        target={[0, 1.25, 0]}
         enablePan={true}
         enableZoom={true}
         enableRotate={true}
@@ -899,7 +901,7 @@ export default function TrackScene({
   return (
     <Canvas
       camera={{
-        position: compact ? [1, 19, 13] : [3, 11, 12],
+        position: compact ? [0, 21, 12] : [0, 14, 8],
         fov: CAMERA_CONFIG.FOV,
       }}
       dpr={lowPower ? 1 : [1, 1.5]}

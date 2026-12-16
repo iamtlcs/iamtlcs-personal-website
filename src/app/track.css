@@ -324,6 +324,33 @@
   }
 }
 
+.sector-marker-3d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 60px;
+  height: 36px;
+  border: 2px solid;
+  border-radius: 5px;
+  color: #fff;
+  background: #121724;
+  font: 600 15px/1 var(--mono);
+  overflow-wrap: normal;
+}
+.sector-marker-3d svg {
+  width: 17px;
+}
+@media (max-width: 767px) {
+  .sector-marker-3d {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .sector-marker-3d svg {
+    display: none;
+  }
+}
 .sector-marker-3d[aria-current="step"] {
   background: var(--spot);
   color: var(--paper);
