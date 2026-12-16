@@ -44,3 +44,9 @@ next-env.d.ts
 /trivy-scan-results/
 /trivy-scan-results.zip
 /trivy-results.*
+
+# Local design tools and their generated reports
+/.agents/skills/impeccable/
+/.agents/skills/design-taste-frontend/
+/.impeccable/
+/.taste-skill/
