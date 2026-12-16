@@ -214,8 +214,13 @@
 .race-number {
   font: italic 400 2.1rem/1 var(--display);
   color: var(--spot);
-  min-width: 1.2em;
-  font-variant-numeric: tabular-nums;
+}
+.sector-index .race-number {
+  inline-size: 2ch;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-box: trim-both cap alphabetic;
 }
 .sector-list button {
   overflow-wrap: normal;
@@ -261,9 +266,11 @@
   border-top: 1px solid var(--line);
   padding: 0.6rem 0;
 }
-.skill-content li img {
-  background: #fff;
-  padding: 2px;
+/* These marks use dark ink on a transparent canvas. */
+.dark
+  .skill-content
+  :is([data-skill="AWS"], [data-skill="Vercel"], [data-skill="Pandas"]) {
+  filter: invert(1) hue-rotate(180deg);
 }
 @media (max-width: 860px) {
   .track-stage {

@@ -21,6 +21,12 @@
     "greeting": "你好，我是",
     "name": "Simon Cheung",
     "aboutMe": "關於我",
+    "quote": {
+      "lang": "zh-HK",
+      "text": "「大音希聲，大象無形。」",
+      "attribution": "——老子{title}",
+      "title": "《道德經》"
+    },
     "aboutParagraph1": "大家好！我是 Simon，一名專注於後端開發的 DevOps 及系統工程師。我喜歡建立穩定可靠、能隨需求擴展的平台。我在{cuhk}修讀統計學，取得理學士學位。也是在那段時間，我開始對分佈式系統、自動化和雲端架構產生濃厚興趣。",
     "cuhk": "香港中文大學",
     "aboutParagraph2": "我主要負責開發後端服務、設計 API 和管理雲端基礎設施。平日我會在 Linux 和 Windows 上使用 Node.js 和 Python，也會用到 AWS 和 Azure 等雲端平台。我喜歡解決複雜的問題，將重複的工作自動化，讓系統既安全又易於維護。",

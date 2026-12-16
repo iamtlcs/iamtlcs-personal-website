@@ -21,6 +21,12 @@
     "greeting": "Bonjour, je suis",
     "name": "Simon Cheung",
     "aboutMe": "À propos",
+    "quote": {
+      "lang": "fr",
+      "text": "« On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux. »",
+      "attribution": "—— Antoine de Saint-Exupéry, {title}",
+      "title": "Le Petit Prince"
+    },
     "aboutParagraph1": "Salut, moi c’est Simon ! Je suis ingénieur systèmes et DevOps, spécialisé dans le développement backend. J’aime créer des plateformes fiables qui tiennent la charge. C’est à {cuhk}, où j’ai obtenu une licence en statistiques, que j’ai commencé à m’intéresser aux systèmes distribués, à l’automatisation et à l’architecture cloud.",
     "cuhk": "l’Université chinoise de Hong Kong",
     "aboutParagraph2": "Je développe des services backend, je conçois des API et je gère des infrastructures cloud. Je travaille avec Node.js et Python sous Linux et Windows, ainsi qu’avec AWS et Azure. J’aime résoudre des problèmes complexes, automatiser les tâches répétitives et veiller à ce que les systèmes restent sûrs et faciles à maintenir.",
