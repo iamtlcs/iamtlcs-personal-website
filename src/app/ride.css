@@ -117,7 +117,7 @@
 }
 @keyframes spin-wheel {
   to {
-    transform: rotate(1320deg);
+    transform: rotate(1440deg);
   }
 }
 @keyframes chequers {
