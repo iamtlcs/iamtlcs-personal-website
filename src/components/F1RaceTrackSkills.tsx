@@ -16,7 +16,7 @@ import { useDrive, type Drive } from "@/hooks/useDrive";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
-import { TrackMap } from "./TrackMap";
+import { TrackMap, RouteInset } from "./TrackMap";
 import { TrackControls } from "./TrackControls";
 import { trackStyle } from "@/lib/trackStyle";
 
@@ -249,7 +249,11 @@ function GaragePanel({ drive: d, sector }: { drive: Drive; sector: Sector }) {
           {l.leave} <X size={16} />
         </button>
       </div>
-      <p>{l.inspect}</p>
+      <p role="status">
+        <strong>{selected.name}</strong> ·{" "}
+        {pitNotes[selected.name as keyof typeof pitNotes]}
+      </p>
+      <p className="pit-instruction">{l.inspect}</p>
       <div className="parts-list">
         {sector.skills.map((s, i) => (
           <button
@@ -263,10 +267,6 @@ function GaragePanel({ drive: d, sector }: { drive: Drive; sector: Sector }) {
           </button>
         ))}
       </div>
-      <p role="status">
-        <strong>{selected.name}</strong> ·{" "}
-        {pitNotes[selected.name as keyof typeof pitNotes]}
-      </p>
     </div>
   );
 }
@@ -290,12 +290,20 @@ export default function F1RaceTrackSkills() {
   const drive = useDrive(sectors, active, reducedMotion, !useMap);
   const inPit = drive.pit !== null;
   const showMap = useMap && (!inPit || !available);
+  const wasInPit = useRef(false);
+  useEffect(() => {
+    if (inPit) {
+      trackRef.current?.scrollIntoView({ block: "nearest" });
+    } else if (wasInPit.current) {
+      trackRef.current
+        ?.querySelector<HTMLButtonElement>(".pit-button")
+        ?.focus({ preventScroll: true });
+    }
+    wasInPit.current = inPit;
+  }, [inPit]);
   function visit(index: number) {
     setSelectedSector(null);
     drive.enter(index);
-    requestAnimationFrame(() =>
-      trackRef.current?.scrollIntoView({ block: "nearest" }),
-    );
   }
 
   useEffect(() => {
@@ -376,6 +384,9 @@ export default function F1RaceTrackSkills() {
               />
             </ErrorBoundary>
           )}
+          {!showMap && !inPit && drive.camera !== "orbit" && (
+            <RouteInset drive={drive} />
+          )}
           {!showMap && !inPit && drive.camera === "orbit" && (
             <span className="orbit-tip">{labels.orbit}</span>
           )}
@@ -407,7 +418,11 @@ export default function F1RaceTrackSkills() {
       {!inPit && (
         <div className="sector-list">
           {sectors.map((sector, i) => (
-            <button key={sector.id} onClick={() => setSelectedSector(sector)}>
+            <button
+              key={sector.id}
+              aria-current={i === drive.sector ? "step" : undefined}
+              onClick={() => setSelectedSector(sector)}
+            >
               <span className="sector-index">
                 <span className="race-number">0{i + 1}</span>
                 <sector.icon className="sector-icon" aria-hidden />

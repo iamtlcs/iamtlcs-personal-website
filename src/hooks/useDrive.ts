@@ -277,6 +277,7 @@ export function useDrive(
     honk,
     reaction,
     wave: () => react((n) => n + 1),
+    radio: audio.radio,
     sound: audio.sound,
     toggleSound: audio.toggleSound,
   };

@@ -22,7 +22,7 @@ function buildRoad() {
     colors: number[] = [];
   const asphalt = digital ? "#143b77" : paper ? "#535b5b" : "#32383e";
   const color = new T.Color();
-  const stride = 360;
+  const stride = 672;
   function vertex(t: number, lane: number, h: number, c: string) {
     const p = pose(t, lane);
     coords.push(p.x, p.y + h, p.z);
@@ -51,6 +51,10 @@ function buildRoad() {
         Math.floor(i / 3) % 2 ? white : digital ? accent : "#e35836",
       );
       strip(s * 1.15, s * 1.15, 0, -0.19, ink);
+      if (a > 0.145 && a < 0.355) {
+        strip(s * 1.145, s * 1.145, 0, 0.19, ink);
+        strip(s * 1.145, s * 1.191, 0.19, 0.19, white);
+      }
       if (digital) strip(s * 0.47, s * 0.48, 0.008, 0.008, white);
     }
     strip(-1.15, 1.15, -0.19, -0.19, ink);
@@ -93,10 +97,7 @@ export function Road() {
           roughness={0.93}
         />
       </mesh>
-      {[
-        0.066, 0.117, 0.165, 0.207, 0.293, 0.335, 0.384, 0.425, 0.467, 0.51,
-        0.54,
-      ].map((t) => {
+      {[0.138, 0.167, 0.199, 0.226, 0.274, 0.301, 0.333, 0.362].map((t) => {
         const p = pose(t);
         return (
           <group key={t} position={[p.x, 0, p.z]} rotation-y={p.yaw}>
@@ -109,7 +110,7 @@ export function Road() {
           </group>
         );
       })}
-      <group position={[9, 0, 0]}>
+      <group position={[17.8, 0, 0]} rotation-y={pose(0).yaw}>
         <Blocks items={structures()} />
       </group>
       <group rotation-y={Math.PI / 4} position-y={0.019}>
@@ -125,7 +126,7 @@ export function Road() {
       </group>
       {race &&
         [-1, 1].map((s) => (
-          <group key={s} position={[s * 11, 0, 0]}>
+          <group key={s} position={[s * 20.55, 0, 0]}>
             <Blocks
               items={Array.from(
                 { length: 8 },

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import type { Car } from "@/lib/drive";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { radioMessage, type Car } from "@/lib/drive";
 import { trackStyle } from "@/lib/trackStyle";
 
 // The engine and chimes are synthesized locally. Only a user gesture opens audio.
@@ -9,6 +10,8 @@ export function useTrackAudio(
   sector: number,
   lap: number,
 ) {
+  const { language, t } = useLanguage();
+  const radio = radioMessage(lap, t.skills.drive);
   const [sound, setSound] = useState(false);
   const ctx = useRef<AudioContext | null>(null);
   function context() {
@@ -107,5 +110,39 @@ export function useTrackAudio(
     tone(a, note, t, paper ? 1.6 : 0.26, 0.038);
     tone(a, note * 1.5, t + 0.12, paper ? 1 : 0.17, 0.024);
   }, [sector, lap, sound, running]);
-  return { sound, toggleSound, honk };
+  // A radio call uses an installed local voice only. The caption is always available.
+  useEffect(() => {
+    if (
+      trackStyle.world !== "race" ||
+      !radio ||
+      !sound ||
+      !running ||
+      !window.speechSynthesis
+    )
+      return;
+    const synth = window.speechSynthesis;
+    const voice = synth
+      .getVoices()
+      .find(
+        (v) =>
+          v.localService &&
+          (language === "zh-HK"
+            ? /^(yue|zh-HK)/i.test(v.lang)
+            : v.lang.startsWith(language)),
+      );
+    if (!voice || synth.speaking || synth.pending) return;
+    const line = new SpeechSynthesisUtterance(radio);
+    line.voice = voice;
+    line.lang = voice.lang;
+    line.volume = 0.63;
+    let playing = true;
+    line.onend = line.onerror = () => {
+      playing = false;
+    };
+    synth.speak(line);
+    return () => {
+      if (playing) synth.cancel();
+    };
+  }, [language, radio, sound, running]);
+  return { sound, toggleSound, honk, radio };
 }

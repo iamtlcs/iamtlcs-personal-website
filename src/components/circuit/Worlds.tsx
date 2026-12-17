@@ -13,7 +13,6 @@ import {
   ink,
   digital,
   race,
-  paper,
   accent,
   pose,
   type Block,
@@ -24,14 +23,14 @@ const blue = digital ? "#53cfff" : "#28789d",
   amber = digital ? accent : "#ffb637",
   green = digital ? "#27ccdd" : "#338576";
 const stops: Point[] = [
-  [6.6, 0, 5.45],
-  [1.85, 0, 4.6],
-  [-1.9, 0, -4.45],
-  [-7, 0, -5.28],
-  [-6.9, 0, 5.25],
-  [-1.95, 0, 4.54],
-  [1.94, 0, -4.46],
-  [7, 0, -5.3],
+  [13.1, 0, 8.55],
+  [4.8, 0, 6.45],
+  [-4.8, 0, -7.14],
+  [-13.3, 0, -7.95],
+  [-13.25, 0, 8.46],
+  [-4.85, 0, 6.47],
+  [4.88, 0, -6.92],
+  [13.32, 0, -8.05],
 ];
 const nodes: Point[] = [
   [-1, 0.48, 0],
@@ -43,80 +42,78 @@ const nodes: Point[] = [
   [1, 1.5, 0],
 ];
 const checkpoint = pose(0.92);
-function scenery() {
-  const b: Block[] = [];
-  for (let i = 0; i < 25; i++) {
-    const x = (i - 12) * 1.25;
-    if (race) {
-      for (let j = 0; j < 4; j++) {
-        b.push([x, 0.18 + j * 0.38, -7.5 - j * 0.45, 1.24, 0.42, 0.6, ink]);
-        for (let k = -1; k < 2; k++)
-          b.push([
-            x + k * 0.37,
-            0.55 + j * 0.38,
-            -7.5 - j * 0.45,
-            0.28,
-            0.34,
-            0.28,
-            [amber, white, accent, blue][(i + k * j + 9) % 4],
-          ]);
-      }
-      b.push([x, 2.96, -8.1, 1.25, 0.12, 2.5, i % 4 ? white : accent]);
-      if (i % 3 === 0) b.push([x, 1.5, -9, 0.1, 3, 0.1, ink]);
-    } else if (digital) {
-      const h = 0.5 + ((i * 37) % 11) * 0.26;
-      b.push(
-        [x, h * 0.5, -8.4, 0.91, h, 0.92, ink],
-        [x, h, -8.4, 0.94, 0.05, 0.96, blue],
-      );
-      for (let j = 0; j < h; j += 0.36)
-        b.push([x, j, -7.92, 0.72, 0.035, 0.05, accent]);
-    }
-  }
-  return b;
-}
 function Backdrop() {
-  const blocks = useMemo(scenery, []);
-  if (!paper) return <Blocks items={blocks} />;
+  const pieces = useMemo(() => {
+    const b: Block[] = [];
+    // Paired grandstands with stepped seating, coloured spectators and canopies.
+    for (const x0 of [-9, 9])
+      for (let i = -5; i <= 5; i++) {
+        const x = x0 + i * 1.24;
+        for (let j = 0; j < 4; j++) {
+          b.push([x, 0.18 + j * 0.38, -10.42 - j * 0.45, 1.24, 0.42, 0.6, ink]);
+          for (let k = -1; k < 2; k++)
+            b.push([
+              x + k * 0.37,
+              0.55 + j * 0.38,
+              -10.42 - j * 0.45,
+              0.28,
+              0.34,
+              0.28,
+              [amber, white, accent, blue][(i + k * j + 12) % 4],
+            ]);
+        }
+        b.push([x, 2.67, -11.51, 1.245, 0.12, 1.98, i % 4 ? white : accent]);
+        if (i % 3 === 0) b.push([x, 1.24, -12.22, 0.1, 2.91, 0.1, ink]);
+      }
+    // Alternating cuts of turf, with service strips around the outer perimeter.
+    for (let i = -17; i <= 17; i++)
+      b.push([i * 3, -0.167, 0, 1.5, 0.016, 88, "#557d60"]);
+    for (const side of [-1, 1]) {
+      b.push([side * 20.67, -0.126, 0, 2.94, 0.054, 13.2, "#949792"]);
+      for (let j = -8; j <= 8; j++)
+        b.push([
+          side * 19.43,
+          0.02,
+          j * 0.79,
+          0.18,
+          0.32,
+          0.76,
+          j % 3 ? white : accent,
+        ]);
+      for (let j = -10; j <= 10; j++)
+        b.push([
+          j * 1.84,
+          0.025,
+          side * 10.18,
+          1.83,
+          0.32,
+          0.18,
+          j % 3 ? white : accent,
+        ]);
+    }
+    return b;
+  }, []);
   return (
     <>
-      {[-1, 1].map((s) => (
-        <group key={s} scale-x={s}>
-          {[1, 4, 7, 10, 12].map((x, i) => (
-            <group
-              key={x}
-              position={[x, -0.8, -9 - (i % 2)]}
-              scale={[3, 1.4 + (i % 3) * 0.36, 2]}
-            >
-              <Dot r={1.34} color={i % 2 ? "#9db68d" : "#8fab76"} />
-            </group>
-          ))}
-          {[
-            [4, -5.5],
-            [4.6, -6.1],
-            [9.1, -4.9],
-            [10.8, -2],
-            [10.7, 1.5],
-            [9.2, 4.4],
-            [4.2, 5.5],
-            [3.8, 5.9],
-            [0.23, -5.4],
-            [11.8, 3.7],
-            [12.2, -4.6],
-          ].map(([x, z], i) => (
-            <group key={i} position={[x, 0, z]} scale={0.72 + 0.21 * (i % 3)}>
-              <Drum r={0.085} h={0.72} color="#79533d" p={[0, 0.23, 0]} />
-              <Drum
-                p={[0, 0.87, 0]}
-                r={0.46}
-                top={0}
-                h={1.2}
-                color={i % 2 ? "#236552" : "#508866"}
-              />
-            </group>
-          ))}
-        </group>
-      ))}
+      <Blocks items={pieces} />
+      {[-1, 1].flatMap((s) =>
+        [-1, 1].map((z) => (
+          <group key={s + "-" + z} position={[s * 18.8, 0, z * 7.92]}>
+            {[-1, 0, 1].map((i) => (
+              <group key={i} position={[i * 0.98, 0, -Math.abs(i) * z * 0.79]}>
+                <Drum p={[0, 0.23, 0]} r={0.1} h={0.75} color="#5e4735" />
+                <Drum
+                  p={[0, 1.09, 0]}
+                  r={0.67}
+                  top={0.02}
+                  h={1.8 + i * 0.35}
+                  color={i === 0 ? "#184f3a" : "#2d6242"}
+                />
+              </group>
+            ))}
+          </group>
+        )),
+      )}
     </>
   );
 }
@@ -343,7 +340,7 @@ export function Worlds({
             position={[
               stops[i][0],
               stops[i][2] > 0 ? 0.15 : i === 3 ? 3.53 : 2.8,
-              stops[i][2] + (stops[i][2] < 0 ? -0.95 : 1.32),
+              stops[i][2] + (stops[i][2] < 0 ? -1.15 : 1.41),
             ]}
             zIndexRange={[15, 1]}
           >
@@ -361,86 +358,49 @@ export function Worlds({
   );
 }
 
-// Details inside the two loops stay below the sightline from the driving cameras.
+// Keep the garages out of both racing lanes. The two aprons double as pit roads.
 function Infield() {
+  const pits = useMemo(() => {
+    const b: Block[] = [
+      [0, -0.1, 0, 8.6, 0.15, 4.33, "#7c8587"],
+      [0, 0.48, -0.63, 7.8, 1.17, 1.85, white],
+      [0, 1.17, -0.63, 8.14, 0.23, 2.09, ink],
+      [0, 1.08, -0.63, 8.17, 0.12, 2.18, accent],
+      [0, 0.008, 1.9, 8.5, 0.015, 0.065, white],
+    ];
+    for (let j = -3; j <= 3; j++) {
+      b.push(
+        [j * 1.08, 0.37, -0.6, 0.91, 0.9, 1.9, ink],
+        [j * 1.08, 0.845, 0.36, 0.92, 0.124, 0.047, j % 2 ? white : accent],
+        [j * 1.08 - 0.46, 0.002, 1, 0.042, 0.012, 1.1, white],
+        [j * 1.08, 1.32, -0.8, 0.61, 0.14, 0.52, "#98a5ae"],
+      );
+    }
+    return b;
+  }, []);
   return (
     <>
       {[-1, 1].map((s) => (
-        <group key={s} position={[s * 5.91, 0, 0]}>
-          {paper ? (
-            <group>
-              <group rotation-y={-0.19 * s} scale={[1.45, 1, 0.89]}>
-                <Drum p={[0, -0.108, 0]} r={1.34} h={0.108} color="#f3deac" />
-                <Drum p={[0, -0.073, 0]} r={1.22} h={0.09} color="#67afbb" />
-                <Blocks
-                  items={[
-                    [0.34, -0.022, 0.4, 0.45, 0.01, 0.043, white],
-                    [-0.11, -0.022, 0.56, 0.28, 0.01, 0.04, white],
-                    [-0.45, -0.022, -0.32, 0.43, 0.01, 0.046, white],
-                  ]}
-                />
-              </group>
-              <group position={[1.18 * s, 0, -0.59]} rotation-y={s * 0.42}>
-                <Blocks
-                  items={[
-                    [0, 0.186, 0, 0.8, 0.65, 0.64, white],
-                    [0, 0.19, 0.33, 0.21, 0.51, 0.031, ink],
-                    [0.23, 0.27, 0.33, 0.11, 0.175, 0.031, blue],
-                    [-0.23, 0.27, 0.33, 0.11, 0.175, 0.031, blue],
-                  ]}
-                />
-                <group rotation-y={Math.PI / 4}>
-                  <mesh castShadow position-y={0.68} scale-z={0.91}>
-                    <coneGeometry args={[0.747, 0.413, 4]} />
-                    <meshStandardMaterial color="#be5733" />
-                  </mesh>
-                </group>
-              </group>
-              <group position={[-1.1 * s, 0, -0.7]}>
-                <Drum r={0.11} h={0.79} color="#90643c" />
-                <Dot p={[0, 0.68, 0]} r={0.48} color={green} />
-              </group>
+        <group key={s} position={[s * 11.48, 0, 0]}>
+          <Blocks items={pits} />
+          {[-1, 1].map((x) => (
+            <group key={x} position={[x * 3.98, 0, -1.69]}>
+              <Drum r={0.055} h={2.9} p={[0, 1.36, 0]} color={ink} />
+              <Box p={[0, 2.88, 0]} size={[0.81, 0.31, 0.22]} color={ink} />
+              <Box p={[0, 2.89, 0.134]} size={[0.75, 0.23, 0.046]} lit />
             </group>
-          ) : digital ? (
-            <group>
-              {[0.65, 1, 1.35].map((r, i) => (
-                <mesh
-                  key={r}
-                  rotation-x={-Math.PI / 2}
-                  position-y={0.04 + i * 0.09}
-                >
-                  <ringGeometry args={[r - 0.04, r, 32]} />
-                  <meshBasicMaterial
-                    color={i === 1 ? blue : accent}
-                    side={T.DoubleSide}
-                  />
-                </mesh>
-              ))}
-              <mesh position-y={0.84}>
-                <octahedronGeometry args={[0.72, 1]} />
-                <meshBasicMaterial wireframe color={accent} />
-              </mesh>
-            </group>
-          ) : (
-            <group rotation-y={-0.14 * s}>
-              <Blocks
-                items={[
-                  [0, 0.33, 0, 3.42, 0.92, 1.4, white],
-                  [0, 0.89, 0, 3.69, 0.19, 1.64, ink],
-                  [0, 0.78, 0, 3.54, 0.125, 1.47, accent],
-                  ...[-1.05, 0, 1.05].map(
-                    (x) => [x, 0.26, 0, 0.91, 0.72, 1.43, ink] as Block,
-                  ),
-                ]}
-              />
-              {[-1, 1].map((x) => (
-                <group key={x} position={[x * 1.6, 0, -0.76]}>
-                  <Drum r={0.036} h={2.31} p={[0, 1.04, 0]} color={ink} />
-                  <Box p={[0, 2.18, 0]} size={[0.51, 0.24, 0.13]} lit />
-                </group>
-              ))}
-            </group>
-          )}
+          ))}
+          <group
+            position={[s * 2.37, 0.02, 1.1]}
+            rotation-y={(-s * Math.PI) / 2}
+          >
+            <Box
+              size={[0.62, 0.28, 1.24]}
+              p={[0, 0.14, 0]}
+              color={s < 0 ? blue : accent}
+            />
+            <Box size={[0.52, 0.18, 0.57]} p={[0, 0.36, 0]} color={ink} />
+          </group>
         </group>
       ))}
     </>
