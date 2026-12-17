@@ -1,14 +1,15 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from 'next'
+import { brand, homeTitle, paper, raceRed } from '@/lib/brand'
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Simon Cheung Tak Leung - Portfolio',
-    short_name: 'Simon Cheung',
+    name: homeTitle,
+    short_name: brand,
     description: 'Portfolio of Simon Cheung Tak Leung - DevOps & Site Reliability Engineer',
     start_url: '/',
     display: 'standalone',
-    background_color: '#1e293b',
-    theme_color: '#1e293b',
+    background_color: paper,
+    theme_color: raceRed,
     icons: [
       {
         src: '/icon',

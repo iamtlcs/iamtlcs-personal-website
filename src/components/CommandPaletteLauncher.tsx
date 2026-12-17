@@ -1,40 +1,56 @@
-'use client';
+"use client";
 
-import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
-import { Terminal } from 'lucide-react';
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { Terminal } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const CommandPalette = dynamic(() => import('./CommandPalette'), { ssr: false });
+const CommandPalette = dynamic(() => import("./CommandPalette"), {
+  ssr: false,
+});
 
-export default function CommandPaletteLauncher({ navigate }: { navigate: (page: string) => void }) {
+export default function CommandPaletteLauncher({
+  navigate,
+}: {
+  navigate: (page: string) => void;
+}) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [shortcut, setShortcut] = useState('Ctrl K');
+  const [shortcut, setShortcut] = useState("Ctrl K");
 
   useEffect(() => {
-    setShortcut(navigator.platform.toLowerCase().includes('mac') ? '⌘ K' : 'Ctrl K');
+    if (/mac/i.test(navigator.platform)) setShortcut("⌘ K");
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setLoaded(true);
-        setOpen(value => !value);
+        if (
+          !event.repeat &&
+          !document.querySelector("dialog[open]:not(.devops-console)")
+        ) {
+          setOpen((value) => !value);
+        }
       }
-      if (event.key === 'Escape') setOpen(false);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  return <>
-    <button
-      aria-label="Open command palette"
-      onClick={() => { setLoaded(true); setOpen(true); }}
-      className="console-launch"
-    >
-      <Terminal className="w-4 h-4" />
-      <span className="hidden sm:inline text-sm font-mono">DevOps Console</span>
-      <kbd className="hidden sm:inline px-2 py-0.5 text-xs bg-slate-700 rounded border border-slate-600">{shortcut}</kbd>
-    </button>
-    {loaded && <CommandPalette navigate={navigate} open={open} onOpenChange={setOpen} />}
-  </>;
+  return (
+    <>
+      <button
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-keyshortcuts="Control+k Meta+k"
+        onClick={() => setOpen(true)}
+        className="console-launch"
+      >
+        <Terminal aria-hidden size={18} />
+        {t.console.title}
+        <kbd>{shortcut}</kbd>
+      </button>
+      {open && (
+        <CommandPalette navigate={navigate} close={() => setOpen(false)} />
+      )}
+    </>
+  );
 }

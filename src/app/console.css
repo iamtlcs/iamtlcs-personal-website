@@ -1,0 +1,194 @@
+.console-launch svg {
+  color: var(--spot);
+}
+.console-launch kbd,
+.devops-console kbd {
+  font: 0.78rem var(--mono);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.38rem;
+}
+html:has(.devops-console[open]) {
+  overflow: hidden;
+}
+.devops-console {
+  --gutter: clamp(14px, 4vw, 26px);
+  width: min(620px, 94vw);
+  max-width: none;
+  max-height: none;
+  margin: min(10dvh, 86px) auto auto;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+}
+.devops-console::backdrop {
+  background: rgb(12 13 16 / 64%);
+}
+.devops-console[open],
+.devops-console [cmdk-root] {
+  display: flex;
+  flex-direction: column;
+}
+.devops-console[open] {
+  max-height: 84dvh;
+}
+.devops-console [cmdk-root] {
+  min-height: 0;
+}
+.devops-console header,
+.command-input,
+.devops-console footer,
+.devops-console footer span,
+.devops-console [cmdk-item],
+.devops-console [cmdk-group-heading] {
+  display: flex;
+  align-items: center;
+}
+.devops-console header {
+  gap: 16px;
+  padding: 10px var(--gutter);
+  background: #18191d;
+  color: #fcfbf8;
+  border-top: 4px solid #bf2d1a;
+}
+.devops-console .stripes {
+  width: 30px;
+  height: 20px;
+  --spot: #ff5540;
+  margin-left: 4px;
+}
+.devops-console h2 {
+  font:
+    italic 800 clamp(1.6rem, 5vw, 2.15rem)/1 var(--racing),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+.devops-console header button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  margin-right: -10px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.devops-console header button:hover {
+  color: #ff7060;
+}
+.portfolio .devops-console header button:focus-visible {
+  outline: 2px solid #ff7060;
+  outline-offset: -3px;
+}
+.command-input {
+  gap: 12px;
+  padding-inline: var(--gutter);
+  color: var(--spot);
+  border-bottom: 2px solid var(--line);
+}
+.command-input:focus-within {
+  border-color: var(--spot);
+}
+.command-input input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  font: 1rem var(--mono);
+  color: var(--ink);
+  caret-color: var(--spot);
+  outline: none;
+}
+.command-input input::placeholder {
+  color: var(--muted);
+}
+.devops-console [cmdk-list] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) var(--paper);
+  padding-bottom: 10px;
+}
+.devops-console [cmdk-empty] {
+  padding: 2rem var(--gutter);
+  color: var(--muted);
+}
+.devops-console [cmdk-group-heading] {
+  gap: 14px;
+  padding: 16px var(--gutter) 6px;
+  font: 600 0.75rem/1.4 var(--mono);
+  color: var(--spot);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.devops-console [cmdk-group-heading]::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.devops-console [cmdk-item] {
+  min-height: 44px;
+  gap: 12px;
+  padding: 7px var(--gutter);
+  font-size: 0.975rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.devops-console [cmdk-item] svg {
+  flex: none;
+}
+.devops-console [cmdk-item] code {
+  margin-left: auto;
+  color: var(--muted);
+  font: 0.8rem var(--mono);
+}
+.devops-console [cmdk-item][aria-selected="true"] {
+  background: var(--spot);
+  color: var(--paper);
+}
+.devops-console [cmdk-item][aria-selected="true"] code {
+  color: inherit;
+}
+.devops-console [cmdk-item][aria-selected="false"] .lucide-corner-down-left {
+  visibility: hidden;
+}
+.devops-console footer {
+  border-top: 1px solid var(--line);
+  padding: 12px var(--gutter);
+  min-height: 50px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.devops-console footer svg {
+  width: 15px;
+  height: 15px;
+}
+.devops-console footer :is(svg:last-of-type, kbd) {
+  margin-right: 6px;
+}
+.devops-console output:empty {
+  display: none;
+}
+.devops-console output {
+  font: 0.85rem/1.5 var(--mono);
+  color: var(--ink);
+}
+@media (max-width: 540px) {
+  .devops-console {
+    margin-top: 4dvh;
+  }
+  .devops-console[open] {
+    max-height: 92dvh;
+  }
+  .devops-console [cmdk-item] code,
+  .devops-console footer span:last-child {
+    display: none;
+  }
+  .devops-console [cmdk-item] svg:last-child {
+    margin-left: auto;
+  }
+  .devops-console header {
+    padding-block: 6px;
+  }
+}

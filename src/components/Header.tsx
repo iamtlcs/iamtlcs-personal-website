@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { brand, homeTitle } from "@/lib/brand";
 import { Moon, Sun } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
@@ -14,12 +16,18 @@ export default function Header({
 }) {
   const { t, language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const links = {
+  const links: Record<string, string> = {
     home: t.header.home,
     projects: t.header.projects,
     skills: t.header.skillsTrack,
     contact: t.header.contact,
   };
+  const title =
+    currentPage === "home" ? homeTitle : `${links[currentPage]} | ${brand}`;
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
   return (
     <header className="mast">
       <button
@@ -28,7 +36,7 @@ export default function Header({
         aria-label="Simon Cheung"
       >
         <span className="stripes" aria-hidden />
-        iamtlcs
+        {brand}
       </button>
       <nav aria-label={t.home.name}>
         {Object.entries(links).map(([key, label]) => (

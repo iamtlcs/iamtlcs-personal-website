@@ -405,13 +405,8 @@ details[open] .expand {
   position: absolute;
   bottom: 1.6rem;
   right: 0;
-  font: 500 0.8rem var(--mono);
-  gap: 0.6rem;
-}
-.console-launch kbd {
-  background: transparent;
-  color: inherit;
-  border-color: var(--line);
+  gap: 0.65rem;
+  font-weight: 600;
 }
 @media (max-width: 860px) {
   .mast {

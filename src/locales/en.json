@@ -11,6 +11,21 @@
     "pressEscToResume": "Press ESC or click outside to resume",
     "coreTechnologies": "Core Technologies"
   },
+  "console": {
+    "title": "DevOps Console",
+    "search": "Search commands…",
+    "empty": "No matching commands. Try a different search.",
+    "navigation": "Navigation",
+    "system": "System",
+    "links": "Links",
+    "timings": "Page load time",
+    "status": "System status",
+    "checking": "Checking status…",
+    "unavailable": "Data unavailable. Try again.",
+    "move": "Move",
+    "run": "Run",
+    "close": "Close"
+  },
   "header": {
     "home": "Home",
     "skillsTrack": "Skills Track",

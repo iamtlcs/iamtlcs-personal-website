@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { brand, homeTitle, raceRed } from "@/lib/brand";
 import "./globals.css";
 import "./portfolio.css";
+import "./console.css";
 import "./track.css";
 import "./motion.css";
 import "./ride.css";
@@ -19,8 +21,8 @@ const racing = localFont({ src: "./fonts/barlow-condensed-latin-800-italic.woff2
 export const metadata: Metadata = {
   metadataBase: new URL('https://iamtlcs.vercel.app'),
   title: {
-    default: "Simon Cheung Tak Leung - DevOps & Site Reliability Engineer",
-    template: "%s | Simon Cheung Tak Leung"
+    default: homeTitle,
+    template: `%s | ${brand}`,
   },
   description: "Simon Cheung is a DevOps engineer in Hong Kong working on infrastructure automation, observability and site reliability.",
   keywords: [
@@ -77,8 +79,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://iamtlcs.vercel.app',
-    siteName: 'Simon Cheung Tak Leung - Portfolio',
-    title: 'Simon Cheung Tak Leung - DevOps & Site Reliability Engineer',
+    siteName: brand,
+    title: homeTitle,
     description: 'Simon Cheung is a DevOps engineer in Hong Kong working on infrastructure automation, observability and site reliability.',
     images: [
       {
@@ -101,6 +103,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: raceRed,
 };
 
 export default function RootLayout({
@@ -162,8 +165,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <meta name="theme-color" content="#1e293b" />
-        <meta name="msapplication-TileColor" content="#1e293b" />
+        <meta name="msapplication-TileColor" content={raceRed} />
         <meta name="google-site-verification" content="your-google-site-verification-code" />
         <link rel="canonical" href="https://iamtlcs.vercel.app" />
         

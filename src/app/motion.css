@@ -174,10 +174,10 @@
   .sector-link strong {
     animation: shift-gear 245ms ease-out;
   }
-  .skill-dialog[open] {
+  :is(.skill-dialog, .devops-console)[open] {
     animation: open-telemetry 270ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .skill-dialog[open]::backdrop {
+  :is(.skill-dialog, .devops-console)[open]::backdrop {
     animation: shade 200ms ease-out;
   }
   .lap-radio:not(:empty) svg {
