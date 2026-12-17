@@ -270,7 +270,6 @@ export function useDrive(
     enter,
     leave,
     camera,
-    setCamera,
     cycle,
     reduced,
     view3D,

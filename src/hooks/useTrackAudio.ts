@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { radioMessage, type Car } from "@/lib/drive";
-import { trackStyle } from "@/lib/trackStyle";
 
 // The engine and chimes are synthesized locally. Only a user gesture opens audio.
 export function useTrackAudio(
@@ -58,33 +57,19 @@ export function useTrackAudio(
   useEffect(() => {
     const a = ctx.current;
     if (!sound || !a || !running) return;
-    const mode = trackStyle.world;
     const osc = a.createOscillator(),
       envelope = a.createGain();
-    osc.type =
-      mode === "race" ? "sawtooth" : mode === "paper" ? "sine" : "triangle";
+    osc.type = "sawtooth";
     envelope.gain.value = 0;
     const filter = a.createBiquadFilter();
-    filter.frequency.value = mode === "race" ? 480 : 340;
+    filter.frequency.value = 480;
     osc.connect(filter).connect(envelope).connect(a.destination);
     osc.start();
     function update() {
       if (!a) return;
       const c = car.current;
-      osc.frequency.setTargetAtTime(
-        mode === "race"
-          ? 48 + c.speed * 17
-          : mode === "digital"
-            ? 90 + c.speed * 11
-            : 146.83,
-        a.currentTime,
-        0.08,
-      );
-      envelope.gain.setTargetAtTime(
-        mode === "race" ? 0.034 : mode === "digital" ? 0.017 : 0.009,
-        a.currentTime,
-        0.05,
-      );
+      osc.frequency.setTargetAtTime(48 + c.speed * 17, a.currentTime, 0.08);
+      envelope.gain.setTargetAtTime(0.034, a.currentTime, 0.05);
     }
     update();
     const timer = window.setInterval(update, 80);
@@ -96,30 +81,14 @@ export function useTrackAudio(
   }, [car, running, sound]);
   useEffect(() => {
     const a = ctx.current;
-    if (!a || !sound || !running) return;
-    const t = a.currentTime,
-      paper = trackStyle.world === "paper";
-    if (trackStyle.world === "race") {
-      if (sector === 0) {
-        tone(a, 940, t, 0.12, 0.04);
-        tone(a, 660, t + 0.14, 0.12, 0.04);
-      }
-      return;
-    }
-    const note = [392, 440, 523, 587, 659, 587, 523, 440][sector];
-    tone(a, note, t, paper ? 1.6 : 0.26, 0.038);
-    tone(a, note * 1.5, t + 0.12, paper ? 1 : 0.17, 0.024);
+    if (!a || !sound || !running || sector !== 0) return;
+    const t = a.currentTime;
+    tone(a, 940, t, 0.12, 0.04);
+    tone(a, 660, t + 0.14, 0.12, 0.04);
   }, [sector, lap, sound, running]);
   // A radio call uses an installed local voice only. The caption is always available.
   useEffect(() => {
-    if (
-      trackStyle.world !== "race" ||
-      !radio ||
-      !sound ||
-      !running ||
-      !window.speechSynthesis
-    )
-      return;
+    if (!radio || !sound || !running || !window.speechSynthesis) return;
     const synth = window.speechSynthesis;
     const voice = synth
       .getVoices()
