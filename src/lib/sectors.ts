@@ -6,8 +6,8 @@ import {
   GitBranch,
   Activity,
   Code,
-  BrainCircuit,
-  ShieldCheck,
+  Bot,
+  Vault,
 } from "lucide-react";
 
 export interface SkillWithIcon {
@@ -200,7 +200,7 @@ export function getSectors(t: Translations): Sector[] {
       id: "ai",
       name: t.skills.sectors.ai.name,
       position: 0.8,
-      icon: BrainCircuit,
+      icon: Bot,
       color: "#a855f7",
       skills: [
         { name: "MCP", icon: "fas:network-wired" },
@@ -257,7 +257,7 @@ export function getSectors(t: Translations): Sector[] {
       id: "security",
       name: t.skills.sectors.security.name,
       position: 0.92,
-      icon: ShieldCheck,
+      icon: Vault,
       color: "#ef4444",
       skills: [
         {

@@ -2,7 +2,7 @@ import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as T from "three";
-import { BrainChip, BrowserWindow, Checkpoint, Platform } from "./Landmarks";
+import { PitBot, BrowserWindow, VaultCheckpoint, Platform } from "./Landmarks";
 import type { Drive } from "@/hooks/useDrive";
 import type { Sector } from "@/lib/sectors";
 import {
@@ -239,9 +239,9 @@ export function Worlds({
         </group>
       </group>
       <group position={stops[6]}>
-        <BrainChip time={time} />
+        <PitBot time={time} drive={d} station={sectors[6].position} />
       </group>
-      <Checkpoint drive={d} station={security} position={stops[7]} />
+      <VaultCheckpoint drive={d} station={security} position={stops[7]} />
       {connected &&
         d.camera === "orbit" &&
         sectors.map((s, i) => (
@@ -251,7 +251,9 @@ export function Worlds({
             position={[
               stops[i][0],
               stops[i][1] + (stops[i][2] > 0 ? 0.15 : 3.36),
-              stops[i][2] + (stops[i][2] < 0 ? -1.39 : 1.51),
+              stops[i][2] +
+                (stops[i][2] < 0 ? -1.39 : 1.51) -
+                (s.id === "ai" || s.id === "security" ? 0.94 : 0),
             ]}
             zIndexRange={[15, 1]}
           >
