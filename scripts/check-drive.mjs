@@ -1,7 +1,9 @@
 // Run with the project's Node version. No browser or WebGL required.
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   advance,
+  radioMessage,
   sectorAt,
   startCar,
   topSpeed,
@@ -41,18 +43,25 @@ assert.equal(car.distance, parked);
 run(car, 1, [], true);
 assert.ok(Math.abs(car.lane) < 0.02 && car.speed > 0);
 const boost = startCar();
+// Use the long bridge straight. Turning grip limits boost on the approach.
+run(boost, 2, ["throttle"]);
 run(boost, 2, ["boost"]);
 assert.ok(boost.speed > topSpeed && boost.boosted);
+const approach = startCar();
+run(approach, 2, ["boost"]);
+assert.ok(approach.speed < topSpeed && approach.distance > 10);
 run(boost, 1, ["boost"]);
 assert.ok(!boost.boosted && boost.locked);
 run(boost, 2, ["throttle"]);
 assert.ok(boost.charge > 0.2 && !boost.locked);
 run(boost, 0.05, ["boost"]);
 assert.ok(boost.boosted);
+assert.ok(lapLength > 93 && lapLength < 96);
+assert.deepEqual(trackPoint(0), trackPoint(1));
 let distance;
 for (const fps of [20, 30, 60, 120]) {
   const lap = startCar();
-  run(lap, 8, ["throttle"], false, fps);
+  run(lap, 14, ["throttle"], false, fps);
   assert.equal(lap.lap, 2);
   distance ??= lap.distance;
   assert.ok(Math.abs(lap.distance - distance) < 1e-7);
@@ -68,8 +77,21 @@ const sectors = [{ position: 0.08 }, { position: 0.92 }];
 assert.equal(sectorAt(0.99, sectors), 1);
 assert.equal(sectorAt(0, sectors), 0);
 assert.equal(sectorAt(0.01, sectors), 0);
+for (const locale of ["en", "fr", "zh-HK"]) {
+  const { skills } = JSON.parse(
+    readFileSync(
+      new URL("../src/locales/" + locale + ".json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(Object.keys(skills.pitNotes).length, 47);
+  const seen = [];
+  for (let lap = 1; lap <= 101; lap++)
+    if (radioMessage(lap, skills.drive)) seen.push(lap);
+  assert.deepEqual(seen, [5, 10, 20, 42, 100]);
+}
 const auto = startCar();
-run(auto, 1350, [], true, 30);
+run(auto, 2650, [], true, 30);
 assert.ok(auto.lap >= 100);
 console.log(
   "Steering, suspension inputs, braking, grip, boost, crossing, sector and lap checks passed.",

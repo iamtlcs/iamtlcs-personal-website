@@ -43,15 +43,7 @@ export function TrackControls({
   } = useLanguage();
   const l = s.drive;
   const lapLabel = l.lap + " " + String(d.lap).padStart(2, "0");
-  const radioLap = (
-    {
-      5: l.watching,
-      10: l.lap10,
-      20: l.lap20,
-      42: l.lap42,
-      100: l.lap100,
-    } as Record<number, string>
-  )[d.lap];
+  const radioLap = d.radio;
   const camera = d.camera === "orbit" ? l.overview : l[d.camera];
   return (
     <div className="driver-panel">

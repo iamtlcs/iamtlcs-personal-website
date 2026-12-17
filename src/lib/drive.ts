@@ -39,19 +39,66 @@ export const topSpeed = 7.8,
   laneLimit = 0.62;
 export const cameras = ["orbit", "chase", "cockpit", "director"] as const;
 export type CameraMode = (typeof cameras)[number];
-export function trackPoint(progress: number, scale = 9) {
-  const angle = progress * 2 * Math.PI,
-    sin = Math.sin(angle);
-  const x = (scale * Math.cos(angle)) / (1 + sin * sin);
-  return { x, z: x * sin };
+// Uniform closed Catmull–Rom spline. Knots 6 and 18 share plan coordinates,
+// but the first crosses the bridge and the second runs at ground level.
+const course = [
+  [17.8, 0],
+  [17.3, 3.5],
+  [14.6, 5.85],
+  [10.6, 5.9],
+  [7.1, 4.15],
+  [3.5, 3.17],
+  [0, 0],
+  [-3.5, -3.17],
+  [-7.4, -5.55],
+  [-11.2, -5.45],
+  [-14.8, -4.8],
+  [-17.4, -3.1],
+  [-17.8, 0],
+  [-17.1, 3.33],
+  [-14.65, 5.6],
+  [-10.8, 5.75],
+  [-7.55, 4.2],
+  [-3.5, 3.17],
+  [0, 0],
+  [3.5, -3.17],
+  [7.1, -4.87],
+  [10.6, -4.49],
+  [14.3, -5.55],
+  [17.16, -3.62],
+];
+export function trackPoint(progress: number) {
+  const count = course.length,
+    scaled = progress * count;
+  const i = Math.floor(scaled),
+    u = scaled - i;
+  const knot = (offset: number) =>
+    course[(((i + offset) % count) + count) % count];
+  const a = knot(-1),
+    b = knot(0),
+    c = knot(1),
+    d = knot(2);
+  function interpolate(axis: number) {
+    const delta = c[axis] - b[axis],
+      before = (c[axis] - a[axis]) / 2,
+      after = (d[axis] - b[axis]) / 2;
+    return (
+      b[axis] +
+      u *
+        (before +
+          u *
+            (3 * delta - 2 * before - after + u * (before + after - 2 * delta)))
+    );
+  }
+  return { x: interpolate(0), z: interpolate(1) };
 }
 const clamp = (n: number, min: number, max: number) =>
   Math.max(min, Math.min(max, n));
 export function elevation(t: number) {
-  const f = clamp(Math.min(t, 0.6 - t) / 0.15, 0, 1);
+  const f = clamp((Math.min(t, 0.5 - t) - 0.114) / 0.102, 0, 1);
   return 2.5 * f * f * f * (f * (6 * f - 15) + 10);
 }
-const steps = 1200;
+const steps = 2400;
 const arc = new Float64Array(steps + 1);
 const slope = new Float64Array(steps + 1);
 const curve = new Float64Array(steps + 1);
@@ -69,6 +116,20 @@ for (let i = 0; i <= steps; i++) {
   curve[i] = (dx * (c.z - b.z) - dz * (c.x - b.x)) / Math.hypot(dx, dz) ** 3;
 }
 export const lapLength = arc[steps];
+// Work backwards from every apex to cap approach speed by available braking
+// distance. The extra pass carries the first corner's constraint across the line.
+const approach = new Float64Array(steps + 1);
+approach[steps] = boostSpeed;
+for (let pass = 0; pass < 2; pass++) {
+  for (let i = steps - 1; i >= 0; i--) {
+    const grip = Math.sqrt(12.8 / Math.max(0.01, Math.abs(curve[i])));
+    const stopping = Math.sqrt(
+      approach[i + 1] ** 2 + 2 * 7.5 * (arc[i + 1] - arc[i]),
+    );
+    approach[i] = Math.min(boostSpeed, grip, stopping);
+  }
+  approach[steps] = approach[0];
+}
 export function progressAt(distance: number) {
   const d = ((distance % lapLength) + lapLength) % lapLength;
   let left = 0,
@@ -102,10 +163,7 @@ export function advance(
     car.charge = clamp(car.charge + h * (car.boosted ? -0.44 : 0.12), 0, 1);
     if (car.charge === 0) car.locked = true;
     // Curvature limits corner speed. Boost adds thrust on straights, not grip.
-    const limit = Math.min(
-      car.boosted ? boostSpeed : topSpeed,
-      Math.sqrt(12.8 / Math.max(0.01, Math.abs(bend))),
-    );
+    const limit = Math.min(car.boosted ? boostSpeed : topSpeed, approach[k]);
     const speed = car.speed;
     let accel = auto
       ? (Math.min(3.95, limit * 0.54) - speed) * 3.6
@@ -120,7 +178,7 @@ export function advance(
             : -1.5;
     accel -= slope[k] * 2.3 + 0.018 * speed * speed;
     if (speed > limit)
-      accel = Math.min(accel, -Math.min(10, (speed - limit) * 8));
+      accel = Math.min(accel, -Math.min(10, (speed - limit) * 13));
     const next = Math.max(0, speed + h * accel);
     car.speed = speed <= limit ? Math.min(next, limit) : next;
     car.acceleration +=
@@ -162,4 +220,17 @@ export function sectorAt(
     }
   }
   return best;
+}
+
+type RadioKey = "watching" | "lap10" | "lap20" | "lap42" | "lap100";
+const messages = new Map<number, RadioKey>([
+  [5, "watching"],
+  [10, "lap10"],
+  [20, "lap20"],
+  [42, "lap42"],
+  [100, "lap100"],
+] as const);
+export function radioMessage(lap: number, labels: Record<RadioKey, string>) {
+  const key = messages.get(lap);
+  return key ? labels[key] : "";
 }

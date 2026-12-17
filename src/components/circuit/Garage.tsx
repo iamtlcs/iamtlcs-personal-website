@@ -148,7 +148,67 @@ function Part({
         ))}
       </group>
     );
-  if (id === "database" || id === "cloud")
+  if (id === "cloud")
+    return (
+      <group>
+        <Box size={[1.08, 0.23, 0.48]} p={[0, -0.29, 0]} color={color} />
+        {[-1, 0, 1].map((i) => (
+          <Dot
+            key={i}
+            p={[i * 0.285, 0.02 + (i === 0 ? 0.12 : 0), 0]}
+            r={i === 0 ? 0.301 : 0.219}
+            color={white}
+          />
+        ))}
+        <Box
+          p={[0.29, -0.29, 0.246]}
+          size={[0.21, 0.044, 0.024]}
+          color={white}
+          lit
+        />
+      </group>
+    );
+  if (id === "ai" && index < 5)
+    return (
+      <group rotation-y={0.3}>
+        <Box size={[0.77, 0.77, 0.21]} color={ink} />
+        <Box p={[0, 0, 0.117]} size={[0.55, 0.55, 0.04]} color={color} />
+        <mesh position-z={0.2}>
+          <octahedronGeometry args={[0.221, index % 2]} />
+          <meshBasicMaterial wireframe color={white} />
+        </mesh>
+        {[-1, 1].flatMap((side) =>
+          [-1, 0, 1].flatMap((i) => [
+            <Box
+              key={"x" + side + "-" + i}
+              p={[side * 0.44, i * 0.216, 0]}
+              size={[0.128, 0.059, 0.069]}
+              color={white}
+            />,
+            <Box
+              key={"y" + side + "-" + i}
+              p={[i * 0.216, side * 0.44, 0]}
+              size={[0.059, 0.128, 0.069]}
+              color={white}
+            />,
+          ]),
+        )}
+      </group>
+    );
+  if (id === "ai" && index < 8)
+    return (
+      <group rotation-y={0.62} rotation-x={0.22}>
+        {[-1, 0, 1].map((i) => (
+          <Box
+            key={i}
+            p={[0, i * 0.245, 0]}
+            size={[0.77, 0.18, 0.77]}
+            color={i === 0 ? white : color}
+          />
+        ))}
+      </group>
+    );
+  if (id === "database")
     return (
       <group>
         {[-1, 0, 1].map((i) => (
@@ -179,6 +239,23 @@ function Part({
     [0, -0.293, 0, 0.08, 0.2, 0.08, ink],
     [0, -0.4, 0, 0.54, 0.06, 0.2, ink],
   ];
+  if (id === "web") {
+    items.push([0, 0.29, 0.074, 0.94, 0.083, 0.022, color]);
+    for (let i = 0; i < 3; i++)
+      items.push([-0.38 + i * 0.09, 0.29, 0.093, 0.043, 0.04, 0.022, white]);
+    items.push([-0.24, 0.018, 0.085, 0.32, 0.303, 0.04, color]);
+    for (let i = 0; i < 3; i++)
+      items.push([
+        0.189,
+        0.12 - i * 0.111,
+        0.092,
+        0.387 - i * 0.063,
+        0.04,
+        0.018,
+        white,
+      ]);
+    return <Blocks items={items} />;
+  }
   for (let j = 0; j < 6; j++) {
     const h = 0.09 + ((index * 7 + j * 3) % 5) * 0.095;
     items.push([

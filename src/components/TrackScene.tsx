@@ -61,8 +61,8 @@ function Rig({ d, sectors }: { d: Drive; sectors: Sector[] }) {
         rotation.setFromRotationMatrix(matrix.lookAt(start, aim, camera.up));
       }
     } else if (mode === "orbit") {
-      const radius = Math.max(18.5, 24.6 / aspect);
-      eye.set(0, 1 + radius * 0.811, radius * 0.585);
+      const radius = Math.max(25.9, 44.5 / aspect);
+      eye.set(0, 1 + radius * 0.865, radius * 0.502);
       aim.set(0, 1, 0);
     } else if (mode === "chase") {
       const rear = pose(progressAt(c.distance - 2.51), c.lane * 0.72);
@@ -104,7 +104,7 @@ function Rig({ d, sectors }: { d: Drive; sectors: Sector[] }) {
       target={[0, 1, 0]}
       enablePan={false}
       minDistance={4}
-      maxDistance={37}
+      maxDistance={64}
       maxPolarAngle={1.41}
     />
   ) : null;
@@ -118,14 +118,14 @@ function Scene3D({ drive: d, sectors, onSectorClick }: Scene3DProps) {
         groundColor={digital ? "#3567bf" : "#e5d7c2"}
       />
       <directionalLight
-        position={[6, 12, 5]}
+        position={[11, 24, 10]}
         intensity={digital ? 1.26 : 1.86}
         castShadow
         shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-14}
-        shadow-camera-right={14}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
+        shadow-camera-left={-24}
+        shadow-camera-right={24}
+        shadow-camera-top={19}
+        shadow-camera-bottom={-19}
         shadow-normalBias={0.023}
         shadow-bias={-0.0004}
       />

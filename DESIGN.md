@@ -4,7 +4,7 @@ The homepage pairs Simon’s introduction with his sunset portrait. Follow it wi
 
 ## Colour and type
 
-Use #f5f4ef, #18191d and racing red #bf2d1a. In dark mode use #191a1e, #fcfbf8 and #ff7060. Use italic Barlow Condensed for the name, wordmark and race numbers. Set prose in DM Sans. Keep the circuit still until the visitor chooses a sector. Narrow screens show two rows of four controls.
+Use #f5f4ef, #18191d and racing red #bf2d1a. In dark mode use #191a1e, #fcfbf8 and #ff7060. Use italic Barlow Condensed for the name, wordmark and race numbers. Set prose in DM Sans. Start with a demonstration lap unless reduced motion is enabled. Place the black control panel alongside the track from 1000px and below it on smaller screens. Keep the six driving controls together on one row.
 
 ## Shared sections
 
@@ -18,4 +18,4 @@ Kurimanju from Chiikawa rides a race car on the rule beneath the introduction. L
 
 ## Skills Track
 
-Use the circuit as a way to explore all eight sectors. Keep the list and the map usable independently of WebGL. The original helmeted driver belongs to the circuit. Keep the homepage character in its own scene. Orbit, chase, cockpit and trackside views share one simulation. Steering is assisted and the bridge must occlude the lower lane. Pause racing in the garage, keep the current lap and offer the same explanations from physical models and accessible buttons. Start with sound off. Skip camera sweeps, automatic driving and decorative animation under reduced motion.
+Use the circuit as a way to explore all eight sectors. Keep the list and the map usable independently of WebGL. The original helmeted driver belongs to the circuit. Keep the homepage character in its own scene. Orbit, chase, cockpit and trackside views share one simulation. The longer, 24-point figure eight shares one centreline between the map and 3D scene. Keep the infield garages, paired grandstands and eight landmarks outside the racing lanes. Steering is assisted and the bridge must occlude the lower lane. In driver views, keep the route inset visible. Pause racing in the garage, keep the current lap and offer the same explanations from physical models and accessible buttons. Start with sound off. Skip camera sweeps, automatic driving and decorative animation under reduced motion.
