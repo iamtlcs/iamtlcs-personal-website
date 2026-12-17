@@ -1,5 +1,6 @@
 import { useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
 import * as T from "three";
 import type { Drive } from "@/hooks/useDrive";
 import {
@@ -178,120 +179,177 @@ export function BrowserWindow({
   );
 }
 
-// Two lobes share a central seam. The folds are raised so they catch light
-// from the driving cameras as well as the high orbit view.
-const lobe = new T.Shape();
-lobe.moveTo(0.058, 0.86);
-lobe.bezierCurveTo(0.08, 1.19, 0.61, 1.22, 0.69, 0.88);
-lobe.bezierCurveTo(1.01, 0.88, 1.21, 0.54, 1.04, 0.27);
-lobe.bezierCurveTo(1.37, 0.12, 1.3, -0.43, 0.99, -0.52);
-lobe.bezierCurveTo(1, -0.89, 0.69, -1.01, 0.54, -0.95);
-lobe.bezierCurveTo(0.34, -1.23, 0.058, -1.07, 0.058, -0.84);
-lobe.closePath();
-const folds = [
-  [
-    [0.07, 0.28],
-    [0.31, 0.32],
-    [0.5, 0.58],
-    [0.69, 0.88],
-  ],
-  [
-    [1.09, 0.25],
-    [0.78, 0.21],
-    [0.68, 0.04],
-    [0.72, -0.18],
-  ],
-  [
-    [0.07, -0.57],
-    [0.34, -0.45],
-    [0.53, -0.55],
-    [0.55, -0.94],
-  ],
-].map(
-  (path) =>
-    new T.CatmullRomCurve3(path.map(([x, y]) => new T.Vector3(x, y, 0.31))),
-);
-const processor: Block[] = [[0, 0, -0.12, 2.63, 2.44, 0.32, navy]];
-for (const side of [-1, 1])
-  for (let i = -2; i <= 2; i++) {
-    processor.push(
-      [side * 1.45, i * 0.43, -0.12, 0.36, 0.195, 0.18, gold],
-      [i * 0.46, side * 1.32, -0.12, 0.195, 0.33, 0.18, gold],
-    );
-  }
-export function BrainChip({ time }: { time: Clock }) {
-  const pulse = useRef<T.Group>(null);
+const graphite = "#1a2736",
+  titanium = "#b4c3d1",
+  cyan = "#52edff";
+
+// A trackside robot. Its gaze follows the car through the approach.
+export function PitBot({
+  time,
+  drive,
+  station,
+}: {
+  time: Clock;
+  drive: Drive;
+  station: number;
+}) {
+  const eyes = useRef<T.Group>(null);
+  const head = useRef<T.Group>(null);
+  const tilt = useRef<T.Group>(null);
+  const nodes = useRef<T.Group>(null);
   useFrame(() => {
-    pulse.current!.children.forEach((node, i) => {
-      node.scale.setScalar(
-        1 + 0.42 * Math.max(0, Math.sin(time.current * 3.45 - i * 1.23)),
-      );
+    const t = time.current;
+    const distance = drive.car.current.progress - station;
+    const glance = drive.reduced
+      ? 0
+      : Math.sin(Math.PI * T.MathUtils.clamp(distance / 0.095, -1, 1));
+    const blink = t % 4.6;
+    eyes.current!.scale.y =
+      1 - 0.9 * Math.max(0, 1 - Math.abs(blink - 3.6) / 0.105);
+    eyes.current!.position.x = 0.19 * glance;
+    // Look down from the overview pose as the car approaches the pedestal.
+    const attention = drive.reduced
+      ? 0
+      : 1 - T.MathUtils.smoothstep(Math.abs(distance), 0.018, 0.103);
+    tilt.current!.rotation.x = -0.57 + 0.63 * attention;
+    head.current!.rotation.y = -0.48 + attention * 0.32 + 0.56 * glance;
+    nodes.current!.children.forEach((node, i) => {
+      node.scale.setScalar(1 + 0.26 * Math.max(0, Math.sin(t * 3 - i * 1.65)));
     });
   });
   return (
     <group>
-      <Box p={[0, 0.47, 0]} size={[0.53, 0.94, 0.46]} color={navy} />
-      <group position={[0, 1.51, 0]} rotation-y={-0.52}>
-        <group rotation-x={-0.76}>
-          <Blocks items={processor} />
-          {[-1, 1].map((side) => (
-            <group key={side} scale-x={side}>
-              <Relief
-                shape={lobe}
-                color={side === 1 ? "#ff839a" : "#ffafbd"}
-                z={0.054}
-                depth={0.268}
-              />
-              {folds.map((fold, i) => (
-                <mesh key={i}>
-                  <tubeGeometry args={[fold, 14, 0.062, 6, false]} />
-                  <meshStandardMaterial color="#9d2a5c" />
+      <Drum r={0.98} top={0.74} h={0.31} p={[0, 0.155, 0]} color={graphite} />
+      <Drum r={0.69} h={0.37} p={[0, 0.43, 0]} color={titanium} />
+      <Drum r={0.71} h={0.085} p={[0, 0.467, 0]} color={accent} />
+      <group ref={head} position={[0, 1.53, 0]}>
+        <group ref={tilt}>
+          <RoundedBox
+            args={[2.85, 2.04, 1.69]}
+            radius={0.68}
+            smoothness={3}
+            castShadow
+          >
+            <meshStandardMaterial color="#fafbfa" roughness={0.35} />
+          </RoundedBox>
+          <RoundedBox
+            args={[2.5, 1.46, 0.58]}
+            radius={0.285}
+            smoothness={3}
+            position={[0, 0, 0.653]}
+          >
+            <meshStandardMaterial color="#09192c" roughness={0.28} />
+          </RoundedBox>
+          <group ref={eyes} position={[0, 0.038, 0.945]}>
+            {[-1, 1].map((s) => (
+              <mesh position-x={s * 0.485} scale={[0.19, 0.365, 0.065]} key={s}>
+                <sphereGeometry args={[1, 16, 12]} />
+                <meshBasicMaterial color={cyan} />
+              </mesh>
+            ))}
+          </group>
+          {[-1, 1].map((s) => (
+            <group
+              key={s}
+              position={[s * 1.42, 0, 0]}
+              rotation-z={(-s * Math.PI) / 2}
+            >
+              <Drum r={0.53} h={0.31} color={graphite} />
+              <Drum p={[0, 0.177, 0]} r={0.413} h={0.1} color={accent} />
+              <Drum p={[0, 0.25, 0]} r={0.21} h={0.092} color={white} />
+            </group>
+          ))}
+          <group position={[0, 1, 0]}>
+            <Box size={[0.114, 0.31, 0.11]} p={[0, 0.14, 0]} color={graphite} />
+            {[-1, 1].map((s) => (
+              <group key={s} rotation-z={s * 0.96} position-y={0.22}>
+                <Box
+                  size={[0.092, 0.54, 0.105]}
+                  p={[0, 0.27, 0]}
+                  color={graphite}
+                />
+              </group>
+            ))}
+            <group ref={nodes}>
+              {[-1, 0, 1].map((s) => (
+                <mesh key={s} position={[s * 0.45, s ? 0.53 : 0.24, 0]}>
+                  <sphereGeometry args={[0.149, 12, 8]} />
+                  <meshStandardMaterial color={graphite} />
+                  <mesh position-z={0.096}>
+                    <sphereGeometry args={[0.108, 12, 8]} />
+                    <meshBasicMaterial color={cyan} />
+                  </mesh>
                 </mesh>
               ))}
             </group>
-          ))}
-          <group ref={pulse}>
-            {[-1, 1].flatMap((side) =>
-              folds.map((fold, i) => {
-                const v = fold.getPoint(0.87);
-                return (
-                  <mesh key={side + "-" + i} position={[side * v.x, v.y, 0.39]}>
-                    <sphereGeometry args={[0.094, 10, 8]} />
-                    <meshBasicMaterial color={white} />
-                  </mesh>
-                );
-              }),
-            )}
           </group>
         </group>
       </group>
     </group>
   );
 }
-const shield = new T.Shape();
-shield.moveTo(0, 1.46);
-shield.lineTo(1.36, 0.96);
-shield.bezierCurveTo(1.38, -0.1, 1.25, -0.89, 0, -1.5);
-shield.bezierCurveTo(-1.25, -0.89, -1.38, -0.1, -1.36, 0.96);
-shield.closePath();
-const keyhole = polygon([
-  [-0.05, -0.09],
-  [-0.119, -0.46],
-  [0.119, -0.46],
-  [0.05, -0.09],
+
+const vaultFrame = polygon([
+  [-1.32, -1.36],
+  [1.32, -1.36],
+  [1.49, -1.18],
+  [1.49, 1.18],
+  [1.32, 1.36],
+  [-1.32, 1.36],
+  [-1.49, 1.18],
+  [-1.49, -1.18],
 ]);
-const shackle = new T.CatmullRomCurve3(
-  [
-    [-0.42, -0.01],
-    [-0.42, 0.45],
-    [-0.3, 0.76],
-    [0, 0.87],
-    [0.3, 0.76],
-    [0.42, 0.45],
-    [0.42, 0.01],
-  ].map(([x, y]) => new T.Vector3(x, y, 0)),
-);
-export function Checkpoint({
+const opening = new T.Path();
+opening.absarc(0, 0, 1.055, 0, Math.PI * 2, true);
+vaultFrame.holes.push(opening);
+const bullion: Block[] = [];
+for (let row = 0; row < 3; row++) {
+  for (let col = 0; col < 3 - row; col++) {
+    const x = (col - (2 - row) / 2) * 0.489,
+      y = -0.48 + row * 0.342;
+    bullion.push(
+      [x, y, 0.13, 0.464, 0.3, 0.57, "#e59521"],
+      [x, y + 0.105, 0.14, 0.428, 0.078, 0.592, "#ffe284"],
+    );
+  }
+}
+
+function VaultDoor({ wheel }: { wheel: RefObject<T.Group | null> }) {
+  return (
+    <group position-x={-1.23}>
+      <group rotation-x={Math.PI / 2}>
+        <Drum r={1.045} h={0.265} color="#42536a" />
+        <Drum r={0.965} h={0.066} p={[0, 0.146, 0]} color={titanium} />
+        <Drum r={0.815} h={0.04} p={[0, 0.19, 0]} color="#34475c" />
+      </group>
+      <group ref={wheel} position-z={0.31}>
+        <mesh>
+          <torusGeometry args={[0.616, 0.083, 8, 32]} />
+          <meshStandardMaterial color={gold} />
+        </mesh>
+        {[0, 1, 2].map((i) => (
+          <group key={i} rotation-z={(i * Math.PI) / 3}>
+            <Box size={[0.105, 1.34, 0.106]} color={gold} />
+          </group>
+        ))}
+        <group rotation-x={Math.PI / 2}>
+          <Drum r={0.226} h={0.205} color={graphite} />
+          <Drum r={0.157} h={0.089} p={[0, 0.117, 0]} color={accent} />
+        </group>
+      </group>
+      {[-1, 1].map((side) => (
+        <Box
+          key={side}
+          p={[1.03, side * 0.51, 0.171]}
+          size={[0.49, 0.164, 0.154]}
+          color={titanium}
+        />
+      ))}
+    </group>
+  );
+}
+
+export function VaultCheckpoint({
   drive,
   station,
   position,
@@ -302,7 +360,8 @@ export function Checkpoint({
 }) {
   const road = pose(station);
   const bar = useRef<T.Group>(null),
-    lock = useRef<T.Group>(null),
+    door = useRef<T.Group>(null),
+    wheel = useRef<T.Group>(null),
     signal = useRef<T.MeshBasicMaterial>(null);
   useFrame(() => {
     const t = drive.car.current.progress;
@@ -310,32 +369,61 @@ export function Checkpoint({
       T.MathUtils.smoothstep(t, station - 0.1, station - 0.043) *
       (1 - T.MathUtils.smoothstep(t, station + 0.031, station + 0.07));
     bar.current!.position.y = 0.45 + lift * 1.42;
-    lock.current!.position.y = lift * 0.23;
-    lock.current!.rotation.z = lift * 0.24;
+    // Unlock before the hinge moves. On departure the order reverses.
+    wheel.current!.rotation.z = drive.reduced
+      ? 0
+      : -Math.PI * 0.84 * T.MathUtils.smoothstep(lift, 0, 0.41);
+    const open = drive.reduced
+      ? Number(lift > 0.85)
+      : T.MathUtils.smoothstep(lift, 0.41, 1);
+    door.current!.rotation.y = 1.46 * open;
     signal.current!.color.set(lift > 0.85 ? mint : accent);
   });
   return (
     <>
       <group position={position}>
-        <Box p={[0, 0.41, 0]} size={[0.51, 0.82, 0.46]} color={navy} />
-        <group position={[0, 1.51, 0]} rotation-y={-0.58}>
-          <group rotation-x={-0.69}>
-            <Relief shape={shield} color={white} z={-0.18} depth={0.31} />
-            <group scale={0.87}>
-              <Relief shape={shield} color="#18468a" z={0.15} depth={0.13} />
-            </group>
-            <group ref={lock}>
-              <mesh position-z={0.35} castShadow>
-                <tubeGeometry args={[shackle, 28, 0.124, 10, false]} />
-                <meshStandardMaterial color={white} />
-              </mesh>
-            </group>
-            <Box p={[0, -0.286, 0.38]} size={[1.37, 0.91, 0.3]} color={gold} />
-            <mesh position={[0, -0.19, 0.55]}>
-              <circleGeometry args={[0.167, 18]} />
-              <meshBasicMaterial color={navy} />
+        <Drum r={1.23} top={1.09} h={0.38} p={[0, 0.19, 0]} color={graphite} />
+        <group position={[0, 1.64, 0]} rotation-y={-0.54}>
+          <group rotation-x={-0.56}>
+            <RoundedBox
+              args={[3.02, 2.75, 1.36]}
+              radius={0.19}
+              smoothness={2}
+              position-z={-0.14}
+              castShadow
+            >
+              <meshStandardMaterial color={graphite} />
+            </RoundedBox>
+            <Relief shape={vaultFrame} color={titanium} z={0.5} depth={0.19} />
+            <mesh position-z={0.556}>
+              <circleGeometry args={[1.06, 40]} />
+              <meshBasicMaterial color="#0b1527" />
             </mesh>
-            <Relief shape={keyhole} color={navy} z={0.532} depth={0.022} />
+            <group position-z={0.41} scale-z={0.5}>
+              <Blocks items={bullion} />
+            </group>
+            <mesh position-z={0.7}>
+              <torusGeometry args={[1.104, 0.076, 8, 40]} />
+              <meshStandardMaterial color={graphite} />
+            </mesh>
+            {[-1, 1].map((s) => (
+              <group key={s}>
+                <Drum
+                  r={0.145}
+                  h={0.58}
+                  p={[1.23, 0.51 * s, 0.825]}
+                  color="#54647b"
+                />
+                <Box
+                  p={[-1.265, 0.99 * s, 0.715]}
+                  size={[0.174, 0.174, 0.085]}
+                  color={graphite}
+                />
+              </group>
+            ))}
+            <group position={[1.23, 0, 0.825]} ref={door}>
+              <VaultDoor wheel={wheel} />
+            </group>
           </group>
         </group>
       </group>
