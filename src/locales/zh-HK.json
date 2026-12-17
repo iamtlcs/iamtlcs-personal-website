@@ -1,15 +1,7 @@
 {
   "common": {
-    "viewWork": "作品集",
-    "getInTouch": "聯絡我",
-    "clickMe": "點擊我！",
     "comingSoon": "即將完成",
-    "technologies": "項技術",
-    "downloadCV": "下載履歷",
-    "emailMe": "發送郵件",
-    "connectWithMe": "與我聯絡：",
-    "pressEscToResume": "按 ESC 或點擊外部以繼續",
-    "coreTechnologies": "核心技術"
+    "technologies": "項技術"
   },
   "console": {
     "title": "DevOps 控制台",
@@ -33,7 +25,6 @@
     "contact": "聯絡"
   },
   "home": {
-    "greeting": "你好，我是",
     "name": "Simon Cheung",
     "aboutMe": "關於我",
     "quote": {
@@ -51,9 +42,7 @@
   "skills": {
     "title": "技能賽道",
     "subtitle": "靈感來自 DevOps 無限循環",
-    "instructions": "按住 ↑ 加速、↓ 煞車、← → 轉向，也可以用畫面上的按鈕或 WASD 鍵。",
     "graphicsLoading": "正在準備技能賽道…",
-    "graphicsUnavailable": "平面賽道",
     "graphicsFallbackDescription": "目前無法顯示 3D 賽道。你仍可在平面賽道上駕駛，探索全部八個賽段。",
     "sectors": {
       "programming": {
@@ -101,10 +90,8 @@
       "right": "向右轉",
       "lap": "圈數",
       "watching": "你諗住睇到幾時呀？",
-      "driving": "你諗住揸到幾時呀？",
       "sector": "賽段",
       "map": "平面圖",
-      "speed": "速度",
       "orbit": "拖曳旋轉 · 滾動縮放",
       "view": "賽道視角",
       "controls": "駕駛操作",
@@ -182,34 +169,15 @@
     }
   },
   "contact": {
-    "title": "與我聯絡",
-    "subtitle": "讓我們聯絡並一起創造既新奇又美妙的事物",
-    "description": "隨時歡迎新機會和合作",
-    "message": "我歡迎不同機會和合作。如有任何問題、想討論項目或只是想打個招呼，歡迎隨時聯絡我！"
+    "title": "與我聯絡"
   },
   "projects": {
     "title": "我的項目",
-    "subtitle": "構建可擴展的解決方案和創新應用",
-    "description": "點擊探索 • 歡迎開源貢獻！",
-    "viewDemo": "在線演示",
-    "viewCode": "GitHub",
     "confidential": "機密",
     "items": {
       "thisWebsite": {
         "title": "本網站",
         "description": "我用 Next.js、React 和 Tailwind CSS 建立了這個個人網站，介紹我的項目、經驗和技能。"
-      },
-      "urlShortener": {
-        "title": "AWS Terraform IaC 網址縮短器",
-        "description": "使用 Terraform 在 AWS 上部署可擴展網址縮短器的基礎設施即代碼項目。自動配置 Lambda、API Gateway、DynamoDB 和監測。"
-      },
-      "ecsBlueGreen": {
-        "title": "Terraform IaC ECS 負載均衡器與藍綠部署",
-        "description": "使用 Terraform 在 AWS ECS 上自動部署容器化應用，採用藍綠部署策略。包括 ALB、ECS、CodeDeploy 和 CI/CD 整合。"
-      },
-      "shell": {
-        "title": "製作自己的 Shell",
-        "description": "回到基礎！用 C 語言實現的簡單 Shell。我經常使用 Shell，如 bash、zsh、ps 等。但我想知道它的工作原理，所以我製作了自己的 Shell。讓我走出舒適圈的一步。"
       },
       "stateMachine": {
         "title": "狀態機並發控制數據處理單元",

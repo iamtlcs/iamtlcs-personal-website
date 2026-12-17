@@ -1,15 +1,7 @@
 {
   "common": {
-    "viewWork": "Voir mon travail",
-    "getInTouch": "Contactez-moi",
-    "clickMe": "Cliquez-moi!",
     "comingSoon": "À venir bientôt",
-    "technologies": "technologies",
-    "downloadCV": "Télécharger mon CV",
-    "emailMe": "Envoyer un email",
-    "connectWithMe": "Retrouvez-moi sur :",
-    "pressEscToResume": "Appuyez sur ESC ou cliquez en dehors pour reprendre",
-    "coreTechnologies": "Technologies de base"
+    "technologies": "technologies"
   },
   "console": {
     "title": "Console DevOps",
@@ -33,7 +25,6 @@
     "contact": "Contact"
   },
   "home": {
-    "greeting": "Bonjour, je suis",
     "name": "Simon Cheung",
     "aboutMe": "À propos",
     "quote": {
@@ -51,9 +42,7 @@
   "skills": {
     "title": "Circuit des compétences",
     "subtitle": "Inspiré par la boucle infinie DevOps",
-    "instructions": "Maintenez ↑ pour accélérer, ↓ pour freiner et ← → pour tourner. Les boutons et les touches WASD fonctionnent aussi.",
     "graphicsLoading": "Préparation du circuit de compétences…",
-    "graphicsUnavailable": "Circuit 2D",
     "graphicsFallbackDescription": "La 3D est indisponible. Vous pouvez piloter sur le plan et explorer les huit secteurs.",
     "sectors": {
       "programming": {
@@ -101,10 +90,8 @@
       "right": "À droite",
       "lap": "Tour",
       "watching": "Tu vas regarder tourner la voiture toute ta vie ?",
-      "driving": "Tu comptes rouler comme ça toute ta vie ?",
       "sector": "Secteur",
       "map": "Plan",
-      "speed": "Vitesse",
       "orbit": "Glissez pour pivoter · Molette pour zoomer",
       "view": "Vue du circuit",
       "controls": "Commandes de pilotage",
@@ -182,34 +169,15 @@
     }
   },
   "contact": {
-    "title": "Contactez-moi",
-    "subtitle": "Connectons-nous et construisons quelque chose de merveilleux ensemble",
-    "description": "Toujours ouvert à de nouvelles opportunités et collaborations",
-    "message": "Je suis toujours ouvert à de nouvelles opportunités et collaborations. N'hésitez pas à me contacter si vous avez des questions, souhaitez discuter d'un projet, ou simplement dire bonjour!"
+    "title": "Contactez-moi"
   },
   "projects": {
     "title": "Mes projets",
-    "subtitle": "Construire des solutions scalables et innovantes",
-    "description": "Cliquez pour explorer • Contributions open source bienvenues 🚀",
-    "viewDemo": "Live Demo",
-    "viewCode": "GitHub",
     "confidential": "Confidentiel",
     "items": {
       "thisWebsite": {
         "title": "Ce site web",
         "description": "Portfolio personnel construit avec Next.js, React, et Tailwind CSS. Montre mes projets, expérience, et compétences avec un design moderne et responsive."
-      },
-      "urlShortener": {
-        "title": "AWS Terraform IaC URL Shortener",
-        "description": "Projet Infrastructure-as-Code déployant un raccourcisseur d'URL scalable sur AWS en utilisant Terraform. Automatisation du provisionnement de Lambda, API Gateway, DynamoDB, et monitoring."
-      },
-      "ecsBlueGreen": {
-        "title": "Terraform IaC ECS Load Balancer avec Blue-Green Deployment",
-        "description": "Déploiement automatique d'applications containerisées sur AWS ECS avec la stratégie de déploiement blue-green en utilisant Terraform. Inclut ALB, ECS, CodeDeploy, et intégration CI/CD."
-      },
-      "shell": {
-        "title": "Faire mon propre shell",
-        "description": "Retour aux bases! Une simple implémentation de shell en C. J‘utilise shell beaucoup, bash, zsh, ps, etc. Mais je veux savoir comment ça fonctionne sous le capot, j'ai donc codé mon propre shell. Je le prends comme un pas pour me sortir de ma zone de confort."
       },
       "stateMachine": {
         "title": "State Machine Concurrency Control Data Processing Units",
