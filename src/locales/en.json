@@ -1,15 +1,7 @@
 {
   "common": {
-    "viewWork": "View My Work",
-    "getInTouch": "Get In Touch",
-    "clickMe": "Click Me!",
     "comingSoon": "COMING SOON",
-    "technologies": "technologies",
-    "downloadCV": "Download CV",
-    "emailMe": "Email Me",
-    "connectWithMe": "Connect with me:",
-    "pressEscToResume": "Press ESC or click outside to resume",
-    "coreTechnologies": "Core Technologies"
+    "technologies": "technologies"
   },
   "console": {
     "title": "DevOps Console",
@@ -33,7 +25,6 @@
     "contact": "Contact"
   },
   "home": {
-    "greeting": "Hi, I'm",
     "name": "Simon, Cheung Tak Leung",
     "aboutMe": "About Me",
     "quote": {
@@ -51,9 +42,7 @@
   "skills": {
     "title": "Skills Track",
     "subtitle": "Inspired by the DevOps Infinity Loop",
-    "instructions": "Hold ↑ to accelerate, ↓ to brake and ← → to steer. Use the buttons or WASD, too.",
     "graphicsLoading": "Preparing the skills track…",
-    "graphicsUnavailable": "2D track",
     "graphicsFallbackDescription": "3D is unavailable. You can still drive and explore all eight sectors on the map.",
     "sectors": {
       "programming": {
@@ -101,10 +90,8 @@
       "right": "Steer right",
       "lap": "Lap",
       "watching": "Are you gonna watch, like, forever?",
-      "driving": "Are you gonna drive, like, forever?",
       "sector": "Sector",
       "map": "Map",
-      "speed": "Speed",
       "orbit": "Drag to rotate · Scroll to zoom",
       "view": "Track view",
       "controls": "Driving controls",
@@ -182,34 +169,15 @@
     }
   },
   "contact": {
-    "title": "Get In Touch",
-    "subtitle": "Let's connect and build something amazing together",
-    "description": "Always open to new opportunities and collaborations",
-    "message": "I'm always open to new opportunities and collaborations. Feel free to reach out if you have any questions, want to discuss a project, or just say hello!"
+    "title": "Get In Touch"
   },
   "projects": {
     "title": "My Projects",
-    "subtitle": "Building scalable solutions and innovative applications",
-    "description": "Click to explore • Open source contributions welcome 🚀",
-    "viewDemo": "Live Demo",
-    "viewCode": "GitHub",
     "confidential": "Confidential",
     "items": {
       "thisWebsite": {
         "title": "This Website",
         "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Showcases my projects, experience, and skills with a modern, responsive design."
-      },
-      "urlShortener": {
-        "title": "AWS Terraform IaC URL Shortener",
-        "description": "Infrastructure-as-Code project deploying a scalable URL shortener on AWS using Terraform. Automated provisioning of Lambda, API Gateway, DynamoDB, and monitoring."
-      },
-      "ecsBlueGreen": {
-        "title": "Terraform IaC ECS Load Balancer with Blue-Green Deployment",
-        "description": "Automated deployment of containerized applications on AWS ECS with blue-green deployment strategy using Terraform. Includes ALB, ECS, CodeDeploy, and CI/CD integration."
-      },
-      "shell": {
-        "title": "Making my own shell",
-        "description": "Back to basics! A simple shell implementation in C. I use shell a lot, bash, zsh, ps, etc. But I want to know how it works under the hood, so I made my own shell. I take it as a step to get me out of my comfort zone."
       },
       "stateMachine": {
         "title": "State Machine Concurrency Control Data Processing Units",
