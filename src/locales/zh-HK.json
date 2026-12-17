@@ -11,6 +11,21 @@
     "pressEscToResume": "按 ESC 或點擊外部以繼續",
     "coreTechnologies": "核心技術"
   },
+  "console": {
+    "title": "DevOps 控制台",
+    "search": "搜尋指令…",
+    "empty": "找不到相符的指令，請試試其他關鍵字。",
+    "navigation": "導覽",
+    "system": "系統",
+    "links": "連結",
+    "timings": "頁面載入時間",
+    "status": "系統狀態",
+    "checking": "正在檢查系統狀態…",
+    "unavailable": "暫時無法取得資料，請再試一次。",
+    "move": "選擇",
+    "run": "執行",
+    "close": "關閉"
+  },
   "header": {
     "home": "首頁",
     "skillsTrack": "技能賽道",

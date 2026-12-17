@@ -11,6 +11,21 @@
     "pressEscToResume": "Appuyez sur ESC ou cliquez en dehors pour reprendre",
     "coreTechnologies": "Technologies de base"
   },
+  "console": {
+    "title": "Console DevOps",
+    "search": "Rechercher une commande…",
+    "empty": "Aucune commande trouvée. Essayez un autre terme.",
+    "navigation": "Navigation",
+    "system": "Système",
+    "links": "Liens",
+    "timings": "Temps de chargement",
+    "status": "État du système",
+    "checking": "Vérification en cours…",
+    "unavailable": "Données indisponibles. Réessayez.",
+    "move": "Choisir",
+    "run": "Exécuter",
+    "close": "Fermer"
+  },
   "header": {
     "home": "Accueil",
     "skillsTrack": "Skills Track",

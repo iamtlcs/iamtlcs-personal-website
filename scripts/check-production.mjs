@@ -33,13 +33,18 @@ for (const [path, ttl] of [['/api/status', 60], ['/api/deployment-info', 300]]) 
 }
 await get('/certs/AWSSAA.png');
 const manifest = await (await get('/manifest.webmanifest')).json();
+assert.equal(manifest.short_name, 'IAMTLCS');
+assert.ok(html.includes(`<title>${manifest.name}</title>`), 'Tab and app titles differ');
+let tabIcon;
 for (const icon of manifest.icons) {
   const image = await get(icon.src);
+  if (icon.src === '/icon') tabIcon = await image.arrayBuffer();
   assert.match(image.headers.get('content-type') || '', /^image\//, `Invalid manifest icon: ${icon.src}`);
 }
 const favicon = await get('/favicon.ico');
 assert.match(favicon.headers.get('content-type') || '', /^image\//);
-console.log('PASS: public metadata APIs, cache policy, static image, and manifest icons');
+assert.deepEqual(await favicon.arrayBuffer(), tabIcon, 'Legacy favicon differs from the tab icon');
+console.log('PASS: public metadata APIs, cache policy, static image, tab title, and app icons');
 
 const scriptPaths = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
   .map(match => match[1]).filter(path => path.startsWith('/_next/'));
