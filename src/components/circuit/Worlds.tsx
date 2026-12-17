@@ -1,7 +1,8 @@
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Html, Line } from "@react-three/drei";
+import { Html } from "@react-three/drei";
 import * as T from "three";
+import { BrainChip, BrowserWindow, Checkpoint, Platform } from "./Landmarks";
 import type { Drive } from "@/hooks/useDrive";
 import type { Sector } from "@/lib/sectors";
 import {
@@ -11,37 +12,27 @@ import {
   Drum,
   white,
   ink,
-  digital,
-  race,
   accent,
   pose,
   type Block,
   type Point,
 } from "./Model";
 
-const blue = digital ? "#53cfff" : "#28789d",
-  amber = digital ? accent : "#ffb637",
-  green = digital ? "#27ccdd" : "#338576";
-const stops: Point[] = [
-  [13.1, 0, 8.55],
-  [4.8, 0, 6.45],
-  [-4.8, 0, -7.14],
-  [-13.3, 0, -7.95],
-  [-13.25, 0, 8.46],
-  [-4.85, 0, 6.47],
-  [4.88, 0, -6.92],
-  [13.32, 0, -8.05],
-];
-const nodes: Point[] = [
-  [-1, 0.48, 0],
-  [-1, 1.4, 0],
-  [0, 0.32, 0],
-  [0, 1.04, 0],
-  [0, 1.82, 0],
-  [1, 0.58, 0],
-  [1, 1.5, 0],
-];
-const checkpoint = pose(0.92);
+const blue = "#28789d",
+  amber = "#ffb637",
+  green = "#338576";
+// Plan offsets allow for the sightlines to the track, barriers and pit roads.
+// Only the X/Z layout is art directed. All heights come from the road.
+const sites: Record<string, [number, number]> = {
+  programming: [13.1, 8.55],
+  web: [3.83, 7.98],
+  cloud: [-5.21, -7.84],
+  devops: [-13.3, -7.95],
+  monitoring: [-13.25, 8.46],
+  database: [-4.85, 6.47],
+  ai: [4.65, -7.31],
+  security: [14.12, -8.27],
+};
 function Backdrop() {
   const pieces = useMemo(() => {
     const b: Block[] = [];
@@ -117,25 +108,6 @@ function Backdrop() {
     </>
   );
 }
-function city() {
-  const b: Block[] = [];
-  for (let i = 0; i < 5; i++) {
-    const x = (i - 2) * 0.49,
-      h = [0.64, 1.44, 1.02, 1.95, 0.73][i];
-    b.push(
-      [x, h / 2, 0, 0.46, h, 0.7, i % 2 ? blue : ink],
-      [x, h, 0, 0.48, 0.07, 0.75, white],
-    );
-    for (let j = 0; j < h - 0.18; j += 0.28)
-      for (const side of [-1, 1]) {
-        b.push(
-          [x + 0.09, j + 0.19, side * 0.354, 0.1, 0.12, 0.025, white],
-          [x - 0.09, j + 0.19, side * 0.354, 0.1, 0.12, 0.025, amber],
-        );
-      }
-  }
-  return b;
-}
 const cranes: Block[] = [
   [-0.93, 1.3, 0, 0.23, 2.7, 0.28, amber],
   [0, 2.6, 0, 2.98, 0.16, 0.21, amber],
@@ -155,182 +127,121 @@ export function Worlds({
   select: (s: Sector) => void;
 }) {
   const connected = useThree((s) => !!s.events.connected);
-  const group = useRef<T.Group>(null);
-  const buildings = useMemo(city, []);
+  const keys = useRef<T.Group>(null),
+    cloud = useRef<T.Group>(null),
+    container = useRef<T.Group>(null),
+    bars = useRef<T.Group>(null),
+    packets = useRef<T.Group>(null);
+  const stops = useMemo(
+    () =>
+      sectors.map(({ id, position }): Point => {
+        const [x, z] = sites[id];
+        return [x, pose(position).y, z];
+      }),
+    [sectors],
+  );
+  const security = sectors[7].position;
   const time = useRef(0);
   useFrame((_, delta) => {
     const c = d.car.current;
     if (d.moving && !d.reduced) time.current += Math.min(0.1, delta);
     const t = time.current;
-    const [keys, city, cloud, crane, chart, db, ai, gate] =
-      group.current!.children;
-    keys.children[1].children.forEach((key, i) => {
+    keys.current!.children.forEach((key, i) => {
       const active = i === Math.floor(t * 4) % 9;
       key.position.y = active ? 0.17 : 0.27;
       (key as T.Mesh<T.BoxGeometry, T.MeshStandardMaterial>).material.color.set(
         active ? accent : white,
       );
     });
-    city.children[1].position.y = 0.3 + ((t * 0.68) % 1.5);
-    cloud.children[0].position.y = 1.2 + 0.19 * Math.sin(t * 1.8);
-    crane.children[1].position.y = 1.2 + 0.38 * Math.sin(t * 1.7);
-    chart.children[1].children.forEach((bar, i) => {
+    cloud.current!.position.y = 1.2 + 0.19 * Math.sin(t * 1.8);
+    container.current!.position.y = 1.2 + 0.38 * Math.sin(t * 1.7);
+    bars.current!.children.forEach((bar, i) => {
       bar.scale.y =
         0.16 + (0.5 + 0.5 * Math.sin(t * 3 + i * 0.88)) * (0.36 + c.speed / 13);
       bar.position.y = 0.32 + bar.scale.y * 0.5;
     });
-    db.children[3].rotation.y = t * 2.1;
-    ai.children[1].children.forEach((node, i) =>
-      node.scale.setScalar(1 + 0.4 * Math.max(0, Math.sin(t * 4 - i * 1.5))),
-    );
-    // Lift well before the nose arrives and wait for the rear axle to clear.
-    const lift =
-      T.MathUtils.smoothstep(c.progress, 0.82, 0.877) *
-      (1 - T.MathUtils.smoothstep(c.progress, 0.951, 0.99));
-    gate.children[1].position.y = 0.45 + lift * 1.42;
+    packets.current!.rotation.y = t * 2.1;
   });
   return (
     <>
       <Backdrop />
       <Infield />
-      {stops.map(([x, , z], i) => (
-        <group key={i} position={[x, -0.09, z]}>
-          <Drum
-            r={1.49}
-            h={0.22}
-            color={digital ? "#103e74" : race ? "#60696c" : "#e9dbb7"}
-          />
-          {digital && (
-            <mesh rotation-x={Math.PI / 2} position-y={0.03}>
-              <ringGeometry args={[1.39, 1.47, 32]} />
-              <meshBasicMaterial color={accent} side={T.DoubleSide} />
-            </mesh>
-          )}
+      {stops.map((position, i) => (
+        <group key={sectors[i].id} position={position}>
+          <Platform height={position[1]} />
         </group>
       ))}
-      <group ref={group}>
-        <group position={stops[0]} rotation-y={-0.19}>
-          <Box p={[0, 0.08, 0]} size={[2.34, 0.2, 1.45]} color={ink} />
-          <group>
-            {Array.from({ length: 9 }, (_, i) => (
-              <Box
-                key={i}
-                p={[((i % 3) - 1) * 0.73, 0.27, (Math.floor(i / 3) - 1) * 0.45]}
-                size={[0.64, 0.24, 0.38]}
-              />
-            ))}
-          </group>
-        </group>
-        <group position={stops[1]}>
-          <Blocks items={buildings} />
-          <Box p={[0.49, 1, 0]} size={[0.49, 0.09, 0.76]} color={accent} lit />
-        </group>
-        <group position={stops[2]}>
-          <group>
-            <Drum r={0.32} top={1.08} h={0.65} p={[0, -0.37, 0]} color={blue} />
-            <Drum r={1.09} h={0.15} color={green} />
-            {[-1, 0, 1].map((i) => (
-              <Dot key={i} p={[0.52 * i, 0.41, 0]} r={i ? 0.52 : 0.74} />
-            ))}
-          </group>
-        </group>
-        <group position={stops[3]}>
-          <Blocks items={cranes} />
-          <group position-x={0.6}>
-            <Box size={[1.29, 0.57, 0.61]} color={blue} />
-            {[-2, -1, 0, 1, 2].map((i) => (
-              <Box
-                key={i}
-                size={[0.035, 0.5, 0.62]}
-                p={[i * 0.23, 0, 0]}
-                color={white}
-              />
-            ))}
-          </group>
-        </group>
-        <group position={stops[4]} rotation-y={0.15}>
-          <Box size={[2.53, 1.73, 0.25]} p={[0, 0.91, 0]} color={ink} />
-          <group>
-            {Array.from({ length: 10 }, (_, i) => (
-              <Box
-                key={i}
-                size={[0.15, 1, 0.29]}
-                p={[(i - 4.5) * 0.227, 0.5, 0]}
-                color={i > 7 ? amber : "#44e5b7"}
-                lit
-              />
-            ))}
-          </group>
-        </group>
-        <group position={stops[5]}>
-          {[0, 1, 2].map((i) => (
-            <Drum
+      <group position={stops[0]} rotation-y={-0.19}>
+        <Box p={[0, 0.08, 0]} size={[2.34, 0.2, 1.45]} color={ink} />
+        <group ref={keys}>
+          {Array.from({ length: 9 }, (_, i) => (
+            <Box
               key={i}
-              p={[0, 0.26 + 0.52 * i, 0]}
-              r={0.88}
-              h={0.44}
-              color={i === 1 ? blue : green}
+              p={[((i % 3) - 1) * 0.73, 0.27, (Math.floor(i / 3) - 1) * 0.45]}
+              size={[0.64, 0.24, 0.38]}
             />
           ))}
-          <group>
-            <Dot p={[1.14, 0.9, 0]} r={0.18} color={amber} />
-            <Dot p={[-1.14, 0.42, 0]} r={0.18} color={accent} />
-          </group>
         </group>
-        <group position={stops[6]}>
-          <group>
-            {[0, 1, 2, 3, 4].flatMap((i) =>
-              (i < 2 ? [2, 3, 4] : [5, 6]).map((j) => (
-                <Line
-                  key={i + "-" + j}
-                  points={[nodes[i], nodes[j]]}
-                  color={ink}
-                  lineWidth={2}
-                />
-              )),
-            )}
-          </group>
-          <group>
-            {nodes.map((p, i) => (
-              <Dot key={i} p={p} r={0.21} color={i % 2 ? blue : accent} />
-            ))}
-          </group>
+      </group>
+      <group position={stops[1]}>
+        <BrowserWindow time={time} height={stops[1][1]} />
+      </group>
+      <group position={stops[2]}>
+        <group ref={cloud}>
+          <Drum r={0.32} top={1.08} h={0.65} p={[0, -0.37, 0]} color={blue} />
+          <Drum r={1.09} h={0.15} color={green} />
+          {[-1, 0, 1].map((i) => (
+            <Dot key={i} p={[0.52 * i, 0.41, 0]} r={i ? 0.52 : 0.74} />
+          ))}
         </group>
-        <group
-          position={[checkpoint.x, 0, checkpoint.z]}
-          rotation-y={checkpoint.yaw}
-        >
-          <Blocks
-            items={[
-              [-1.24, 1.1, 0, 0.18, 2.24, 0.29, ink],
-              [1.24, 1.1, 0, 0.18, 2.24, 0.29, ink],
-              [0, 2.2, 0, 2.64, 0.28, 0.32, white],
-              [0, 2.2, 0, 1.26, 0.13, 0.34, green],
-            ]}
+      </group>
+      <group position={stops[3]}>
+        <Blocks items={cranes} />
+        <group ref={container} position-x={0.6}>
+          <Box size={[1.29, 0.57, 0.61]} color={blue} />
+          {[-2, -1, 0, 1, 2].map((i) => (
+            <Box
+              key={i}
+              size={[0.035, 0.5, 0.62]}
+              p={[i * 0.23, 0, 0]}
+              color={white}
+            />
+          ))}
+        </group>
+      </group>
+      <group position={stops[4]} rotation-y={0.15}>
+        <Box size={[2.53, 1.73, 0.25]} p={[0, 0.91, 0]} color={ink} />
+        <group ref={bars}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <Box
+              key={i}
+              size={[0.15, 1, 0.29]}
+              p={[(i - 4.5) * 0.227, 0.5, 0]}
+              color={i > 7 ? amber : "#44e5b7"}
+              lit
+            />
+          ))}
+        </group>
+      </group>
+      <group position={stops[5]}>
+        {[0, 1, 2].map((i) => (
+          <Drum
+            key={i}
+            p={[0, 0.26 + 0.52 * i, 0]}
+            r={0.88}
+            h={0.44}
+            color={i === 1 ? blue : green}
           />
-          <group>
-            <Box size={[2.3, 0.13, 0.13]} color={amber} />
-            {[-2, -1, 0, 1, 2].map((i) => (
-              <Box
-                key={i}
-                p={[i * 0.44, 0, 0]}
-                size={[0.21, 0.135, 0.14]}
-                color={ink}
-              />
-            ))}
-          </group>
+        ))}
+        <group ref={packets}>
+          <Dot p={[1.14, 0.9, 0]} r={0.18} color={amber} />
+          <Dot p={[-1.14, 0.42, 0]} r={0.18} color={accent} />
         </group>
       </group>
-      <group position={stops[7]}>
-        <Blocks
-          items={[
-            [0, 0.57, 0, 1.3, 1.28, 1, white],
-            [0, 0.9, 0, 1.33, 0.42, 1.05, ink],
-            [0, 1.32, 0, 1.66, 0.18, 1.34, accent],
-          ]}
-        />
-        <Drum r={0.18} h={0.28} p={[0, 1.52, 0]} color={amber} />
+      <group position={stops[6]}>
+        <BrainChip time={time} />
       </group>
+      <Checkpoint drive={d} station={security} position={stops[7]} />
       {connected &&
         d.camera === "orbit" &&
         sectors.map((s, i) => (
@@ -339,13 +250,14 @@ export function Worlds({
             center
             position={[
               stops[i][0],
-              stops[i][2] > 0 ? 0.15 : i === 3 ? 3.53 : 2.8,
-              stops[i][2] + (stops[i][2] < 0 ? -1.15 : 1.41),
+              stops[i][1] + (stops[i][2] > 0 ? 0.15 : 3.36),
+              stops[i][2] + (stops[i][2] < 0 ? -1.39 : 1.51),
             ]}
             zIndexRange={[15, 1]}
           >
             <button
               className="sector-marker-3d"
+              data-side={stops[i][2] > 0 ? "front" : "back"}
               aria-label={s.name}
               aria-current={d.sector === i ? "step" : undefined}
               onClick={() => select(s)}
