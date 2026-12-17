@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as T from "three";
 import { PitBot, BrowserWindow, VaultCheckpoint, Platform } from "./Landmarks";
+import { Landscape } from "./Landscape";
 import type { Drive } from "@/hooks/useDrive";
 import type { Sector } from "@/lib/sectors";
 import {
@@ -164,6 +165,7 @@ export function Worlds({
   });
   return (
     <>
+      <Landscape />
       <Backdrop />
       <Infield />
       {stops.map((position, i) => (
