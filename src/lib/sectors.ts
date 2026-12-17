@@ -1,13 +1,13 @@
 import type { Translations } from "@/contexts/LanguageContext";
 import {
-  Server,
+  AppWindow,
   Cloud,
   Database,
   GitBranch,
   Activity,
   Code,
-  Brain,
-  Lock,
+  BrainCircuit,
+  ShieldCheck,
 } from "lucide-react";
 
 export interface SkillWithIcon {
@@ -48,7 +48,7 @@ export function getSectors(t: Translations): Sector[] {
       id: "web",
       name: t.skills.sectors.web.name,
       position: 0.2,
-      icon: Server,
+      icon: AppWindow,
       color: "#10b981",
       skills: [
         { name: "React.js", icon: "fab:react", faIcon: "fab fa-react" },
@@ -200,7 +200,7 @@ export function getSectors(t: Translations): Sector[] {
       id: "ai",
       name: t.skills.sectors.ai.name,
       position: 0.8,
-      icon: Brain,
+      icon: BrainCircuit,
       color: "#a855f7",
       skills: [
         { name: "MCP", icon: "fas:network-wired" },
@@ -257,7 +257,7 @@ export function getSectors(t: Translations): Sector[] {
       id: "security",
       name: t.skills.sectors.security.name,
       position: 0.92,
-      icon: Lock,
+      icon: ShieldCheck,
       color: "#ef4444",
       skills: [
         {

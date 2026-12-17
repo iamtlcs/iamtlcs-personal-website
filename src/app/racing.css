@@ -381,6 +381,13 @@
     width: 30px;
     height: 29px;
   }
+  /* Reserve screen space for the number when the model scales down. */
+  .skills-page .sector-marker-3d[data-side="front"] {
+    translate: 0 15px;
+  }
+  .skills-page .sector-marker-3d[data-side="back"] {
+    translate: 0 -12px;
+  }
   .skills-page .pedals span,
   .skills-page .orbit-tip {
     display: none;
