@@ -85,29 +85,7 @@ function Backdrop() {
     }
     return b;
   }, []);
-  return (
-    <>
-      <Blocks items={pieces} />
-      {[-1, 1].flatMap((s) =>
-        [-1, 1].map((z) => (
-          <group key={s + "-" + z} position={[s * 18.8, 0, z * 7.92]}>
-            {[-1, 0, 1].map((i) => (
-              <group key={i} position={[i * 0.98, 0, -Math.abs(i) * z * 0.79]}>
-                <Drum p={[0, 0.23, 0]} r={0.1} h={0.75} color="#5e4735" />
-                <Drum
-                  p={[0, 1.09, 0]}
-                  r={0.67}
-                  top={0.02}
-                  h={1.8 + i * 0.35}
-                  color={i === 0 ? "#184f3a" : "#2d6242"}
-                />
-              </group>
-            ))}
-          </group>
-        )),
-      )}
-    </>
-  );
+  return <Blocks items={pieces} />;
 }
 const cranes: Block[] = [
   [-0.93, 1.3, 0, 0.23, 2.7, 0.28, amber],

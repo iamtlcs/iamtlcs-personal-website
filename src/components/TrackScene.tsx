@@ -105,7 +105,7 @@ function Rig({ d, sectors }: { d: Drive; sectors: Sector[] }) {
       enablePan={false}
       minDistance={4}
       maxDistance={64}
-      maxPolarAngle={1.41}
+      maxPolarAngle={1.15}
     />
   ) : null;
 }
