@@ -1,6 +1,6 @@
 {
   "common": {
-    "viewWork": "我的作品集",
+    "viewWork": "作品集",
     "getInTouch": "聯絡我",
     "clickMe": "點擊我！",
     "comingSoon": "即將完成",
@@ -29,7 +29,7 @@
   "header": {
     "home": "首頁",
     "skillsTrack": "技能賽道",
-    "projects": "個人項目",
+    "projects": "作品集",
     "contact": "聯絡"
   },
   "home": {
@@ -42,9 +42,9 @@
       "attribution": "——老子{title}",
       "title": "《道德經》"
     },
-    "aboutParagraph1": "大家好！我是 Simon，一名專注於後端開發的 DevOps 及系統工程師。我喜歡建立穩定可靠、能隨需求擴展的平台。我在{cuhk}修讀統計學，取得理學士學位。也是在那段時間，我開始對分佈式系統、自動化和雲端架構產生濃厚興趣。",
+    "aboutParagraph1": "大家好！我是 Simon，一名專注於後端開發的 DevOps 及系統工程師。我喜歡建立穩定可靠、能隨需求擴展的平台。我在{cuhk}修讀統計學，取得理學士學位。也是在那段時間，我開始對分佈式系統、自動化和雲端架構產生興趣。",
     "cuhk": "香港中文大學",
-    "aboutParagraph2": "我主要負責開發後端服務、設計 API 和管理雲端基礎設施。平日我會在 Linux 和 Windows 上使用 Node.js 和 Python，也會用到 AWS 和 Azure 等雲端平台。我喜歡解決複雜的問題，將重複的工作自動化，讓系統既安全又易於維護。",
+    "aboutParagraph2": "我主要負責開發系統、CI/CD 流水線、後端服務、設計 API 和管理雲端基礎設施。我平日會在 Linux 和 Windows 使用 Node.js 和 Python，也會用到 AWS 和 Azure 等雲端平台。我喜歡解決複雜問題，自動化重複的工作，讓系統既安全又易於維護。",
     "aboutParagraph3": "寫程式以外，我也喜歡探索 DevOps、雲端和後端開發的新技術。歡迎到 {github} 看看我的作品，或透過 {linkedIn} 與我聯絡。",
     "techCertifications": "專業認證"
   },
@@ -126,8 +126,8 @@
       "wave": "向車手揮手",
       "lap10": "連我條 CI/CD pipeline 都快過你。",
       "lap20": "正常運作時間 99.99%，仲跑緊。",
-      "lap42": "你搵到生命、宇宙同 DevOps 嘅終極答案。",
-      "lap100": "出去行吓啦，生產環境交畀我。",
+      "lap42": "你搵到生命、宇宙同 人生 嘅終極答案。",
+      "lap100": "出去行吓啦，Production就交畀我啦。",
       "keys": "WASD 或方向鍵駕駛 · 空白鍵手煞 · Shift 加速 · C 鏡頭 · R 重設 · H 響號 · P 進站",
       "touch": "按住方向鍵駕駛，閃電加速，圓形按鈕拉手煞。"
     },
@@ -182,10 +182,10 @@
     }
   },
   "contact": {
-    "title": "聯絡我",
+    "title": "與我聯絡",
     "subtitle": "讓我們聯絡並一起創造既新奇又美妙的事物",
     "description": "隨時歡迎新機會和合作",
-    "message": "我有興趣參與不同新機會和合作。如有任何問題、想討論項目或只是想打個招呼，歡迎隨時聯絡我！"
+    "message": "我歡迎不同機會和合作。如有任何問題、想討論項目或只是想打個招呼，歡迎隨時聯絡我！"
   },
   "projects": {
     "title": "我的項目",
@@ -253,6 +253,6 @@
     "photo": "日落下的 Simon",
     "kurimanju": "《Chiikawa》中的栗子饅頭（Kurimanju）",
     "hello": "想了解我的作品，或有項目想一起做？歡迎聯絡我。",
-    "intro": "我負責將部署流程自動化。服務出現問題時，我會和團隊一起找出原因。"
+    "intro": "我愛造有趣、可靠、又有效率的工具，並尋根究底。"
   }
 }
