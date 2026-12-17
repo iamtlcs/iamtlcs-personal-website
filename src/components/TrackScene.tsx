@@ -10,7 +10,7 @@ import { Road } from "./circuit/Road";
 import { Worlds } from "./circuit/Worlds";
 import { Vehicle, Skids } from "./circuit/Vehicle";
 import { Garage } from "./circuit/Garage";
-import { pose, sky, digital } from "./circuit/Model";
+import { pose, sky } from "./circuit/Model";
 
 interface Scene3DProps {
   drive: Drive;
@@ -112,14 +112,10 @@ function Rig({ d, sectors }: { d: Drive; sectors: Sector[] }) {
 function Scene3D({ drive: d, sectors, onSectorClick }: Scene3DProps) {
   return (
     <>
-      <hemisphereLight
-        intensity={digital ? 1.9 : 2.05}
-        color="#ffffff"
-        groundColor={digital ? "#3567bf" : "#e5d7c2"}
-      />
+      <hemisphereLight intensity={2.05} color="#ffffff" groundColor="#e5d7c2" />
       <directionalLight
         position={[11, 24, 10]}
-        intensity={digital ? 1.26 : 1.86}
+        intensity={1.86}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-24}

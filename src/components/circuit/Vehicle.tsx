@@ -1,6 +1,5 @@
 import { useRef, useMemo, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
 import * as T from "three";
 import type { Drive } from "@/hooks/useDrive";
 import {
@@ -10,9 +9,6 @@ import {
   Drum,
   Dot,
   pose,
-  paper,
-  race,
-  digital,
   white,
   ink,
   type Block,
@@ -120,13 +116,10 @@ for (const side of [-1, 1]) {
     [0.173 * side, 0.183, -0.043, 0.12, 0.136, 0.48, accent],
     [0.34 * side, 0.405, -0.49, 0.03, 0.134, 0.188, ink],
     [0.343 * side, 0.14, 0.56, 0.03, 0.091, 0.154, ink],
+    [side * 0.205, 0.25, 0, 0.09, 0.019, 0.34, white],
+    [side * 0.249, 0.277, 0.13, 0.116, 0.036, 0.061, ink],
+    [side * 0.24, 0.16, 0.34, 0.23, 0.023, 0.047, ink],
   );
-  if (race)
-    body.push(
-      [side * 0.205, 0.25, 0, 0.09, 0.019, 0.34, white],
-      [side * 0.249, 0.277, 0.13, 0.116, 0.036, 0.061, ink],
-      [side * 0.24, 0.16, 0.34, 0.23, 0.023, 0.047, ink],
-    );
 }
 export function Vehicle({ d }: { d: Drive }) {
   const root = useRef<T.Group>(null),
@@ -198,7 +191,7 @@ export function Vehicle({ d }: { d: Drive }) {
               <group>
                 <group rotation-z={Math.PI / 2}>
                   <Drum r={0.136} h={0.15} color="#161b24" />
-                  <Drum r={0.086} h={0.156} color={digital ? accent : ink} />
+                  <Drum r={0.086} h={0.156} color={ink} />
                   <Drum r={0.041} h={0.164} />
                 </group>
                 <Box
@@ -213,23 +206,6 @@ export function Vehicle({ d }: { d: Drive }) {
       </group>
       <group ref={suspension}>
         <Blocks items={body} />
-        {paper && (
-          <RoundedBox
-            position={[0, 0.202, 0.056]}
-            args={[0.477, 0.22, 0.68]}
-            radius={0.084}
-            smoothness={2}
-            castShadow
-          >
-            <meshStandardMaterial color={accent} />
-          </RoundedBox>
-        )}
-        {digital && (
-          <mesh position-y={0.199}>
-            <boxGeometry args={[0.51, 0.18, 0.81, 2, 1, 4]} />
-            <meshBasicMaterial wireframe color="#88ffff" />
-          </mesh>
-        )}
         <mesh position={[0, 0.254, -0.521]}>
           <boxGeometry args={[0.27, 0.063, 0.025]} />
           <meshBasicMaterial ref={brake} />

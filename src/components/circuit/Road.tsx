@@ -4,9 +4,6 @@ import { progressAt, lapLength } from "@/lib/drive";
 import {
   Blocks,
   Box,
-  digital,
-  race,
-  paper,
   white,
   ink,
   pose,
@@ -20,7 +17,7 @@ import {
 function buildRoad() {
   const coords: number[] = [],
     colors: number[] = [];
-  const asphalt = digital ? "#143b77" : paper ? "#535b5b" : "#32383e";
+  const asphalt = "#32383e";
   const color = new T.Color();
   const stride = 672;
   function vertex(t: number, lane: number, h: number, c: string) {
@@ -39,7 +36,7 @@ function buildRoad() {
       vertex(b, hi, y2, c);
       vertex(a, hi, y2, c);
     }
-    strip(-1.02, 1.02, 0, 0, digital && i % 4 === 0 ? "#245389" : asphalt);
+    strip(-1.02, 1.02, 0, 0, asphalt);
     if (i % 7 < 3) strip(-0.018, 0.018, 0.009, 0.009, white);
     for (const s of [-1, 1]) {
       strip(s * 0.93, s * 0.966, 0.009, 0.009, white);
@@ -48,14 +45,13 @@ function buildRoad() {
         s * 1.15,
         0,
         0,
-        Math.floor(i / 3) % 2 ? white : digital ? accent : "#e35836",
+        Math.floor(i / 3) % 2 ? white : "#e35836",
       );
       strip(s * 1.15, s * 1.15, 0, -0.19, ink);
       if (a > 0.145 && a < 0.355) {
         strip(s * 1.145, s * 1.145, 0, 0.19, ink);
         strip(s * 1.145, s * 1.191, 0.19, 0.19, white);
       }
-      if (digital) strip(s * 0.47, s * 0.48, 0.008, 0.008, white);
     }
     strip(-1.15, 1.15, -0.19, -0.19, ink);
   }
@@ -82,14 +78,9 @@ function structures() {
 }
 export function Road() {
   const geo = useMemo(buildRoad, []);
-  const grid = useMemo(
-    () => (digital ? new T.GridHelper(90, 180, "#58aae0", "#28528f") : null),
-    [],
-  );
   return (
     <>
       <Box p={[0, -0.34, 0]} size={[100, 0.34, 100]} color={floor} />
-      {grid && <primitive object={grid} position-y={-0.16} />}
       <mesh geometry={geo} castShadow receiveShadow>
         <meshStandardMaterial
           vertexColors
@@ -104,7 +95,7 @@ export function Road() {
             <Box
               p={[0, p.y / 2 - 0.16, 0]}
               size={[1.48, p.y, 0.25]}
-              color={digital ? "#285697" : paper ? "#b8a68a" : "#899091"}
+              color="#899091"
             />
             <Box p={[0, p.y - 0.29, 0]} size={[2.18, 0.23, 0.33]} color={ink} />
           </group>
@@ -124,27 +115,26 @@ export function Road() {
           />
         </mesh>
       </group>
-      {race &&
-        [-1, 1].map((s) => (
-          <group key={s} position={[s * 20.55, 0, 0]}>
-            <Blocks
-              items={Array.from(
-                { length: 8 },
-                (_, i) =>
-                  [
-                    0,
-                    0.72,
-                    i - 3.5,
-                    0.55,
-                    1.8,
-                    0.88,
-                    i % 2 ? white : ink,
-                  ] as Block,
-              )}
-            />
-            <Box size={[1.4, 0.18, 8.4]} p={[0, 1.7, 0]} color={accent} />
-          </group>
-        ))}
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 20.55, 0, 0]}>
+          <Blocks
+            items={Array.from(
+              { length: 8 },
+              (_, i) =>
+                [
+                  0,
+                  0.72,
+                  i - 3.5,
+                  0.55,
+                  1.8,
+                  0.88,
+                  i % 2 ? white : ink,
+                ] as Block,
+            )}
+          />
+          <Box size={[1.4, 0.18, 8.4]} p={[0, 1.7, 0]} color={accent} />
+        </group>
+      ))}
     </>
   );
 }

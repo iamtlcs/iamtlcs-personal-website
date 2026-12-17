@@ -12,8 +12,6 @@ import {
   ink,
   white,
   accent,
-  digital,
-  paper,
   type Block,
 } from "./Model";
 
@@ -326,15 +324,10 @@ function Exhibit({ s, i, d }: { s: Sector; i: number; d: Drive }) {
   );
 }
 export function Garage({ sector, d }: { sector: Sector; d: Drive }) {
-  const wall = paper ? "#b5b295" : digital ? "#123d77" : "#495462";
   return (
     <>
-      <Box
-        size={[50, 0.25, 45]}
-        p={[0, -0.125, 0]}
-        color={paper ? "#e1c9a1" : ink}
-      />
-      <Box size={[48, 18, 0.22]} p={[0, 7, -1.52]} color={wall} />
+      <Box size={[50, 0.25, 45]} p={[0, -0.125, 0]} color={ink} />
+      <Box size={[48, 18, 0.22]} p={[0, 7, -1.52]} color="#495462" />
       {[-1, 1].map((s) => (
         <group key={s}>
           <Box size={[0.18, 7, 0.2]} p={[s * 4.32, 3, -1.26]} color={accent} />

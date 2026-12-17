@@ -1,16 +1,12 @@
 import { useLayoutEffect, useRef, type ReactElement } from "react";
 import * as T from "three";
-import { trackStyle } from "@/lib/trackStyle";
 import { elevation, trackPoint } from "@/lib/drive";
 
-export const digital = trackStyle.world === "digital",
-  race = trackStyle.world === "race",
-  paper = trackStyle.world === "paper";
-export const ink = digital ? "#0d2955" : "#24333a",
-  white = digital ? "#8de9ff" : "#fff6de",
-  accent = trackStyle.paint;
-export const floor = digital ? "#0a2052" : race ? "#5a8266" : "#ced4a2";
-export const sky = digital ? "#07173a" : race ? "#b3cadd" : "#f1e5cc";
+export const ink = "#24333a",
+  white = "#fff6de",
+  accent = "#ff3025",
+  floor = "#5a8266",
+  sky = "#b3cadd";
 export type Point = [number, number, number];
 export type Block = [number, number, number, number, number, number, string];
 export function pose(t: number, lane = 0) {
@@ -107,7 +103,7 @@ export function Drum({
 }) {
   return (
     <mesh position={p} castShadow receiveShadow>
-      <cylinderGeometry args={[top, r, h, digital ? 8 : 16]} />
+      <cylinderGeometry args={[top, r, h, 16]} />
       <meshStandardMaterial color={color} />
     </mesh>
   );
@@ -123,7 +119,7 @@ export function Dot({
 }) {
   return (
     <mesh position={p} castShadow>
-      <icosahedronGeometry args={[r, paper ? 1 : 0]} />
+      <icosahedronGeometry args={[r, 0]} />
       <meshStandardMaterial color={color} flatShading />
     </mesh>
   );
