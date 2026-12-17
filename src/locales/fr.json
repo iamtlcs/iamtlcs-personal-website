@@ -7,7 +7,7 @@
     "technologies": "technologies",
     "downloadCV": "Télécharger mon CV",
     "emailMe": "Envoyer un email",
-    "connectWithMe": "Connectez-moi:",
+    "connectWithMe": "Retrouvez-moi sur :",
     "pressEscToResume": "Appuyez sur ESC ou cliquez en dehors pour reprendre",
     "coreTechnologies": "Technologies de base"
   },
@@ -82,10 +82,10 @@
       },
       "ai": {
         "name": "IA & Machine Learning",
-        "description": "Integration de IA APIs, frameworks ML et science des données"
+        "description": "Intégration d’API d’IA, frameworks ML et science des données"
       },
       "security": {
-        "name": "Sécurité & Compliance",
+        "name": "Sécurité & Conformité",
         "description": "Cybersécurité, conformité, et détection de menaces"
       }
     },
@@ -201,7 +201,7 @@
       },
       "urlShortener": {
         "title": "AWS Terraform IaC URL Shortener",
-        "description": "Projet Infrastructure-as-Code déployant un raccourcisseur d'URL scalable sur AWS en utilisant Terraform. Automatisation de la provisionning de Lambda, API Gateway, DynamoDB, et monitoring."
+        "description": "Projet Infrastructure-as-Code déployant un raccourcisseur d'URL scalable sur AWS en utilisant Terraform. Automatisation du provisionnement de Lambda, API Gateway, DynamoDB, et monitoring."
       },
       "ecsBlueGreen": {
         "title": "Terraform IaC ECS Load Balancer avec Blue-Green Deployment",
@@ -209,7 +209,7 @@
       },
       "shell": {
         "title": "Faire mon propre shell",
-        "description": "Retour aux bases! Une simple implémentation de shell en C. Je utilise shell beaucoup, bash, zsh, ps, etc. Mais je veux savoir comment ça fonctionne sous le capot, donc je fais mon propre shell. Je le prends comme un pas pour me sortir de ma zone de confort."
+        "description": "Retour aux bases! Une simple implémentation de shell en C. J‘utilise shell beaucoup, bash, zsh, ps, etc. Mais je veux savoir comment ça fonctionne sous le capot, j'ai donc codé mon propre shell. Je le prends comme un pas pour me sortir de ma zone de confort."
       },
       "stateMachine": {
         "title": "State Machine Concurrency Control Data Processing Units",
@@ -221,11 +221,11 @@
       },
       "algoTradingResearch": {
         "title": "Recherche autonome sur le Trading Algorithmique",
-        "description": "Conducté une recherche autonome sur les stratégies de trading algorithmique, en se concentrant sur les indicateurs techniques, l'arbitrage statistique, et les modèles statistiques. À venir bientôt!"
+        "description": "J'ai mené une recherche autonome sur les stratégies de trading algorithmique, en se concentrant sur les indicateurs techniques, l'arbitrage statistique, et les modèles statistiques. À venir bientôt!"
       },
       "artClassification": {
         "title": "Classification d'art avec CNN",
-        "description": "Construit un réseau de CNN pour classifier quelle peinture appartient à quel artiste."
+        "description": "Conception d'un CNN pour identifier l'artiste de chaque peinture."
       }
     }
   },
@@ -253,6 +253,6 @@
     "photo": "Simon au coucher du soleil",
     "kurimanju": "Kurimanju, personnage de Chiikawa",
     "hello": "Une question sur mon travail ou un projet en tête ? Écrivez-moi.",
-    "intro": "J’automatise les déploiements et j’aide les équipes à comprendre pourquoi un service est tombé en panne."
+    "intro": "Je crée des trucs intéressants, fiables et futés-paresseux — et je creuse le pourquoi des choses."
   }
 }
