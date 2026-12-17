@@ -370,6 +370,21 @@
     display: inline;
   }
 }
+@media (min-width: 768px) and (max-width: 999px) {
+  .skills-page .orbit-tip {
+    bottom: 3px;
+    padding-block: 2px;
+    font-size: 11px;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1150px) {
+  .skills-page .sector-marker-3d[data-side="front"] {
+    translate: 0 9px;
+  }
+  .skills-page .sector-marker-3d[data-side="back"] {
+    translate: 0 -9px;
+  }
+}
 @media (max-width: 767px) {
   .skills-page .track-stage.scene-view {
     height: clamp(226px, 66vw, 430px);
