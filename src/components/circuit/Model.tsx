@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactElement } from "react";
 import * as T from "three";
 import { trackStyle } from "@/lib/trackStyle";
 import { elevation, trackPoint } from "@/lib/drive";
@@ -29,6 +29,19 @@ export function pose(t: number, lane = 0) {
 }
 // One draw call for the non-moving painted pieces of each model.
 export function Blocks({ items }: { items: Block[] }) {
+  return (
+    <Instances items={items}>
+      <boxGeometry />
+    </Instances>
+  );
+}
+export function Instances({
+  items,
+  children,
+}: {
+  items: Block[];
+  children: ReactElement;
+}) {
   const ref = useRef<T.InstancedMesh>(null);
   useLayoutEffect(() => {
     const o = new T.Object3D(),
@@ -52,7 +65,7 @@ export function Blocks({ items }: { items: Block[] }) {
       castShadow
       receiveShadow
     >
-      <boxGeometry />
+      {children}
       <meshStandardMaterial roughness={0.82} />
     </instancedMesh>
   );
