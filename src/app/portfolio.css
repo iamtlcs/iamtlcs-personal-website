@@ -312,15 +312,30 @@ select {
   margin-top: 0.45rem;
   letter-spacing: 0;
 }
-.sheet {
-  display: grid;
-  gap: 1.5rem;
+.sheet,
+.project-sketch {
   background-color: var(--blueprint);
   color: #f3f7ff;
   background-image:
     linear-gradient(#d4e2ff10 1px, transparent 1px),
     linear-gradient(90deg, #d4e2ff10 1px, transparent 1px);
   background-size: 26px 26px;
+}
+.project-sketch {
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-top: 0.4rem;
+}
+.sheet {
+  display: grid;
+  gap: 1.5rem;
   padding: clamp(18px, 2.7vw, 40px);
 }
 .sheet .eyebrow {
@@ -342,12 +357,23 @@ select {
 summary::-webkit-details-marker {
   display: none;
 }
+.archive .expand {
+  width: 1em;
+  margin-right: 0.4em;
+  line-height: 1;
+  text-align: center;
+}
 details[open] .expand {
   transform: rotate(45deg);
 }
 .project-detail {
   padding: 1.5rem 0 2.5rem;
   align-items: center;
+}
+@media (width > 720px) {
+  .project-detail .mobile-stack {
+    display: none;
+  }
 }
 .project-detail img {
   width: 100%;

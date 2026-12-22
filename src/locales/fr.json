@@ -174,7 +174,24 @@
   "projects": {
     "title": "Mes projets",
     "confidential": "Confidentiel",
+    "demo": "Essayer en ligne",
     "items": {
+      "hodgson": {
+        "title": "Hodgson · Simulateur de conduite à Hong Kong",
+        "description": "J’ai créé Hodgson pour m’entraîner sur les parcours du permis de conduire à Hong Kong depuis un navigateur. On peut conduire une voiture à Happy Valley ou une camionnette à So Kon Po et sur Broadwood Road. Après un trajet guidé, on peut passer un examen blanc et revoir son parcours."
+      },
+      "markSix": {
+        "title": "Simulateur de tirage du Mark Six",
+        "description": "J’ai recréé le tirage du Mark Six de Hong Kong dans Unity. Choisissez vos numéros et changez de caméra pour suivre les 49 boules dans le tambour, jusqu’au tirage des six numéros gagnants et du numéro complémentaire. Les billets et les gains sont fictifs."
+      },
+      "agenticWorkflows": {
+        "title": "Agents IA et gestion des incidents",
+        "description": "J’aide mon équipe à concevoir des processus qui confient les tâches répétitives à des agents IA pour accélérer les opérations quotidiennes. Je prends aussi en charge les incidents qui me sont remontés, j’en cherche la cause et je travaille avec l’équipe pour les résoudre."
+      },
+      "remoteDev": {
+        "title": "Développement à distance avec WireGuard",
+        "description": "J’ai configuré WireGuard et Remote SSH pour travailler sous Windows et WSL depuis mon poste Linux. Je peux passer d’un projet Windows à un terminal Linux dans le même éditeur, tout en gardant le code sur la machine distante."
+      },
       "thisWebsite": {
         "title": "Ce site web",
         "description": "Portfolio personnel construit avec Next.js, React, et Tailwind CSS. Montre mes projets, expérience, et compétences avec un design moderne et responsive."
@@ -186,10 +203,6 @@
       "algoTrading": {
         "title": "Compétition de Trading Algorithmique",
         "description": "Développé et backtesté un algorithme de trading basé sur MACD pour les futures BTC-USDT perpétuelles. Reçu second prix dans une compétition mondiale."
-      },
-      "algoTradingResearch": {
-        "title": "Recherche autonome sur le Trading Algorithmique",
-        "description": "J'ai mené une recherche autonome sur les stratégies de trading algorithmique, en se concentrant sur les indicateurs techniques, l'arbitrage statistique, et les modèles statistiques. À venir bientôt!"
       },
       "artClassification": {
         "title": "Classification d'art avec CNN",

@@ -174,7 +174,24 @@
   "projects": {
     "title": "My Projects",
     "confidential": "Confidential",
+    "demo": "Try in browser",
     "items": {
+      "hodgson": {
+        "title": "Hodgson · Hong Kong Driving Test Simulator",
+        "description": "I built Hodgson to practise Hong Kong driving test routes in a browser. You can drive a private car through Happy Valley or take a light goods vehicle around So Kon Po and Broadwood Road. Start with turn-by-turn prompts, then try a mock test and replay the drive."
+      },
+      "markSix": {
+        "title": "Mark Six Draw Simulator",
+        "description": "I recreated Hong Kong’s Mark Six draw in Unity. Pick your numbers, switch cameras and watch 49 balls tumble in the drum as six winning numbers and an extra ball are drawn. The tickets and prizes are simulated."
+      },
+      "agenticWorkflows": {
+        "title": "Agentic Workflows and Escalation Support",
+        "description": "I help my team build workflows that use AI agents to speed up repetitive operational tasks. I also take on escalated issues, investigate what went wrong and work with the team to resolve them."
+      },
+      "remoteDev": {
+        "title": "Remote Development over WireGuard",
+        "description": "I set up WireGuard and Remote SSH so I can work on Windows and WSL from my Linux desktop. I can switch between a Windows project and a Linux shell in the same editor while the code stays on the remote machine."
+      },
       "thisWebsite": {
         "title": "This Website",
         "description": "Personal portfolio built with Next.js, React, and Tailwind CSS. Showcases my projects, experience, and skills with a modern, responsive design."
@@ -186,10 +203,6 @@
       "algoTrading": {
         "title": "Algorithmic Trading Competition",
         "description": "Developed and backtested a MACD-based trading algorithm for BTC-USDT perpetual futures. Received first runner-up in a global competition."
-      },
-      "algoTradingResearch": {
-        "title": "Self-research on Algorithmic Trading",
-        "description": "Conducted self-directed research on algorithmic trading strategies, focusing on technical indicators, statistical arbitrage, and statistical models. To be organised to show you guys!"
       },
       "artClassification": {
         "title": "Art Classification with CNN",
