@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import type { DeploymentInfo } from "@/lib/deployment";
@@ -28,6 +28,19 @@ const F1RaceTrackSkills = dynamic(
 const ProjectsSection = dynamic(() => import("@/components/ProjectsSection"));
 const ContactSection = dynamic(() => import("@/components/ContactSection"));
 
+function subscribeToPage(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function pageFromHash() {
+  const hash = window.location.hash.slice(1);
+  if (["projects", "operations", "systems", "archive"].includes(hash)) {
+    return "projects";
+  }
+  return hash === "skills" || hash === "contact" ? hash : "home";
+}
+
 export default function Portfolio({
   deploymentInfo,
   year,
@@ -35,9 +48,13 @@ export default function Portfolio({
   deploymentInfo: DeploymentInfo;
   year: number;
 }) {
-  const [currentPage, setCurrentPage] = useState("home");
+  const currentPage = useSyncExternalStore(
+    subscribeToPage,
+    pageFromHash,
+    () => "home",
+  );
   const navigate = useCallback((page: string) => {
-    setCurrentPage(page);
+    window.location.hash = page === "home" ? "" : page;
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches

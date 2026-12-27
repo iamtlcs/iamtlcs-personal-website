@@ -112,14 +112,14 @@ function Diagram({ project }: { project: (typeof featured)[number]["id"] }) {
   );
 }
 
-export default function ProjectAtlas() {
+export default function ProjectAtlas({ offset }: { offset: number }) {
   const {
     t: { portfolio: p },
   } = useLanguage();
   const [index, setIndex] = useState(0);
   const active = featured[index];
   return (
-    <section className="atlas" aria-label={p.selected}>
+    <section id="systems" className="atlas" aria-label={p.selected}>
       <div className="catalogue">
         <h2 className="eyebrow">{p.selected}</h2>
         {featured.map((item, i) => (
@@ -129,6 +129,9 @@ export default function ProjectAtlas() {
             onClick={() => setIndex(i)}
           >
             <span>
+              <span className="project-no" aria-hidden>
+                {String(offset + i + 1).padStart(2, "0")}
+              </span>
               {p[item.short]}
               <small>{item.stack}</small>
             </span>
@@ -139,7 +142,7 @@ export default function ProjectAtlas() {
       <div aria-live="polite">
         <figure key={active.id} className="sheet">
           <div className="eyebrow">
-            Fig. 0{index + 1}
+            Fig. {String(offset + index + 1).padStart(2, "0")}
             <span>{p[active.topic]}</span>
           </div>
           <Diagram project={active.id} />

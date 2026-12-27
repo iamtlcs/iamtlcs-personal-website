@@ -1,5 +1,8 @@
 import Image from "next/image";
 import {
+  ArrowDown,
+  ArrowUpRight,
+  Play,
   Bot,
   Headset,
   Laptop,
@@ -7,38 +10,37 @@ import {
   Monitor,
   Workflow,
 } from "lucide-react";
-import type { ReactElement } from "react";
+import { useEffect } from "react";
 import { useLanguage, type Translations } from "@/contexts/LanguageContext";
 import ProjectAtlas from "./ProjectAtlas";
 import { featured, source } from "@/lib/projects";
 
 type Project = {
   id: keyof Translations["projects"]["items"];
-  visual: string | ReactElement;
-  stack?: string;
+  visual: string;
+  stack: string;
   confidential?: boolean;
   repo?: string;
-  demo?: string;
 };
 
-const others: Project[] = [
+const simulations = [
   {
     id: "hodgson",
     visual: "Hodgson.jpg",
-    stack: "Unity Web · C#",
     repo: "hk-mock-driving-test",
     demo: "https://hodgson-driving-test.vercel.app/",
   },
   {
     id: "markSix",
     visual: "MarkSix.jpg",
-    stack: "Unity Web · C#",
     repo: "unity-mark-six",
     demo: "https://iamtlcs.github.io/unity-mark-six/",
   },
+] as const;
+
+const fieldWork = [
   {
     id: "agenticWorkflows",
-    confidential: true,
     visual: (
       <svg viewBox="0 0 300 130" className="project-sketch" aria-hidden>
         <Workflow x={30} y={41} size={48} />
@@ -51,7 +53,6 @@ const others: Project[] = [
   },
   {
     id: "remoteDev",
-    stack: "WireGuard · SSH · WSL",
     visual: (
       <svg viewBox="0 0 300 130" className="project-sketch" aria-hidden>
         <Laptop x={20} y={39} size={52} />
@@ -61,6 +62,9 @@ const others: Project[] = [
       </svg>
     ),
   },
+] as const;
+
+const archive: Project[] = [
   {
     id: "stateMachine",
     visual: "FanoutConcurrency.png",
@@ -86,20 +90,111 @@ const others: Project[] = [
   },
 ];
 
+const atlasOffset = simulations.length + fieldWork.length;
+const archiveOffset = atlasOffset + featured.length;
+
 export default function ProjectsSection() {
   const { t } = useLanguage();
+  const labels = t.projects;
+
+  // The target may not exist yet when opening a link to a lazy-loaded section.
+  useEffect(() => {
+    const section = window.location.hash.slice(1);
+    document.getElementById(section)?.scrollIntoView();
+  }, []);
+
   return (
     <section className="project-page">
-      <h1>{t.projects.title}</h1>
-      <ProjectAtlas />
-      <section className="chapter archive">
+      <header className="programme-heading">
+        <h1>{labels.title}</h1>
+        <nav aria-label={labels.title}>
+          <a href="#operations">
+            {labels.operations}
+            <ArrowDown size={15} />
+          </a>
+          <a href="#systems">
+            {t.portfolio.selected}
+            <ArrowDown size={15} />
+          </a>
+          <a href="#archive">
+            {t.portfolio.more}
+            <ArrowDown size={15} />
+          </a>
+        </nav>
+      </header>
+      <section className="simulators" aria-label={labels.demo}>
+        {simulations.map(({ id, visual, repo, demo }, index) => {
+          const item = labels.items[id];
+          return (
+            <article key={id}>
+              <div className="sim-title">
+                <span aria-hidden>0{index + 1}</span>
+                <h2>{item.title}</h2>
+              </div>
+              <p>{item.description}</p>
+              <a
+                className="sim-play"
+                target="_blank"
+                rel="noreferrer"
+                href={demo}
+                aria-label={item.action}
+              >
+                <span className="sim-frame">
+                  <Image
+                    src={"/projects/" + visual}
+                    alt=""
+                    width={720}
+                    height={405}
+                    sizes="(max-width:720px) 90vw, (min-width:1330px) 570px, 43vw"
+                  />
+                </span>
+                <span className="sim-action">
+                  <Play size={15} fill="currentColor" />
+                  {item.action}
+                </span>
+              </a>
+              <a
+                className="text-link sim-source"
+                target="_blank"
+                rel="noreferrer"
+                href={source(repo)}
+                aria-label={t.portfolio.code + " · " + item.title}
+              >
+                {t.portfolio.code} <ArrowUpRight size={16} />
+              </a>
+            </article>
+          );
+        })}
+      </section>
+      <section className="chapter work-notes" id="operations">
+        <h2>{labels.operations}</h2>
+        {fieldWork.map(({ id, visual }, index) => {
+          const item = labels.items[id];
+          return (
+            <article key={id} className="project-detail">
+              {visual}
+              <div>
+                <h3>
+                  <span className="project-no" aria-hidden>
+                    {String(simulations.length + index + 1).padStart(2, "0")}
+                  </span>
+                  {item.title}
+                </h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+      <ProjectAtlas offset={atlasOffset} />
+      <section className="chapter archive" id="archive">
         <h2>{t.portfolio.more}</h2>
-        {others.map(({ id, visual, repo, demo, stack, confidential }, i) => {
+        {archive.map(({ id, visual, repo, stack, confidential }, i) => {
           const item = t.projects.items[id];
           return (
             <details key={id}>
               <summary className="line-item">
-                <em>{String(featured.length + i + 1).padStart(2, "0")}</em>
+                <em>{String(archiveOffset + i + 1).padStart(2, "0")}</em>
                 <span>{item.title}</span>
                 <small>{confidential ? t.projects.confidential : stack}</small>
                 <span className="expand" aria-hidden>
@@ -107,36 +202,20 @@ export default function ProjectsSection() {
                 </span>
               </summary>
               <div className="project-detail">
-                {typeof visual === "string" ? (
-                  <Image
-                    src={`/projects/${visual}`}
-                    width={600}
-                    height={350}
-                    alt=""
-                    sizes="(max-width:720px) 90vw, 380px"
-                  />
-                ) : (
-                  visual
-                )}
+                <Image
+                  src={`/projects/${visual}`}
+                  width={600}
+                  height={350}
+                  alt=""
+                  sizes="(max-width:720px) 90vw, 380px"
+                />
                 <div>
                   <p>{item.description}</p>
-                  {stack && (
-                    <small className={confidential ? undefined : "mobile-stack"}>
-                      {stack}
-                    </small>
-                  )}
+                  <small className={confidential ? undefined : "mobile-stack"}>
+                    {stack}
+                  </small>
                   {repo && (
                     <div className="project-links">
-                      {demo && (
-                        <a
-                          className="text-link"
-                          href={demo}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t.projects.demo} ↗
-                        </a>
-                      )}
                       <a
                         className="text-link"
                         href={source(repo)}

@@ -270,9 +270,6 @@ select {
   border: 0;
   padding-top: 0;
 }
-.project-page > h1 {
-  margin: clamp(36px, 4vw, 68px) 0;
-}
 .atlas {
   display: grid;
   grid-template-columns: 30% 1fr;
@@ -703,5 +700,221 @@ details[open] .expand {
   }
   .skills-page .race-header h1 {
     font-size: 13vw;
+  }
+}
+
+.programme-heading,
+.programme-heading nav,
+.programme-heading a,
+.sim-title,
+.sim-action,
+.sim-source {
+  display: flex;
+  align-items: center;
+}
+.programme-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: clamp(30px, 4vw, 60px) 0 clamp(25px, 3vw, 44px);
+  gap: 16px;
+}
+.portfolio .programme-heading h1 {
+  font:
+    italic 800 clamp(3.5rem, 7.3vw, 6.6rem)/0.95 var(--racing),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.028em;
+}
+.programme-heading nav {
+  gap: clamp(17px, 2.1vw, 34px);
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.programme-heading a,
+.sim-source {
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.programme-heading a svg {
+  color: var(--spot);
+}
+.programme-heading a:hover {
+  color: var(--spot);
+}
+.project-page :is(#operations, #systems, #archive) {
+  scroll-margin-top: 28px;
+}
+.simulators {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3.2vw, 48px);
+  margin-bottom: clamp(64px, 7.2vw, 108px);
+}
+.simulators article {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  position: relative;
+  border-top: 2px solid var(--ink);
+}
+.sim-title {
+  gap: 16px;
+  margin: 20px 0 10px;
+}
+.sim-title span {
+  font: italic 800 2rem/1 var(--racing);
+  color: var(--spot);
+}
+.portfolio .sim-title h2 {
+  font:
+    italic 800 clamp(2.1rem, 3.2vw, 3rem)/1 var(--racing),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+.simulators p {
+  line-height: 1.58;
+  max-width: 51ch;
+  font-size: clamp(1rem, 1.22vw, 1.125rem);
+  margin-bottom: 22px;
+  text-wrap: pretty;
+}
+.sim-frame {
+  display: block;
+  overflow: hidden;
+}
+.sim-frame img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+.sim-action {
+  width: fit-content;
+  background: var(--spot);
+  color: var(--paper);
+  gap: 10px;
+  padding: 0 20px;
+  min-height: 46px;
+  font-weight: 680;
+  margin-top: 16px;
+}
+.sim-source {
+  position: absolute;
+  bottom: 1px;
+  right: 0;
+}
+.sim-play:hover .sim-action {
+  background: var(--ink);
+}
+.work-notes h2 {
+  margin-bottom: 1.35rem;
+}
+.work-notes article {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 3.5vw, 52px);
+}
+.work-notes h3 {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  font-size: clamp(1.45rem, 2.15vw, 2.1rem);
+  margin-bottom: 14px;
+}
+.work-notes .project-detail p {
+  max-width: 61ch;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sim-frame img {
+    transition: transform 0.36s ease-out;
+  }
+  .sim-play:is(:focus-visible, :hover) img {
+    transform: scale(1.025);
+  }
+  .sim-action {
+    transition: background-color 0.16s;
+  }
+}
+@media (max-width: 720px) {
+  .simulators {
+    grid-template-columns: 1fr;
+    row-gap: 38px;
+  }
+  .simulators article {
+    grid-template-rows: auto auto auto;
+    grid-row: auto;
+  }
+  .programme-heading nav {
+    gap: 0 16px;
+  }
+  .programme-heading a,
+  .sim-source {
+    font-size: 0.85rem;
+  }
+  .programme-heading {
+    gap: 7px;
+    margin-bottom: 15px;
+  }
+  .sim-action {
+    padding: 0 13px;
+    gap: 7px;
+    font-size: 0.9rem;
+  }
+  .sim-title {
+    margin-top: 16px;
+  }
+  .simulators p {
+    margin-bottom: 16px;
+  }
+  .work-notes .project-detail {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .work-notes .project-sketch {
+    max-height: 165px;
+  }
+}
+
+.project-no {
+  display: inline-block;
+  margin-right: 0.55em;
+  color: var(--spot);
+  font: italic 800 1.05em/1 var(--racing);
+}
+@media (max-width: 720px) {
+  .catalogue .project-no {
+    display: block;
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 420px) {
+  .programme-heading nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .programme-heading a {
+    font-size: 0.78rem;
+    gap: 2px;
+  }
+  .programme-heading a svg {
+    width: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .programme-heading:lang(fr) a svg {
+    display: none;
+  }
+}
+@media (min-width: 721px) and (max-width: 810px) {
+  .sim-action {
+    font-size: 0.92rem;
+    padding: 0 14px;
+  }
+  .sim-source {
+    font-size: 0.88rem;
   }
 }

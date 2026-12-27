@@ -172,25 +172,27 @@
     "title": "Get In Touch"
   },
   "projects": {
-    "title": "My Projects",
+    "title": "Projects",
     "confidential": "Confidential",
     "demo": "Try in browser",
     "items": {
       "hodgson": {
-        "title": "Hodgson · Hong Kong Driving Test Simulator",
-        "description": "I built Hodgson to practise Hong Kong driving test routes in a browser. You can drive a private car through Happy Valley or take a light goods vehicle around So Kon Po and Broadwood Road. Start with turn-by-turn prompts, then try a mock test and replay the drive."
+        "title": "Hodgson",
+        "description": "Practise a Hong Kong driving test route, check your mirrors and replay the turns that caught you out.",
+        "action": "Drive a route"
       },
       "markSix": {
-        "title": "Mark Six Draw Simulator",
-        "description": "I recreated Hong Kong’s Mark Six draw in Unity. Pick your numbers, switch cameras and watch 49 balls tumble in the drum as six winning numbers and an extra ball are drawn. The tickets and prizes are simulated."
+        "title": "Mark Six",
+        "description": "Pick six numbers and switch cameras to follow the balls through a simulated Hong Kong lottery draw.",
+        "action": "Start a draw"
       },
       "agenticWorkflows": {
-        "title": "Agentic Workflows and Escalation Support",
-        "description": "I help my team build workflows that use AI agents to speed up repetitive operational tasks. I also take on escalated issues, investigate what went wrong and work with the team to resolve them."
+        "title": "AI agents and escalations",
+        "description": "I build agent workflows with my team to speed up repetitive tasks. When an issue needs closer attention, I investigate the cause and help resolve it."
       },
       "remoteDev": {
-        "title": "Remote Development over WireGuard",
-        "description": "I set up WireGuard and Remote SSH so I can work on Windows and WSL from my Linux desktop. I can switch between a Windows project and a Linux shell in the same editor while the code stays on the remote machine."
+        "title": "One editor, two environments",
+        "description": "WireGuard and Remote SSH let me switch between Windows projects and a WSL shell from my Linux desktop. The code stays on the remote machine."
       },
       "thisWebsite": {
         "title": "This Website",
@@ -208,7 +210,8 @@
         "title": "Art Classification with CNN",
         "description": "Built a Convolutional Neural Network (CNN) to classify which painting belongs to which artist."
       }
-    }
+    },
+    "operations": "Operations"
   },
   "portfolio": {
     "role": "DevOps & site reliability · Hong Kong",
@@ -216,7 +219,7 @@
     "play": "Play with Kurimanju",
     "flip": "The other side of me",
     "back": "Back to the sunset",
-    "selected": "Selected projects",
+    "selected": "System diagrams",
     "ecs": "Blue-green deploys",
     "url": "URL shortener",
     "cshell": "Unix shell",
@@ -228,7 +231,7 @@
     "note0": "Terraform sets up two ECS environments. CodeDeploy shifts traffic from blue to green through the load balancer.",
     "note1": "API Gateway sends the short code to Lambda. Lambda looks up the original URL in DynamoDB and returns a redirect.",
     "note2": "I wanted to know what a shell does between reading a command and running it. I built a small one in C to follow that path.",
-    "more": "Other projects",
+    "more": "Archive",
     "switchTheme": "Switch theme",
     "language": "Language",
     "photo": "Simon at sunset",

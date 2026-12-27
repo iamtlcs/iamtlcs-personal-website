@@ -8,7 +8,7 @@ Use #f5f4ef, #18191d and racing red #bf2d1a. In dark mode use #191a1e, #fcfbf8 a
 
 ## Shared sections
 
-Keep an 1180px maximum measure, aligned edges, generous section breaks and fine rules. Stack at 720px. The project index pairs selectable architecture drawings on blueprint blue with a short explanation and source. Keep other work in expandable rows. Open Skills in 3D with a racing red car, condensed lettering and a chequered heading. Both map and 3D share one car. Keep steering, braking and acceleration available on touch and keyboard. Pause on a sector detail, and start still when reduced motion is enabled. Keep contact focused on the email link. The header, keyboard console, light and dark themes and all three languages must work throughout.
+Keep an 1180px maximum measure, aligned edges, generous section breaks and fine rules. Stack at 720px. Lead Projects with playable Hodgson and Mark Six demos and source links. Follow them with operations notes, selectable architecture drawings on blueprint blue and an expandable archive. Number projects continuously across sections. Open Skills in 3D with a racing red car, condensed lettering and a chequered heading. Both map and 3D share one car. Keep steering, braking and acceleration available on touch and keyboard. Pause on a sector detail, and start still when reduced motion is enabled. Keep contact focused on the email link. The header, keyboard console, light and dark themes and all three languages must work throughout.
 
 Use motion for changes of state and honour reduced motion. Check 320px, 390px, tablet and desktop widths with real text. No decorative particle background, gradient headlines, fabricated metrics or repeated badge grids.
 

@@ -177,20 +177,22 @@
     "demo": "線上試玩",
     "items": {
       "hodgson": {
-        "title": "學神 Hodgson · 香港模擬路試",
-        "description": "我開發了 Hodgson，讓大家可以在瀏覽器練習香港路試路線。你可以駕駛私家車走跑馬地線，或駕駛輕型貨車走掃桿埔及樂活道一帶。先跟着提示熟習路線，再試試模擬路試，完成後還可以重播行車過程。"
+        "title": "學神 Hodgson",
+        "description": "在瀏覽器練習香港路試路線，留意倒後鏡，再重播剛才最難掌握的彎位。",
+        "action": "開始駕駛"
       },
       "markSix": {
         "title": "六合彩攪珠模擬器",
-        "description": "我用 Unity 重現香港六合彩的攪珠過程。揀好號碼後，你可以切換鏡頭，看着 49 個彩球在攪珠機內翻滾，直至攪出六個正選號碼和一個特別號碼。彩票和獎金均為模擬。"
+        "description": "揀好六個號碼，切換鏡頭追蹤彩球，體驗香港六合彩的模擬攪珠過程。",
+        "action": "開始攪珠"
       },
       "agenticWorkflows": {
-        "title": "AI 代理工作流程與疑難個案處理",
-        "description": "我協助團隊建立 AI 代理工作流程，將日常營運中重複的工序自動化，加快處理速度。我也負責跟進轉交給我的疑難個案，找出問題根源，與同事一起解決。"
+        "title": "AI 代理與疑難個案處理",
+        "description": "我與團隊建立 AI 代理工作流程，加快處理日常重複工序。我也負責跟進轉交給我的疑難個案，找出問題根源，再與同事一起解決。"
       },
       "remoteDev": {
-        "title": "透過 WireGuard 遙距開發",
-        "description": "我用 WireGuard 和 Remote SSH，從 Linux 桌面連接遠端的 Windows 和 WSL 環境。程式碼留在遠端電腦上，我只需在同一個編輯器內切換，就能修改 Windows 專案或使用 Linux 終端機。"
+        "title": "一個編輯器，兩個開發環境",
+        "description": "透過 WireGuard 和 Remote SSH，我可以在 Linux 桌面上使用同一個編輯器，切換 Windows 專案和 WSL 終端機。程式碼則留在遠端電腦。"
       },
       "thisWebsite": {
         "title": "本網站",
@@ -208,7 +210,8 @@
         "title": "使用 CNN 進行藝術分類",
         "description": "構建一個卷積神經網絡（CNN）來分類畫作屬於哪位藝術家。"
       }
-    }
+    },
+    "operations": "日常營運"
   },
   "portfolio": {
     "role": "DevOps 與網站可靠性工程 · 香港",
@@ -216,7 +219,7 @@
     "play": "和栗子饅頭（Kurimanju）玩一玩",
     "flip": "我的另一面",
     "back": "回到日落時分",
-    "selected": "精選項目",
+    "selected": "系統架構圖",
     "ecs": "藍綠部署",
     "url": "短網址服務",
     "cshell": "Unix Shell",
