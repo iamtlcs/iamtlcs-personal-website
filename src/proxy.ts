@@ -29,7 +29,7 @@ export function proxy(request: NextRequest) {
       contact: {
         website: "https://iamtlcs.vercel.app",
         github: "https://github.com/iamtlcs",
-        email: "Available on website",
+        linkedin: "https://www.linkedin.com/in/iamtlcs",
       },
       easter_egg: "🎉 You found the hidden endpoint! Curious DevOps minds are the best kind.",
       tip: "Try: curl https://iamtlcs.vercel.app/api/status",

@@ -13,7 +13,6 @@ export default function ContactSection() {
       </a>
       <div className="socials">
         <a href="https://github.com/iamtlcs">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/iamtlcs">LinkedIn ↗</a>
         <a href="https://discord.com/users/tahithchongluton">Discord ↗</a>
       </div>
     </section>

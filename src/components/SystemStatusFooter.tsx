@@ -21,7 +21,6 @@ export default function SystemStatusFooter({
       <div className="socials">
         <a href="https://github.com/iamtlcs">GitHub ↗</a>
         <a href="https://linkedin.com/in/iamtlcs">LinkedIn ↗</a>
-        <a href="https://www.linkedin.com/in/iamtlcs">Email ↗</a>
       </div>
       <div className="build-meta">
         {deployment.platform !== deployment.delivery
