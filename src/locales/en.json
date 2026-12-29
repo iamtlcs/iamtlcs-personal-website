@@ -179,7 +179,8 @@
       "hodgson": {
         "title": "Hodgson",
         "description": "Practise a Hong Kong driving test route, check your mirrors and replay the turns that caught you out.",
-        "action": "Drive a route"
+        "action": "Drive a route",
+        "video": "Hodgson · Four drives in a private car and a light goods vehicle"
       },
       "markSix": {
         "title": "Mark Six",
@@ -191,8 +192,30 @@
         "description": "I build agent workflows with my team to speed up repetitive tasks. When an issue needs closer attention, I investigate the cause and help resolve it."
       },
       "remoteDev": {
-        "title": "One editor, two environments",
-        "description": "WireGuard and Remote SSH let me switch between Windows projects and a WSL shell from my Linux desktop. The code stays on the remote machine."
+        "title": "My remote development lab",
+        "description": "From my Arch Linux desktop, I can edit Windows projects, open an Ubuntu terminal or stream the desktop. The code stays on one remote PC.",
+        "internet": "Internet",
+        "wireguard": {
+          "title": "WireGuard",
+          "note": "I route only traffic for the Windows PC through WireGuard. My other connections use the usual internet route. Ubuntu runs on that same PC in WSL 2."
+        },
+        "ssh": {
+          "title": "SSH",
+          "agent": "Local SSH agent",
+          "note": "I sign in to Windows first. For Ubuntu, I open a second SSH session through the first. I verify both host keys locally. My SSH agent signs both requests and stays on my desktop."
+        },
+        "moonlight": {
+          "title": "Moonlight",
+          "media": "Video + audio",
+          "input": "Controls",
+          "note": "I pair Moonlight with Sunshine using a PIN over a temporary SSH tunnel. Once paired, I close the tunnel. Video and audio come back over WireGuard, while keyboard, mouse and controller input travel the other way."
+        },
+        "codex": {
+          "title": "Codex",
+          "lock": "WSL lock",
+          "busy": "Busy or unsure? Wait.",
+          "note": "Only one editor can write to a Codex chat at a time. I close the chat before switching desks. If I need to release it remotely, I check all jobs, confirm the idle session and recheck before closing it. I resume only after the lock clears."
+        }
       },
       "thisWebsite": {
         "title": "This Website",
@@ -222,15 +245,12 @@
     "selected": "System diagrams",
     "ecs": "Blue-green deploys",
     "url": "URL shortener",
-    "cshell": "Unix shell",
     "scheme": "Simplified architecture",
     "code": "View source",
     "flow0": "Traffic switch",
     "flow1": "Link lookup",
-    "flow2": "Command execution",
     "note0": "Terraform sets up two ECS environments. CodeDeploy shifts traffic from blue to green through the load balancer.",
     "note1": "API Gateway sends the short code to Lambda. Lambda looks up the original URL in DynamoDB and returns a redirect.",
-    "note2": "I wanted to know what a shell does between reading a command and running it. I built a small one in C to follow that path.",
     "more": "Archive",
     "switchTheme": "Switch theme",
     "language": "Language",

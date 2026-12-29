@@ -35,7 +35,7 @@ function subscribeToPage(onChange: () => void) {
 
 function pageFromHash() {
   const hash = window.location.hash.slice(1);
-  if (["projects", "operations", "systems", "archive"].includes(hash)) {
+  if (["projects", "operations", "lab", "systems", "archive"].includes(hash)) {
     return "projects";
   }
   return hash === "skills" || hash === "contact" ? hash : "home";

@@ -338,7 +338,7 @@ select {
 .sheet .eyebrow {
   color: #d4e5ff;
 }
-.sheet svg {
+.sheet > svg {
   width: 100%;
   font: 16px var(--mono);
 }
@@ -515,7 +515,7 @@ details[open] .expand {
   }
   .catalogue {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
   .catalogue .eyebrow {
@@ -540,7 +540,7 @@ details[open] .expand {
     gap: 1rem;
     padding: 1.1rem;
   }
-  .sheet svg {
+  .sheet > svg {
     font-size: 17px;
   }
   .sheet .eyebrow,
@@ -707,6 +707,7 @@ details[open] .expand {
 .programme-heading nav,
 .programme-heading a,
 .sim-title,
+.sim-links,
 .sim-action,
 .sim-source {
   display: flex;
@@ -743,7 +744,7 @@ details[open] .expand {
 .programme-heading a:hover {
   color: var(--spot);
 }
-.project-page :is(#operations, #systems, #archive) {
+.project-page :is(#operations, #lab, #systems, #archive) {
   scroll-margin-top: 28px;
 }
 .simulators {
@@ -755,8 +756,7 @@ details[open] .expand {
 .simulators article {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 3;
-  position: relative;
+  grid-row: span 4;
   border-top: 2px solid var(--ink);
 }
 .sim-title {
@@ -785,6 +785,7 @@ details[open] .expand {
   display: block;
   overflow: hidden;
 }
+.sim-frame,
 .sim-frame img {
   aspect-ratio: 16/9;
   object-fit: cover;
@@ -792,21 +793,20 @@ details[open] .expand {
   height: auto;
 }
 .sim-action {
-  width: fit-content;
   background: var(--spot);
   color: var(--paper);
   gap: 10px;
   padding: 0 20px;
   min-height: 46px;
   font-weight: 680;
+}
+.sim-links {
   margin-top: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.sim-source {
-  position: absolute;
-  bottom: 1px;
-  right: 0;
-}
-.sim-play:hover .sim-action {
+.sim-play:hover {
   background: var(--ink);
 }
 .work-notes h2 {
@@ -827,11 +827,80 @@ details[open] .expand {
   max-width: 61ch;
   text-wrap: pretty;
 }
+.remote-lab {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5%;
+  align-items: start;
+}
+.remote-lab p {
+  font-size: clamp(1rem, 1.32vw, 1.2rem);
+  line-height: 1.7;
+}
+.lab-views {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.lab-views button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.lab-views button[aria-pressed="true"],
+.lab-views button:hover {
+  color: var(--spot);
+  border-color: currentColor;
+}
+.lab-views button[aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.remote-lab .sheet {
+  gap: 1rem;
+  padding: clamp(18px, 2vw, 32px);
+}
+.remote-lab .sheet > svg {
+  max-width: 490px;
+  justify-self: center;
+  font:
+    500 16px var(--sans),
+    sans-serif;
+}
+.remote-lab figcaption {
+  font-size: clamp(1rem, 1.22vw, 1.125rem);
+  line-height: 1.58;
+  padding-top: 1rem;
+}
+@media (max-width: 820px) {
+  .remote-lab {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lab-views {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .lab-views button {
+    font-size: 1rem;
+    padding-block: 10px;
+    min-height: 44px;
+  }
+  .lab-views svg {
+    transform: rotate(90deg);
+  }
+  .remote-lab .sheet > svg {
+    font-size: 17px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .sim-frame img {
     transition: transform 0.36s ease-out;
   }
-  .sim-play:is(:focus-visible, :hover) img {
+  .sim-frame:is(:focus-visible, :hover) img {
     transform: scale(1.025);
   }
   .sim-action {
@@ -844,7 +913,7 @@ details[open] .expand {
     row-gap: 38px;
   }
   .simulators article {
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto;
     grid-row: auto;
   }
   .programme-heading nav {

@@ -179,7 +179,8 @@
       "hodgson": {
         "title": "Hodgson",
         "description": "Entraînez-vous sur un parcours du permis à Hong Kong. Vérifiez vos rétroviseurs et revoyez les virages difficiles.",
-        "action": "Prendre le volant"
+        "action": "Prendre le volant",
+        "video": "Hodgson · Quatre trajets en voiture et en utilitaire léger"
       },
       "markSix": {
         "title": "Mark Six",
@@ -191,8 +192,30 @@
         "description": "Avec mon équipe, je crée des workflows qui confient les tâches répétitives à des agents IA. Je recherche aussi la cause des incidents qui me sont remontés et participe à leur résolution."
       },
       "remoteDev": {
-        "title": "Un éditeur, deux environnements",
-        "description": "Depuis mon poste Linux, je passe de mes projets Windows à un terminal WSL grâce à WireGuard et Remote SSH. Le code reste sur la machine distante."
+        "title": "Mon labo de développement à distance",
+        "description": "Depuis mon poste Arch Linux, je peux modifier mes projets Windows, ouvrir un terminal Ubuntu ou afficher le bureau à distance. Tout le code reste sur le même PC.",
+        "internet": "Internet",
+        "wireguard": {
+          "title": "WireGuard",
+          "note": "Seul le trafic destiné au PC Windows passe par WireGuard. Pour le reste, je garde ma connexion Internet habituelle. Ubuntu tourne sur ce même PC avec WSL 2."
+        },
+        "ssh": {
+          "title": "SSH",
+          "agent": "Agent SSH local",
+          "note": "Je me connecte à Windows, puis j’ouvre une seconde session SSH vers Ubuntu via la première. Mon poste vérifie les deux clés d’hôte. L’agent SSH local signe chaque demande sans transfert d’agent."
+        },
+        "moonlight": {
+          "title": "Moonlight",
+          "media": "Image et son",
+          "input": "Commandes",
+          "note": "Pour associer Moonlight à Sunshine, je saisis un code PIN via un tunnel SSH temporaire, puis je ferme le tunnel. WireGuard transporte l’image et le son vers mon poste et les commandes du clavier, de la souris et de la manette vers le PC."
+        },
+        "codex": {
+          "title": "Codex",
+          "lock": "Verrou WSL",
+          "busy": "Activité ou doute ? Attendre.",
+          "note": "Un seul éditeur peut écrire dans une conversation Codex à la fois. Je la ferme avant de changer de poste. À distance, je vérifie toutes les tâches, je confirme la session inactive et je la vérifie à nouveau avant de la fermer. J’attends que le verrou soit libéré pour reprendre."
+        }
       },
       "thisWebsite": {
         "title": "Ce site web",
@@ -222,15 +245,12 @@
     "selected": "Schémas techniques",
     "ecs": "Déploiement bleu-vert",
     "url": "Liens courts",
-    "cshell": "Shell Unix",
     "scheme": "Schéma simplifié",
     "code": "Code source",
     "flow0": "Bascule du trafic",
     "flow1": "Résolution du lien",
-    "flow2": "Exécution d’une commande",
     "note0": "Terraform configure deux environnements ECS. CodeDeploy fait passer le trafic du bleu au vert via le répartiteur de charge.",
     "note1": "API Gateway transmet le code à Lambda, qui retrouve l’URL dans DynamoDB et renvoie une redirection.",
-    "note2": "Pour comprendre ce qui se passe entre la saisie et l’exécution d’une commande, j’ai écrit un petit shell en C.",
     "more": "Archives",
     "switchTheme": "Changer le thème",
     "language": "Langue",

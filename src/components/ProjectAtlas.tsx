@@ -57,7 +57,6 @@ function NodeBox({
 }
 
 function Diagram({ project }: { project: (typeof featured)[number]["id"] }) {
-  const url = project === "urlShortener";
   return (
     <svg viewBox="0 0 450 188" aria-hidden="true" fill="currentColor">
       <path
@@ -97,15 +96,9 @@ function Diagram({ project }: { project: (typeof featured)[number]["id"] }) {
             strokeWidth="1.8"
             fill="none"
           />
-          <NodeBox x={64} y={76} label={url ? "API Gateway" : "Input"} />
-          <NodeBox x={224} y={76} label={url ? "Lambda" : "Shell (C)"} />
-          <NodeBox
-            x={385}
-            y={76}
-            label={url ? "DynamoDB" : "Process"}
-            database={url}
-            highlight
-          />
+          <NodeBox x={64} y={76} label="API Gateway" />
+          <NodeBox x={224} y={76} label="Lambda" />
+          <NodeBox x={385} y={76} label="DynamoDB" database highlight />
         </>
       )}
     </svg>

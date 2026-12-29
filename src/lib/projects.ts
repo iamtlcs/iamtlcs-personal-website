@@ -15,14 +15,6 @@ export const featured = [
     topic: "flow1",
     note: "note1",
   },
-  {
-    id: "shell",
-    short: "cshell",
-    repo: "make-my-own-shell",
-    stack: "C / Unix",
-    topic: "flow2",
-    note: "note2",
-  },
 ] as const;
 export function source(repo: string) {
   return "https://github.com/iamtlcs/" + repo;

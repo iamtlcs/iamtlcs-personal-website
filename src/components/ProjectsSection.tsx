@@ -5,13 +5,11 @@ import {
   Play,
   Bot,
   Headset,
-  Laptop,
-  LockKeyhole,
-  Monitor,
   Workflow,
 } from "lucide-react";
 import { useEffect } from "react";
 import { useLanguage, type Translations } from "@/contexts/LanguageContext";
+import RemoteLab from "./RemoteLab";
 import ProjectAtlas from "./ProjectAtlas";
 import { featured, source } from "@/lib/projects";
 
@@ -35,32 +33,6 @@ const simulations = [
     visual: "MarkSix.jpg",
     repo: "unity-mark-six",
     demo: "https://iamtlcs.github.io/unity-mark-six/",
-  },
-] as const;
-
-const fieldWork = [
-  {
-    id: "agenticWorkflows",
-    visual: (
-      <svg viewBox="0 0 300 130" className="project-sketch" aria-hidden>
-        <Workflow x={30} y={41} size={48} />
-        <path d="M88 65H133V32H190M133 65V98H190" />
-        <circle cx={133} cy={65} r={4} fill="currentColor" />
-        <Bot x={201} y={9} size={46} color="#98ffcc" />
-        <Headset x={201} y={76} size={44} />
-      </svg>
-    ),
-  },
-  {
-    id: "remoteDev",
-    visual: (
-      <svg viewBox="0 0 300 130" className="project-sketch" aria-hidden>
-        <Laptop x={20} y={39} size={52} />
-        <path d="M80 60H121M179 60H220M80 70H121M179 70H220" />
-        <LockKeyhole x={129} y={42} size={42} color="#98ffcc" />
-        <Monitor x={228} y={39} size={52} />
-      </svg>
-    ),
   },
 ] as const;
 
@@ -90,12 +62,15 @@ const archive: Project[] = [
   },
 ];
 
-const atlasOffset = simulations.length + fieldWork.length;
+const operationsNumber = simulations.length + 1;
+const labNumber = operationsNumber + 1;
+const atlasOffset = labNumber;
 const archiveOffset = atlasOffset + featured.length;
 
 export default function ProjectsSection() {
   const { t } = useLanguage();
   const labels = t.projects;
+  const workflows = labels.items.agenticWorkflows;
 
   // The target may not exist yet when opening a link to a lazy-loaded section.
   useEffect(() => {
@@ -132,59 +107,84 @@ export default function ProjectsSection() {
                 <h2>{item.title}</h2>
               </div>
               <p>{item.description}</p>
-              <a
-                className="sim-play"
-                target="_blank"
-                rel="noreferrer"
-                href={demo}
-                aria-label={item.action}
-              >
-                <span className="sim-frame">
+              {id === "hodgson" ? (
+                <video
+                  className="sim-frame"
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={`/projects/${visual}`}
+                  src="/projects/four-drives.mp4"
+                  width={1280}
+                  height={720}
+                  aria-label={labels.items.hodgson.video}
+                >
+                  <a href="/projects/four-drives.mp4">
+                    {labels.items.hodgson.video}
+                  </a>
+                </video>
+              ) : (
+                <a
+                  className="sim-frame"
+                  href={demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.action}
+                >
                   <Image
-                    src={"/projects/" + visual}
+                    src={`/projects/${visual}`}
                     alt=""
                     width={720}
                     height={405}
                     sizes="(max-width:720px) 90vw, (min-width:1330px) 570px, 43vw"
                   />
-                </span>
-                <span className="sim-action">
+                </a>
+              )}
+              <div className="sim-links">
+                <a
+                  className="sim-play sim-action"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={demo}
+                >
                   <Play size={15} fill="currentColor" />
                   {item.action}
-                </span>
-              </a>
-              <a
-                className="text-link sim-source"
-                target="_blank"
-                rel="noreferrer"
-                href={source(repo)}
-                aria-label={t.portfolio.code + " · " + item.title}
-              >
-                {t.portfolio.code} <ArrowUpRight size={16} />
-              </a>
+                </a>
+                <a
+                  className="text-link sim-source"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={source(repo)}
+                  aria-label={t.portfolio.code + " · " + item.title}
+                >
+                  {t.portfolio.code} <ArrowUpRight size={16} />
+                </a>
+              </div>
             </article>
           );
         })}
       </section>
       <section className="chapter work-notes" id="operations">
         <h2>{labels.operations}</h2>
-        {fieldWork.map(({ id, visual }, index) => {
-          const item = labels.items[id];
-          return (
-            <article key={id} className="project-detail">
-              {visual}
-              <div>
-                <h3>
-                  <span className="project-no" aria-hidden>
-                    {String(simulations.length + index + 1).padStart(2, "0")}
-                  </span>
-                  {item.title}
-                </h3>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          );
-        })}
+        <article className="project-detail">
+          <svg viewBox="0 0 300 130" className="project-sketch" aria-hidden>
+            <Workflow x={30} y={41} size={48} />
+            <path d="M88 65H133V32H190M133 65V98H190" />
+            <circle cx={133} cy={65} r={4} fill="currentColor" />
+            <Bot x={201} y={9} size={46} color="#98ffcc" />
+            <Headset x={201} y={76} size={44} />
+          </svg>
+          <div>
+            <h3>
+              <span className="project-no" aria-hidden>
+                {String(operationsNumber).padStart(2, "0")}
+              </span>
+              {workflows.title}
+            </h3>
+            <p>{workflows.description}</p>
+          </div>
+        </article>
+        <RemoteLab number={labNumber} />
       </section>
       <ProjectAtlas offset={atlasOffset} />
       <section className="chapter archive" id="archive">
